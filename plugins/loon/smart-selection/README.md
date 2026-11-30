@@ -7,9 +7,9 @@ Smart Selection is a Loon plugin that selects nodes based on download speed, res
 ## 功能 / Features
 
 - 智能选路：综合线路质量与历史表现，按策略组独立优选。 / Quality-based selection within each policy group.
-- 自动检测：定时测速，网络变化时重新评估。 / Scheduled checks and reassessment on network changes.
+- 自动检测：定时测速，网络变化时重新评估，支持 Wi-Fi 和其他网络。 / Scheduled checks and reassessment on network changes.
 - 稳定连接：识别故障线路，避免因微小评分差异频繁切换。 / Fault recovery and switching protection.
-- 流量管理：所有策略组共享每日测速预算。 / Shared daily traffic budget.
+- 流量管理：所有策略组共享每日测速预算，按剩余时间和线路情况安排检测。 / Shared daily traffic budget.
 - 休眠时段：在指定时间内暂停测速和选路。 / Custom quiet hours.
 - 切换通知：可选接收线路切换提醒。 / Optional switch notifications.
 
@@ -48,6 +48,6 @@ Quiet hours follow the device's local time and can span midnight, e.g. 23:00–0
 
 With automatic checks and selection enabled, the plugin evaluates and adjusts routes. Run **Check Now** to view current and recommended nodes and daily budget. Disable automatic selection to monitor quality without changing nodes.
 
-测速预算为预计消耗量，包含请求预留开销。自动检测时间取决于 Loon 的后台调度。 / The budget estimates probe traffic, including request overhead. Automatic checks depend on Loon's scheduling.
+日常检测使用统一大小的下载样本，另安排大文件测速和独立 CDN 检测，并观察常用服务的 HTTP 响应。大文件速度单独显示，避免因样本大小不同影响排名。测速预算为预计消耗量，包含请求预留开销。自动检测时间取决于 Loon 的后台调度。 / Routine checks use comparable download sizes, complemented by larger files, an independent CDN and HTTP responses from commonly used services. Larger-file throughput is shown separately. The budget estimates probe traffic, including request overhead. Automatic checks depend on Loon's scheduling.
 
 [版本记录 / Version history](https://github.com/GFStillpoint/RoutingRules/commits/main/plugins/loon/smart-selection/) · [反馈 / Issues](https://github.com/GFStillpoint/RoutingRules/issues)

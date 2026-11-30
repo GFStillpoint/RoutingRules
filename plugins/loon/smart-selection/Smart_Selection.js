@@ -1,8 +1,8 @@
-// Smart Selection 1.0.0-rc.4 | RoutingRules | quality-based selection
+// Smart Selection 1.0.0-rc.5 | RoutingRules | quality-based selection
 // Loon 3.5.1 (983)+. Scoped leaf groups only; no MitM or credential collection.
 function createSmartSelection(api) {
   "use strict";
-  const VERSION="1.0.0-rc.4", KEY="routingrules.smart-selection.v1", LOCK=KEY+".lease";
+  const VERSION="1.0.0-rc.5", KEY="routingrules.smart-selection.v1", LOCK=KEY+".lease";
   const MB=1000000, H=3600000, BATCH=6, RUN_BYTES=16*MB, RUN_MS=155000;
   const now=api.now, own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const unique=a=>Array.from(new Set(a));
@@ -55,10 +55,43 @@ function createSmartSelection(api) {
     return {budget:budget*MB,groups:unique(groups),managed:unique(managed),autoSelect:args.autoSelect!==false&&args.autoSelect!=="false",notify:args.notify===true||args.notify==="true",quiet};
   }
   const inScope=(opts,name)=>opts.managed.length===0||opts.managed.includes(name);
+  function nodeKey(x){
+    return String(x).normalize("NFKC").replace(/\s+/g,"")
+      .replace(/节点\((中转|直连)\)/g,"$1节点")
+      .replace(/\((中转|直连)\)节点/g,"$1节点");
+  }
+  function resolveNode(raw,nodes){
+    if(nodes.includes(raw))return {node:raw,match:"exact"};
+    if(!validName(raw))return {node:raw,match:"unknown"};
+    const matches=nodes.filter(x=>nodeKey(x)===nodeKey(raw));
+    return matches.length===1?{node:matches[0],match:"alias"}:{node:raw,match:matches.length?"ambiguous":"unmatched"};
+  }
   function network(c){
     // Never persist SSID itself. An unidentified network is deliberately not trusted
     // as a stable network identity: history is short-lived and marked unverified.
-    return typeof c.ssid==="string"&&c.ssid.trim()?{key:"wifi-"+hash(c.ssid),label:"Wi-Fi",known:true}:{key:"unknown",label:"网络未识别",known:false};
+    return typeof c.ssid==="string"&&c.ssid.trim()?{key:"wifi-"+hash(c.ssid),label:"Wi-Fi",known:true}:{key:"unknown",label:"其他网络",known:false};
+  }
+  const sameNetwork=net=>network(config()).key===(net.baseKey||net.key);
+  function sessionNetwork(s,net,tag){
+    const old=s.networkSession||{};
+    const epoch=old.base!==net.key||tag.includes("网络变化")||now()-(old.last||0)>2*H?String(now()):String(old.epoch||now());
+    s.networkSession={base:net.key,epoch,last:now()};
+    return net.known?net:{...net,baseKey:net.key,key:"unknown-"+epoch};
+  }
+  function activeMinutes(opts,t){
+    const d=new Date(t),m=d.getHours()*60+d.getMinutes();
+    if(!opts.quiet.enabled)return 1440-m;
+    const {start,end}=opts.quiet;
+    const overlap=(a,b)=>Math.max(0,Math.min(1440,b)-Math.max(m,a));
+    return Math.max(0,1440-m-(start<end?overlap(start,end):overlap(0,end)+overlap(start,1440)));
+  }
+  function budgetPlan(opts,s,t,automatic){
+    const left=Math.max(0,opts.budget-s.charged);
+    if(!automatic)return {limit:Math.min(RUN_BYTES,left),left};
+    const slots=Math.max(1,Math.ceil(activeMinutes(opts,t)/30)),share=left/slots;
+    const floor=Math.min(left,Math.min(6.2*MB,Math.max(4.2*MB,share)));
+    const deepTurn=(s.cursor||0)%4===0&&left>=12*MB&&share>=3*MB;
+    return {limit:Math.floor(Math.min(left,RUN_BYTES,Math.max(floor,1.35*share,deepTurn?10.2*MB:0))),left,slots,deepTurn};
   }
   function newState(t) {return {v:1,day:day(t),charged:0,actual:0,records:{},last:null,cursor:0};}
   function load(){
@@ -133,6 +166,7 @@ function createSmartSelection(api) {
         if(a.length&&shape.strings+shape.nodes+shape.nonNodes===0)throw Error("候选节点条目格式未识别");
         g.nodes=unique(names.filter(x=>!known.has(x)&&!built.has(x)&&!builtIn(x)&&!pseudo(x)));
         g.skipped=a.length-g.nodes.length;
+        g.selectedRaw=g.selected;const resolved=resolveNode(g.selected,g.nodes);g.selected=resolved.node;g.selectionMatch=resolved.match;
         // A mixed group may encode business routing choices (DIRECT/REJECT or
         // nested groups). Never override it just because it contains leaf nodes.
         g.autoEligible=g.nodes.length>0&&shape.nonNodes===0&&shape.unknown===0&&
@@ -152,7 +186,7 @@ function createSmartSelection(api) {
     const k=recKey(net,node), old=getRecord(s,net,node)||{samples:[],lastDownload:0,lastAttempt:0};
     const samples=(Array.isArray(old.samples)?old.samples:[]).filter(x=>fresh(x,now(),7*24*H)).slice(-7);
     samples.push(result);
-    s.records[k]={samples,lastDownload:result.mbps!=null?result.at:old.lastDownload||0,lastAttempt:result.at};
+    s.records[k]={samples,supplement:old.supplement||null,lastDownload:result.mbps!=null?result.at:old.lastDownload||0,lastAttempt:result.at};
   }
   function prune(s){
     for(const k of Object.keys(s.records)){const r=s.records[k];if(!r||!fresh({at:r.lastAttempt},now(),7*24*H))delete s.records[k];}
@@ -175,7 +209,9 @@ function createSmartSelection(api) {
     const deviation=median(deviations);
     let speed=null;
     if(down.length){let num=0,den=0;down.forEach((x,i)=>{const w=Math.pow(.65,down.length-1-i);num+=x.mbps*w;den+=w;});speed=num/den;}
-    const q={status:"样本不足",score:null,delay,speed,success,deviation,samples:samples.length,last:latest.at,lastError:latest.error||null};
+    const extra=r.supplement&&fresh(r.supplement,t,net.known?6*H:2*H)?r.supplement:null;
+    const deep=extra?.downloads?.find(x=>x.source==="Cloudflare"&&x.ok);
+    const q={status:"样本不足",score:null,delay,speed,deepSpeed:deep?.mbps??null,deepBytes:deep?.bytes??null,secondary:extra?.downloads?.find(x=>x.source==="CacheFly")||null,services:extra?.services||[],success,deviation,samples:samples.length,last:latest.at,lastError:latest.error||null};
     if(latest.ok===0){q.status=String(latest.error||"").includes("回调超时")?"回调超时·待复核":"最近连接失败";return q;}
     if(!latest.mbps||speed==null||delay==null){q.status="待有效下载";return q;}
     const v=100*Math.min(1,Math.log(1+speed)/Math.log(51)), l=100*Math.exp(-Math.max(0,delay-50)/350), j=deviation==null?null:100*Math.exp(-deviation/100);
@@ -217,13 +253,14 @@ function createSmartSelection(api) {
   }
   function reserve(s,opts,run,bytes,token){
     verifyLease(token);
-    if(day(now())!==s.day||s.charged+bytes>opts.budget||run.charged+bytes>RUN_BYTES)return false;
+    if(day(now())!==s.day||s.charged+bytes>opts.budget||run.charged+bytes>(run.limit??RUN_BYTES))return false;
     s.charged+=bytes;run.charged+=bytes;save(s);return true;
   }
   async function request(node,url,method,bytes,s,opts,run,token,trace=false) {
     // Reserve requested payload plus a conservative per-request allowance.
     // This is an estimate, not a physical transport-layer byte counter.
     if(quietStop(opts,run))return {skipped:true};
+    if(run.net&&!sameNetwork(run.net)){run.stop=true;run.stopReason="网络环境变化";return {skipped:true};}
     const allowance=bytes+16000;
     if(!reserve(s,opts,run,allowance,token))return {skipped:true};
     const start=now();
@@ -267,7 +304,7 @@ function createSmartSelection(api) {
     }
     // Even when both light targets fail, try the independent download target
     // to distinguish target-specific failures from a dead route.
-    for(const bytes of [2*MB,5*MB]){
+    for(const bytes of [2*MB]){
       if(!can())break;
       const r=await request(node,"https://speed.cloudflare.com/__down?bytes="+bytes+"&rr="+String(now()),"get",bytes,s,opts,run,token);
       if(r.skipped)break;
@@ -281,6 +318,32 @@ function createSmartSelection(api) {
     p.at=now();
     return p;
   }
+  // Supplemental measurements stay separate from the common 2 MB scoring samples.
+  async function supplement(node,s,net,opts,run,token){
+    const rec=getRecord(s,net,node),latest=run.samples.find(x=>x.node===node)?.sample;
+    if(!rec||!latest||latest.mbps==null||run.stop)return;
+    const info={at:now(),downloads:[],services:[]};
+    const remaining=()=>Math.min(opts.budget-s.charged,(run.limit??RUN_BYTES)-run.charged);
+    const valid=(r,sizes)=>r.ok&&r.status===200&&r.binary&&sizes.includes(r.n)&&!["html","json","text/plain"].some(x=>String(r.contentType||"").toLowerCase().includes(x))&&(!r.encoding||r.encoding==="identity");
+    const desired=latest.mbps>=15?10*MB:5*MB;
+    const size=remaining()>=desired+1100000?desired:remaining()>=5*MB+1100000?5*MB:0;
+    if(latest.mbps>=4&&size&&now()-run.start<RUN_MS-30000){
+      const r=await request(node,"https://speed.cloudflare.com/__down?bytes="+size+"&rr="+now(),"get",size,s,opts,run,token);
+      const ok=valid(r,[size]);
+      if(!r.skipped)info.downloads.push({source:"Cloudflare",bytes:size,ok,mbps:ok?8*r.n/(r.elapsed*1000):null,ms:r.elapsed});
+    }
+    if(!run.stop&&remaining()>=1048576+16000&&now()-run.start<RUN_MS-25000){
+      const r=await request(node,"https://cachefly.cachefly.net/1mb.test","get",1048576,s,opts,run,token);
+      const ok=valid(r,[1000000,1048576]);
+      if(!r.skipped)info.downloads.push({source:"CacheFly",bytes:r.n,ok,mbps:ok?8*r.n/(r.elapsed*1000):null,ms:r.elapsed});
+    }
+    for(const [name,url] of [["YouTube","https://www.youtube.com/generate_204"],["OpenAI","https://api.openai.com/v1/models"]]){
+      if(run.stop||remaining()<16000||now()-run.start>RUN_MS-20000)break;
+      const r=await request(node,url,"head",0,s,opts,run,token);
+      if(!r.skipped)info.services.push({name,responded:!!r.ok,status:r.status||null,ms:r.elapsed||null});
+    }
+    if(info.downloads.length||info.services.length){rec.supplement=info;run.supplements.push({node,...info});save(s);}
+  }
   // Decision engine: pure scoring and selection; never mutates Loon configuration.
   function choose(g,s,net,run,opts,control,t){
     const current=g.selected;
@@ -288,7 +351,8 @@ function createSmartSelection(api) {
     if(!opts.autoSelect||!inScope(opts,g.name))return result("observe_only");
     if(!g.autoEligible)return result("unsafe_group_membership");
     if(g.error||!g.nodes.includes(current))return result("selection_not_in_candidates");
-    if(!net.known)return result("network_identity_unknown");
+    if(!net.known&&!net.baseKey)return result("network_identity_unknown");
+    if(g.nodes.length===1)return result("single_node");
     if(!control||typeof control!=="object")return result("initial_baseline");
     if(control.observed!==current)return result("external_selection_hold");
     if(t<(control.holdUntil||0))return result("manual_hold");
@@ -299,7 +363,7 @@ function createSmartSelection(api) {
     const lastTwo=currentRec?.samples?.slice(-2)||[];
     const bad=lastTwo.length===2&&lastTwo.every(x=>fresh(x,t,2*H)&&completeFailure(x))&&completeFailure(thisCurrent);
     const eligible=g.nodes.filter(x=>x!==current).map(node=>({node,q:quality(getRecord(s,net,node),net,t),record:getRecord(s,net,node)}))
-      .filter(x=>x.q.score!=null&&x.q.samples>=2&&x.q.success>=80&&x.record&&t-x.record.lastDownload<=H&&x.record.samples.filter(y=>Number.isFinite(y.mbps)&&fresh(y,t,24*H)).length>=2)
+      .filter(x=>x.q.score!=null&&x.q.samples>=2&&x.q.success>=80&&x.record&&t-x.record.lastDownload<=H&&x.record.samples.filter(y=>Number.isFinite(y.mbps)&&fresh(y,t,net.known?24*H:2*H)).length>=2)
       .sort((a,b)=>b.q.score-a.q.score);
     const best=eligible.find(x=>run.samples.some(y=>y.node===x.node&&y.sample.mbps!=null&&!String(y.sample.error||"").includes("回调超时")));
     if(!best)return result("no_fresh_confirmed_candidate");
@@ -307,11 +371,11 @@ function createSmartSelection(api) {
     if(t-(control.lastSwitch||0)<30*60000)return result("switch_cooldown");
     if(cq.score==null||cq.samples<2||!thisCurrent||thisCurrent.mbps==null)return result("current_not_comparable");
     const gain=best.q.score-cq.score;
-    const significant=gain>=10||(gain>=5&&gain>=.15*cq.score&&best.q.speed>=1.25*cq.speed);
+    const significant=net.known?(gain>=10||(gain>=5&&gain>=.15*cq.score&&best.q.speed>=1.25*cq.speed)):(gain>=12&&gain>=.20*cq.score);
     if(!significant)return result("no_material_gain",{gain});
     const sampleAt=best.record.lastDownload;
     const prior=control.pending;
-    if(!prior||prior.node!==best.node||prior.sampleAt===sampleAt||prior.current!==current||t-prior.sampleAt>3*H)return result("awaiting_confirmation",{candidate:best.node,gain,sampleAt});
+    if(!prior||prior.node!==best.node||prior.sampleAt===sampleAt||prior.current!==current||t-prior.sampleAt>(net.known?3*H:2*H))return result("awaiting_confirmation",{candidate:best.node,gain,sampleAt});
     return result("confirmed_improvement",{to:best.node,gain,score:best.q.score,previousScore:cq.score});
   }
   async function manage(groups,s,net,run,opts,token){
@@ -336,7 +400,7 @@ function createSmartSelection(api) {
           const latest=await discover(config(),{...opts,groups:[g.name]},{});
           if(quietStop(opts,run)){
             d={...d,reason:"quiet_hours",to:null};state.pending=null;
-          }else if(network(config()).key!==net.key||latest.length!==1||latest[0].error||!latest[0].autoEligible||latest[0].selected!==g.selected||!latest[0].nodes.includes(d.to)||!latest[0].nodes.includes(g.selected)){
+          }else if(!sameNetwork(net)||latest.length!==1||latest[0].error||!latest[0].autoEligible||latest[0].selected!==g.selected||latest[0].selectedRaw!==g.selectedRaw||!latest[0].nodes.includes(d.to)||!latest[0].nodes.includes(g.selected)){
             d={...d,reason:"preflight_changed",to:null};
             state.pending=null;
           }else if(typeof api.setSelected!=="function"){
@@ -351,9 +415,9 @@ function createSmartSelection(api) {
             }
             const target=d.to;
             const accepted=api.setSelected(g.name,target)===true;
-            const actual=api.selected(g.name);
+            const raw=api.selected(g.name),actual=resolveNode(raw,latest[0].nodes).node;
             d={...d,accepted,actual,switched:accepted&&actual===target};
-            if(d.switched){state.observed=actual;state.lastSwitch=t;state.holdUntil=0;g.selected=actual;}
+            if(d.switched){state.observed=actual;state.lastSwitch=t;state.holdUntil=0;g.selected=actual;g.selectedRaw=raw;g.selectionMatch=resolveNode(raw,g.nodes).match;}
             else {state.observed=validName(actual)?actual:g.selected;state.holdUntil=t+2*H;d.reason="switch_not_confirmed";}
           }
         }
@@ -365,18 +429,18 @@ function createSmartSelection(api) {
     return decisions;
   }
   function buildReport(groups,s,net,opts,run){
-    return {version:VERSION,mode:opts.autoSelect?"智能选路":"观察模式",network:net.label,networkIdentified:net.known,
+    return {version:VERSION,mode:opts.autoSelect?"智能选路":"观察模式",network:net.label,networkIdentified:net.known,networkSessionScoped:!!net.baseKey,
       day:s.day,budgetMB:opts.budget/MB,chargedMB:Math.round(s.charged/MB*100)/100,receivedMB:Math.round(s.actual/MB*100)/100,
       batch:run?{tested:run.tested,chargedMB:Math.round(run.charged/MB*100)/100,stop:run.stop,stopReason:run.stopReason||null,
         elapsedMs:now()-run.start,uniqueCandidates:unique(groups.flatMap(g=>g.nodes)).length,
         remainingThisRun:unique(groups.flatMap(g=>g.nodes)).filter(x=>!run.tested.includes(x)).length,
-        samples:run.samples||[],egress:run.egress||[],deferred:run.deferred||[],decisions:run.decisions||[]}:null,
+        samples:run.samples||[],supplements:run.supplements||[],budgetThisRunMB:Math.round((run.limit??RUN_BYTES)/MB*100)/100,egress:run.egress||[],deferred:run.deferred||[],decisions:run.decisions||[]}:null,
       groups:groups.map(g=>{const rows=g.nodes.map(node=>({node,current:node===g.selected,...quality(getRecord(s,net,node),net,now()),...retryInfo(getRecord(s,net,node))})).sort((a,b)=>(b.score??-1)-(a.score??-1)||a.node.localeCompare(b.node));
-        return {name:g.name,selected:g.selected,selectedInCandidates:g.nodes.includes(g.selected),autoEligible:g.autoEligible,count:g.nodes.length,skipped:g.skipped,error:g.error,discovery:g.discovery,ranked:rows.filter(r=>r.score!=null).length,rows};})};
+        return {name:g.name,selected:g.selected,selectedRaw:g.selectedRaw||g.selected,selectionMatch:g.selectionMatch||"unknown",selectedInCandidates:g.nodes.includes(g.selected),autoEligible:g.autoEligible,count:g.nodes.length,skipped:g.skipped,error:g.error,discovery:g.discovery,ranked:rows.filter(r=>r.score!=null).length,rows};})};
   }
   function summary(r){
     const lines=[r.mode==="智能选路"?"自动选路已开启":"仅检测模式",`今日测速预算：${r.chargedMB} / ${r.budgetMB} MB`];
-    const reasons={observe_only:"仅检测",unsafe_group_membership:"保留原策略",selection_not_in_candidates:"请检查当前节点",network_identity_unknown:"暂不切换",initial_baseline:"正在收集数据",external_selection_hold:"保留手动选择",manual_hold:"保留手动选择",no_fresh_confirmed_candidate:"继续观察",switch_cooldown:"保持当前线路",current_not_comparable:"继续观察",no_material_gain:"保持当前线路",awaiting_confirmation:"发现更优线路，继续确认",preflight_changed:"策略组已变化",selection_api_unavailable:"无法切换",switch_not_confirmed:"切换未成功",decision_or_api_error:"选路暂不可用",run_interrupted:"检测未完成",quiet_hours:"休眠中"};
+    const reasons={observe_only:"仅检测",unsafe_group_membership:"保留原策略",selection_not_in_candidates:"请检查当前节点",network_identity_unknown:"暂不切换",single_node:"仅有一条线路",initial_baseline:"正在收集数据",external_selection_hold:"保留手动选择",manual_hold:"保留手动选择",no_fresh_confirmed_candidate:"继续观察",switch_cooldown:"保持当前线路",current_not_comparable:"继续观察",no_material_gain:"保持当前线路",awaiting_confirmation:"发现更优线路，继续确认",preflight_changed:"策略组已变化",selection_api_unavailable:"无法切换",switch_not_confirmed:"切换未成功",decision_or_api_error:"选路暂不可用",run_interrupted:"检测未完成",quiet_hours:"休眠中"};
     if(r.batch){
       lines.push(`本次检测：${r.batch.tested.length} 条线路`);
       if(r.batch.stopReason==="休眠时段")lines.push("已进入休眠时段");
@@ -386,6 +450,7 @@ function createSmartSelection(api) {
       lines.push("\n"+g.name);
       const current=g.rows.find(x=>x.current);
       lines.push("当前："+(g.selected||"未选择")+(current&&current.score!=null?` · ${current.score} 分 · ${format(current.speed)} Mbps`:""));
+      if(current?.deepSpeed!=null)lines.push("大文件下载："+format(current.deepSpeed)+" Mbps");
       const best=g.rows.find(x=>x.score!=null);
       if(best&&best.node!==g.selected)lines.push(`推荐：${best.node} · ${best.score} 分`);
       const decision=r.batch?.decisions.find(x=>x.group===g.name);
@@ -406,22 +471,21 @@ function createSmartSelection(api) {
       api.log("SMART_SELECTION_DIAGNOSTIC_BEGIN");api.log(JSON.stringify(report));api.log("SMART_SELECTION_DIAGNOSTIC_END");
       return {title:"休眠中",content:"休眠时段 "+quietLabel(opts)+"，结束后恢复自动检测。",report};
     }
-    const c=config(),net=network(c);
+    const c=config();let net=network(c);
     const token=claim();
     if(!token)return {title:"Smart Selection",content:"已有任务执行，稍后重试"};
     try{
       let s=load();
+      if(!isReport){net=sessionNetwork(s,net,tag);save(s);}else if(!net.known&&s.networkSession?.base==="unknown"){net={...net,baseKey:net.key,key:"unknown-"+s.networkSession.epoch};}
       const groups=await discover(c,opts,context);
       if(isReport){const report=buildReport(groups,s,net,opts,null);api.log(JSON.stringify(report));return {title:"线路质量报告",content:summary(report),report};}
-      // Preserve a late-day reserve during automatic checks; manual runs use the full cap.
-      const hour=new Date(now()).getHours();
-      const cap=tag.includes("定时检测")||tag.includes("网络变化")?Math.floor(opts.budget*(hour<12?.5:hour<18?.75:1)):opts.budget;
-      const probeOpts={...opts,budget:cap};
-      const run={start:now(),charged:0,actual:0,tested:[],samples:[],egress:[],deferred:[],decisions:[],stop:false,stopReason:null};
+      const automatic=tag.includes("定时检测")||tag.includes("网络变化")||tag.includes("自动检测");
+      const plan=budgetPlan(opts,s,now(),automatic),probeOpts=opts;
+      const run={start:now(),net,limit:plan.limit,charged:0,actual:0,tested:[],samples:[],supplements:[],egress:[],deferred:[],decisions:[],stop:false,stopReason:null};
       const candidates=queue(groups,s,net,unified);
       const decided=new Set();
       async function checkpoint(final=false){
-        if(quietStop(opts,run)||run.stop||network(config()).key!==net.key)return;
+        if(quietStop(opts,run)||run.stop||!sameNetwork(net))return;
         const tested=new Map(run.samples.map(x=>[x.node,x.sample]));
         const ready=groups.filter(g=>!decided.has(g.name)&&(final||(
           opts.autoSelect&&inScope(opts,g.name)&&g.autoEligible&&
@@ -438,7 +502,7 @@ function createSmartSelection(api) {
       async function observeEgress(){
         if(!unified||quietStop(opts,run)||run.stop)return;
         for(const item of run.samples.filter(x=>x.sample.ok>0&&!run.egress.some(e=>e.node===x.node))){
-          if(run.stop||now()-run.start>RUN_MS-20000||network(config()).key!==net.key)break;
+          if(run.stop||now()-run.start>RUN_MS-20000||!sameNetwork(net))break;
           const r=await request(item.node,"https://speed.cloudflare.com/cdn-cgi/trace","get",4096,s,probeOpts,run,token,true);
           if(r.skipped)break;
           if(r.ok){
@@ -454,17 +518,22 @@ function createSmartSelection(api) {
           await observeEgress();
         }
         if(run.stop){run.stopReason=run.stopReason||"请求异常，提前结束";break;}
+        if((plan.deepTurn||tag.includes("立即检测"))&&run.tested.length>=2&&run.samples.filter(x=>x.sample.mbps!=null).length>=2&&run.limit-run.charged>=6.1*MB&&run.limit-run.charged<8.2*MB){run.stopReason="安排大文件测速";break;}
         if(run.tested.length>=BATCH){run.stopReason="达到单轮节点上限";break;}
         if(now()-run.start>RUN_MS-20000){run.stopReason="达到单轮时间上限";break;}
         if(s.charged+2*MB+48000>probeOpts.budget){run.stopReason="当日剩余预算不足";break;}
-        if(run.charged+2*MB+48000>RUN_BYTES){run.stopReason="达到单轮流量上限";break;}
+        if(run.charged+2*MB+48000>run.limit){run.stopReason="达到单轮流量上限";break;}
         // Abort if identified Wi-Fi changes during a batch.
-        if(network(config()).key!==net.key){run.stop=true;run.stopReason="网络环境变化";break;}
+        if(!sameNetwork(net)){run.stop=true;run.stopReason="网络环境变化";break;}
         const sample=await probe(node,s,probeOpts,run,token);
-        if(sample.attempts){if(run.stopReason!=="休眠时段"||sample.attempts>=3)record(s,net,node,sample);run.tested.push(node);run.samples.push({node,sample});api.log(JSON.stringify({node,sample}));save(s);}
+        if(sample.attempts){if(!["休眠时段","网络环境变化"].includes(run.stopReason)||sample.attempts>=3)record(s,net,node,sample);run.tested.push(node);run.samples.push({node,sample});api.log(JSON.stringify({node,sample}));save(s);}
       }
-      // Complete eligible group decisions before optional diagnostics can stall.
       await checkpoint(true);
+      if(!run.stop&&(tag.includes("立即检测")||automatic)&&!quietStop(opts,run)){
+        const eligible=run.samples.filter(x=>x.sample.mbps!=null).sort((a,b)=>
+          (getRecord(s,net,a.node)?.supplement?.at||0)-(getRecord(s,net,b.node)?.supplement?.at||0)||b.sample.mbps-a.sample.mbps);
+        if(eligible.length)await supplement(eligible[0].node,s,net,opts,run,token);
+      }
       await observeEgress();
       for(const g of groups.filter(x=>!decided.has(x.name))){
         const reason=!opts.autoSelect||!inScope(opts,g.name)?"observe_only":!g.autoEligible?"unsafe_group_membership":g.error||!g.nodes.includes(g.selected)?"selection_not_in_candidates":run.stopReason==="休眠时段"?"quiet_hours":"run_interrupted";
@@ -477,7 +546,7 @@ function createSmartSelection(api) {
       s.cursor=(s.cursor||0)+1;prune(s);s.last=now();save(s);
       if(!run.stopReason)run.stopReason=run.stop?"请求异常，提前结束":candidates.length===0?(run.deferred.length?"故障节点退避中":"没有可测速节点"):"本轮候选检测完成";
       const report=buildReport(groups,s,net,opts,run);
-      report.diagnostic={schema:3,settings:{quietHours:{enabled:opts.quiet.enabled,start:clockText(opts.quiet.start),end:clockText(opts.quiet.end)},autoSelect:opts.autoSelect,scopeMode:opts.managed.length?"specified":"all",managedGroups:opts.managed,matchedManagedGroups:opts.autoSelect?groups.filter(g=>inScope(opts,g.name)&&g.autoEligible).map(g=>g.name):[],groupTypeVerification:"not_exposed_by_documented_api"},generatedAt:new Date(now()).toISOString(),scope:unified?"all_configured_groups":"configured_scope",checks:{
+      report.diagnostic={schema:4,settings:{quietHours:{enabled:opts.quiet.enabled,start:clockText(opts.quiet.start),end:clockText(opts.quiet.end)},autoSelect:opts.autoSelect,scopeMode:opts.managed.length?"specified":"all",managedGroups:opts.managed,matchedManagedGroups:opts.autoSelect?groups.filter(g=>inScope(opts,g.name)&&g.autoEligible).map(g=>g.name):[],groupTypeVerification:"not_exposed_by_documented_api"},generatedAt:new Date(now()).toISOString(),scope:unified?"all_configured_groups":"configured_scope",checks:{
         groupDiscovery:groups.length>0&&groups.every(g=>!g.error)?"pass":groups.some(g=>!g.error)?"partial":"fail",
         selectedRead:groups.every(g=>g.selected)?"pass":"partial",
         selectedMembership:groups.every(g=>g.selected&&g.nodes.includes(g.selected))?"pass":"mismatch_or_unknown",
@@ -492,7 +561,7 @@ function createSmartSelection(api) {
       return {title:run.stopReason==="休眠时段"?"休眠中":"线路优选",content:summary(report),report};
     }finally{release(token);}
   }
-  return {run,quality,queue,options,network,newState,buildReport,choose,quietAt};
+  return {run,quality,queue,options,network,newState,buildReport,choose,quietAt,resolveNode,budgetPlan};
 }
 
 if (typeof module !== "undefined" && module.exports) {

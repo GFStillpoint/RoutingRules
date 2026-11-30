@@ -6,16 +6,16 @@ Review all README files for every development change and update affected user-fa
 
 ## Smart Selection technical reference
 
-Current candidate: 1.0.0-rc.4. The core measurement engine has device evidence from previous builds; actual automatic switching and new quiet-hours behavior require device acceptance. The underlying Loon group type is not reliably exposed. Only configure node-only select groups for automatic selection; explicit scope is available for other configurations. Runtime measurements are shared by node and network identity. The stored daily ledger is an estimate, not carrier accounting.
+Current candidate: 1.0.0-rc.5. The core measurement engine has device evidence from previous builds; actual automatic switching and new quiet-hours behavior require device acceptance. The underlying Loon group type is not reliably exposed. Only configure node-only select groups for automatic selection; explicit scope is available for other configurations. Runtime measurements are shared by node and network identity. The stored daily ledger is an estimate, not carrier accounting.
 
 ## 测量与决策 / Measurement and decisions
 
 - Google/Apple HTTPS HEAD (5 s timeout), Cloudflare binary download (2 MB, adaptive 5 MB, 15 s timeout). Valid download requires HTTP 200 and exact byte length; TLS verified, no redirects. Serial probing, pre-charge requested bytes plus 16 KB allowance. Effective end-to-end throughput, not peak bandwidth.
 - 评分：下载40%、HTTP响应20%、历史请求成功率30%、同目标重复请求波动10%；缺少波动时其余权重归一化。历史速度近期加权，未知及过期样本不用于切换。失败自动复检退避1/2/4/6小时；优先覆盖未测节点。
 - 普通切换须当前与候选本轮均有可比较下载、候选至少2次有效样本、成功率≥80%、下载记录不超过1小时；评分至少提升10分，或同时提升至少5分及15%且速度提升至少25%，连续两轮确认。已确认故障（连续两轮完整检测且无有效下载）允许跳过普通冷却；未回调不能当作已确认故障。当前与候选必须精确属于同一组。
-- 独立决策，操作前重新读取成员和当前选择，写入后回读验证；外部选择保护2小时，切换失败保护2小时。网络身份未识别时不自动修改策略；网络变化触发重检，Wi-Fi 历史按本地 SSID 哈希区分。在复检已知故障节点及可选出口诊断之前，先完成已经取得可比较样本的独立管理组决策；每组每轮只决策一次。回调未结束或网络变化后不再启动新的切换或请求，已完成的决策保留。诊断报告列出实际传入的自动选路开关、全选或指定范围、符合条件的管理组名单；观察模式不代表切换失败。未检测到用户操作发生的精确时间，只能通过两次巡检选择变化推断。
-- 定时任务在12点前最多使用当天预算50%，18点前75%，之后100%；手动诊断可使用剩余全天预算。预算是预扣估算而非运营商精确计数；失败仍计入，响应超出预期及协议开销可能增加消耗。存储租约为尽力互斥，非原子锁。
-- 手动出口观察只输出本轮匿名编号和服务数据中心，不输出原始IP；不同编号只能证明观察到不同出口，非每次请求的完整路由验证。第二个独立下载服务暂未实现。
+- 独立决策，操作前重新读取成员和当前选择，写入后回读验证；外部选择保护2小时，切换失败保护2小时。网络身份未识别时使用网络变化事件划分短期会话，严格要求同轮有效样本和连续确认；网络变化触发重检，Wi-Fi 历史按本地 SSID 哈希区分。在复检已知故障节点及可选出口诊断之前，先完成已经取得可比较样本的独立管理组决策；每组每轮只决策一次。回调未结束或网络变化后不再启动新的切换或请求，已完成的决策保留。诊断报告列出实际传入的自动选路开关、全选或指定范围、符合条件的管理组名单；观察模式不代表切换失败。未检测到用户操作发生的精确时间，只能通过两次巡检选择变化推断。
+- 定时任务按剩余预算、剩余非休眠时间和周期动态分配；手动检测使用全天剩余预算，单轮仍限16 MB。预算是预扣估算而非运营商精确计数；失败仍计入，响应超出预期及协议开销可能增加消耗。存储租约为尽力互斥，非原子锁。
+- 手动出口观察只输出本轮匿名编号和服务数据中心，不输出原始IP；不同编号只能证明观察到不同出口，非每次请求的完整路由验证。补充测速使用 CacheFly 固定 1 MiB 文件（允许十进制 1 MB）；Cloudflare 5/10 MB 自适应测试单独展示，不混入统一 2 MB 排名；YouTube/OpenAI HEAD 只代表 HTTP 可达，不证明登录或实际业务可用。
 
 
 
@@ -34,3 +34,7 @@ The user-facing result shows current/recommended nodes, budget and plain-languag
 Mock tests cover group discovery, isolation, ranking, shared budget, failure backoff, route observation, selection safeguards, and quiet-hours boundaries. GitHub Actions runs plugin tests separately from rule updates. Device testing is required for Loon plugin parsing, background scheduling and actual selection writes.
 
 References: [Loon Script API](https://nsloon.app/docs/Script/script_api/), [Plugin arguments](https://nsloon.app/docs/Plugin/), [Script syntax](https://nsloon.app/docs/Script/script_v2/), [Cloudflare speedtest](https://github.com/cloudflare/speedtest).
+
+## RC.5 measurements
+
+Exact membership wins. Narrow normalization of width, whitespace and explicit `节点(中转/直连)` spelling is accepted only for a unique candidate. Request and switch targets remain original candidate names; raw selection is checked again before writing. Unknown network sessions use the network-change trigger, not a guessed cellular field. Unknown-to-unknown changes that Loon does not report cannot be reliably detected. Supplemental endpoints require device validation. Larger-file results measure end-to-end HTTP throughput, not physical bandwidth. Sources: https://nsloon.app/docs/Script/script_api/ ; https://github.com/cloudflare/speedtest ; https://docs.rs/nd300/latest/src/nd_300/speedtest/cachefly.rs.html .

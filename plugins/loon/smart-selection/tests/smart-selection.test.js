@@ -7,7 +7,7 @@ function mockTests(factory){
       let time=custom.startTime??new Date(2026,10,28,8,0,0).getTime(),store=new Map(),calls=[],logs=[],writes=0;
       const groups=custom.groups||{"所有可用线路":["JP-fast","JP-slow","US","HK","DIRECT","剩余流量: 100 GB"],"美国线路":["US"],"香港线路":["HK"],"日本线路":["JP-fast","JP-slow"]};
       const selected=custom.selected||{"所有可用线路":"JP-slow","美国线路":"US","香港线路":"HK","日本线路":"JP-slow"};
-      let timerCallback=null;const changes=[];const api={setSelected:(g,n)=>{changes.push([g,n]);if(custom.rejectSwitch)return false;selected[g]=n;return true;},now:()=>time,random:()=>.123,config:()=>JSON.stringify({all_policy_groups:Object.keys(groups),all_buildin_nodes:["DIRECT","REJECT"],ssid:"mock-wifi"}),members:(n,cb)=>cb(JSON.stringify(custom.typed?groups[n].map(x=>typeof x==="string"?{name:x,type:Object.prototype.hasOwnProperty.call(groups,x)?"group":"node"}:x):groups[n])),selected:n=>selected[n]||"",read:k=>store.get(k)||"",write:(k,v)=>{writes++;if(custom.writeFail)return false;store.set(k,v);return true;},timer:cb=>{timerCallback=cb;return 0;},clear:()=>{timerCallback=null;},log:s=>logs.push(s),request:(method,o,cb)=>{
+      let timerCallback=null;const changes=[];const api={setSelected:(g,n)=>{changes.push([g,n]);if(custom.rejectSwitch)return false;selected[g]=n;return true;},now:()=>time,random:()=>.123,config:()=>JSON.stringify({all_policy_groups:Object.keys(groups),all_buildin_nodes:["DIRECT","REJECT"],ssid:custom.ssid===undefined?"mock-wifi":custom.ssid}),members:(n,cb)=>cb(JSON.stringify(custom.typed?groups[n].map(x=>typeof x==="string"?{name:x,type:Object.prototype.hasOwnProperty.call(groups,x)?"group":"node"}:x):groups[n])),selected:n=>selected[n]||"",read:k=>store.get(k)||"",write:(k,v)=>{writes++;if(custom.writeFail)return false;store.set(k,v);return true;},timer:cb=>{timerCallback=cb;return 0;},clear:()=>{timerCallback=null;},log:s=>logs.push(s),request:(method,o,cb)=>{
         calls.push({method,node:o.node,url:o.url,timeout:o.timeout,secure:o.insecure===false});
         if((custom.watchdog||[]).includes(o.node)){time+=o.timeout+4000;const fire=timerCallback;if(fire)fire();return;}
         let fail=(custom.fail||[]).includes(o.node);
@@ -16,7 +16,7 @@ function mockTests(factory){
           time+=200;const ip=o.node==="JP-fast"?"203.0.113.11":"203.0.113.22";
           cb(null,{status:200,headers:{"content-type":"text/plain"}},"ip="+ip+"\ncolo=NRT\n");return;
         }
-        const m=/bytes=(\d+)/.exec(o.url),n=m?Number(m[1]):0;
+        const m=/bytes=(\d+)/.exec(o.url),n=m?Number(m[1]):o.url.includes("cachefly")?1048576:0;
         if(method==="head"){time+=o.node==="JP-slow"?70:130;cb(null,{status:o.url.includes("gstatic")?204:200,headers:{}},new Uint8Array(0));return;}
         time+=o.node==="JP-slow"?4000:400;
         cb(null,{status:200,headers:{"content-type":"application/octet-stream"}},new Uint8Array(custom.badLength?n-1:n));
@@ -122,8 +122,7 @@ function mockTests(factory){
     check(broken.selected["日本线路"]==="JP-fast","confirmed failure recovery");
     const phased=mock(),ph=factory(phased.api);for(let i=0;i<8;i++)await ph.run({dailyMB:50},{tag:"定时检测"});
     const pr=(await ph.run({dailyMB:50},{tag:"质量报告"})).report;
-    const hour=new Date(phased.api.now()).getHours(),max=50*(hour<12?.5:hour<18?.75:1);
-    check(pr.chargedMB<=max,"automatic phased budget");
+    check(pr.chargedMB<=50&&pr.chargedMB>25,"dynamic allocation respects daily budget without fixed morning ceiling");
     const stalledOptions={fail:["US"],watchdog:[]},stalled=mock(stalledOptions),sc=factory(stalled.api);
     await sc.run(settings,{});stalled.advance(31*60000);await sc.run(settings,{});stalled.advance(31*60000);
     stalledOptions.watchdog.push("US");
@@ -178,6 +177,23 @@ function mockTests(factory){
     check(sr2.report.batch===null,"read-only status remains accessible");
     const userView=(await factory(mock().api).run({},{tag:"立即检测"})).content;
     check(userView.includes("今日测速预算")&&!userView.includes("预扣")&&!userView.includes("诊断")&&!userView.includes("watchdog"),"user-facing result excludes implementation details");
+    const upgrade=factory(mock().api);
+    check(upgrade.resolveNode("香港节点(中转)②",["香港中转节点①","香港中转节点②"]).node==="香港中转节点②","specific renamed node resolves");
+    check(upgrade.resolveNode("香港节点(中转)②",["香港中转节点②","香港（中转）节点②"]).match==="ambiguous","ambiguity rejected");
+    check(upgrade.resolveNode("香港节点(中转)②",["香港中转节点②","香港节点(中转)②"]).match==="exact","exact match wins");
+    const mobile=mock({ssid:""}),mobileCore=factory(mobile.api);
+    for(let i=0;i<4;i++){await mobileCore.run(settings,{});mobile.advance(31*60000);}
+    check(mobile.selected["日本线路"]==="JP-fast","unknown network allows strictly confirmed same-batch switch");
+    const oldEpoch=JSON.parse(mobile.store.get("routingrules.smart-selection.v1")).networkSession.epoch;
+    await mobileCore.run(settings,{tag:"网络变化"});
+    check(JSON.parse(mobile.store.get("routingrules.smart-selection.v1")).networkSession.epoch!==oldEpoch,"network change invalidates unknown comparison epoch");
+    const plan=upgrade.budgetPlan(upgrade.options({}),{charged:149500000,cursor:1},local(14),true);
+    check(plan.limit>=2048000&&plan.limit<=50500000,"afternoon remaining budget usable");
+    const extra=mock(),ex=(await factory(extra.api).run({},{tag:"立即检测"})).report;
+    check(ex.batch.supplements.length===1&&ex.batch.supplements[0].downloads.some(d=>d.source==="Cloudflare"&&d.bytes>=5000000&&d.ok),"larger download for healthy candidate");
+    check(ex.batch.supplements[0].downloads.some(d=>d.source==="CacheFly"&&d.ok),"independent fixed-size CDN download");
+    check(ex.batch.supplements[0].services.some(d=>d.name==="OpenAI")&&ex.batch.supplements[0].services.some(d=>d.name==="YouTube"),"real-service HTTP response probes");
+    check(ex.chargedMB<=16&&ex.batch.samples.every(x=>x.sample.bytes<=2000000),"supplemental data bounded and base comparison preserved");
     return {passed};
   })();
 }
