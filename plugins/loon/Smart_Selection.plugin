@@ -1,11 +1,12 @@
 #!name = Smart Selection
-#!desc = 综合速度、延迟和稳定性，为各策略组自动选择优质线路。
+#!desc = 自动优选线路，发现连接故障后切换至可用节点。
 #!system = iOS,iPadOS
 #!loon_version = 3.5.1(983)
 
 [Argument]
 groups = input,"",type=string,tag=管理策略组,desc=留空管理全部线路组；多个组名用英文分号隔开
 autoSelect = switch,true,type=boolean,tag=自动选路,desc=根据线路质量自动选择节点
+autoRecovery = switch,true,type=boolean,tag=自动故障恢复,desc=当前线路失效时自动选择可用线路
 autoProbe = switch,true,type=boolean,tag=自动检测,desc=每30分钟及网络变化时检测线路
 dailyMB = select,200,100,50,300,type=number,tag=每日测速预算（MB）,desc=所有策略组共享
 quietEnabled = switch,true,type=boolean,tag=休眠时段,desc=休眠期间暂停测速与选路
@@ -14,6 +15,7 @@ quietEnd = input,"08:00",type=string,tag=休眠结束,desc=24小时制 HH:mm
 notify = switch,false,type=boolean,tag=切换通知,desc=线路切换成功时通知
 
 [Script]
-generic then script("https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/smart-selection/Smart_Selection.js?v=1.0.0-rc.5", {${dailyMB}, ${groups}, ${autoSelect}, ${notify}, ${quietEnabled}, ${quietStart}, ${quietEnd}}) with tag="Smart Selection · 立即检测", timeout=220, img_url="gauge.system"
-cron "*/30 * * * *" then script("https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/smart-selection/Smart_Selection.js?v=1.0.0-rc.5", {${dailyMB}, ${groups}, ${autoSelect}, ${notify}, ${quietEnabled}, ${quietStart}, ${quietEnd}}) with enable=${autoProbe}, tag="Smart Selection · 定时检测", timeout=220
-network-changed then script("https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/smart-selection/Smart_Selection.js?v=1.0.0-rc.5", {${dailyMB}, ${groups}, ${autoSelect}, ${notify}, ${quietEnabled}, ${quietStart}, ${quietEnd}}) with enable=${autoProbe}, tag="Smart Selection · 网络变化", timeout=220
+generic then script("https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/smart-selection/Smart_Selection.js?v=1.0.0-rc.6", {${dailyMB}, ${groups}, ${autoSelect}, ${notify}, ${quietEnabled}, ${quietStart}, ${quietEnd}, ${autoRecovery}, ${autoProbe}}) with tag="Smart Selection · 立即检测", timeout=220, img_url="gauge.system"
+cron "*/30 * * * *" then script("https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/smart-selection/Smart_Selection.js?v=1.0.0-rc.6", {${dailyMB}, ${groups}, ${autoSelect}, ${notify}, ${quietEnabled}, ${quietStart}, ${quietEnd}, ${autoRecovery}, ${autoProbe}}) with enable=${autoProbe}, tag="Smart Selection · 定时检测", timeout=220
+cron "* * * * *" then script("https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/smart-selection/Smart_Selection.js?v=1.0.0-rc.6", {${dailyMB}, ${groups}, ${autoSelect}, ${notify}, ${quietEnabled}, ${quietStart}, ${quietEnd}, ${autoRecovery}, ${autoProbe}}) with enable=${autoRecovery}, tag="Smart Selection · 连接保障", timeout=90
+network-changed then script("https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/smart-selection/Smart_Selection.js?v=1.0.0-rc.6", {${dailyMB}, ${groups}, ${autoSelect}, ${notify}, ${quietEnabled}, ${quietStart}, ${quietEnd}, ${autoRecovery}, ${autoProbe}}) with tag="Smart Selection · 网络变化", timeout=220

@@ -2,6 +2,8 @@
 const createSmartSelection = require("../Smart_Selection.js");
 function mockTests(factory){
   return (async()=>{
+    const originalFactory=factory;
+    factory=api=>{const core=originalFactory(api);return {...core,run:(args={},ctx={})=>core.run({autoRecovery:false,...args},ctx)};};
     let passed=0;const check=(v,label)=>{if(!v)throw Error("FAIL: "+label);passed++;};
     function mock(custom={}){
       let time=custom.startTime??new Date(2026,10,28,8,0,0).getTime(),store=new Map(),calls=[],logs=[],writes=0;
@@ -194,6 +196,52 @@ function mockTests(factory){
     check(ex.batch.supplements[0].downloads.some(d=>d.source==="CacheFly"&&d.ok),"independent fixed-size CDN download");
     check(ex.batch.supplements[0].services.some(d=>d.name==="OpenAI")&&ex.batch.supplements[0].services.some(d=>d.name==="YouTube"),"real-service HTTP response probes");
     check(ex.chargedMB<=16&&ex.batch.samples.every(x=>x.sample.bytes<=2000000),"supplemental data bounded and base comparison preserved");
+    const guardArgs={autoRecovery:true,autoSelect:true,groups:"日本线路"};
+    const guardTag={tag:"连接保障"};
+    const defaultsGuard=originalFactory(mock().api).options({});
+    check(defaultsGuard.autoRecovery&&originalFactory(mock().api).recoveryReserve(defaultsGuard)===40000000,"default recovery reserve within total budget");
+    const stable=mock(),stableCore=originalFactory(stable.api);
+    const stableRun=await stableCore.run(guardArgs,guardTag);
+    check(stableRun.report.health.status==="checked"&&stable.calls.length===1&&stable.calls.every(c=>c.method==="head")&&stable.changes.length===0,"healthy current uses one HEAD only");
+    const dead=mock({fail:["JP-slow"]}),deadCore=originalFactory(dead.api);
+    const initial=deadCore.newState(dead.api.now());initial.charged=160000000;initial.actual=150000000;
+    initial.control={};const networkKey=deadCore.network(JSON.parse(dead.api.config())).key;
+    initial.control[JSON.stringify([networkKey,"日本线路"])]={observed:"JP-slow",holdUntil:dead.api.now()+7200000,lastSwitch:dead.api.now(),pending:null};
+    dead.store.set("routingrules.smart-selection.v1",JSON.stringify(initial));
+    const restored=await deadCore.run(guardArgs,guardTag);
+    check(restored.report.health.status==="recovered"&&dead.selected["日本线路"]==="JP-fast"&&dead.changes.length===1,"rapid failover despite quality budget and manual hold");
+    check(dead.calls.length===4&&dead.calls.every(c=>c.method==="head")&&restored.report.recoveryChargedMB===.032&&restored.report.chargedMB<=200,"two targets on current and backup, bounded separate ledger");
+    check(dead.selected["所有可用线路"]==="JP-slow","never switches excluded group");
+    const failRecord=JSON.parse(dead.store.get("routingrules.smart-selection.v1"));
+    check(failRecord.healthFaults[JSON.stringify([networkKey,"JP-slow"])]>dead.api.now(),"failed node marked for cooldown");
+    check(failRecord.control[JSON.stringify([networkKey,"日本线路"])].observed==="JP-fast","quality control synchronized");
+    const noBackup=mock({fail:["JP-slow","JP-fast"]}),nb=await originalFactory(noBackup.api).run(guardArgs,guardTag);
+    check(noBackup.changes.length===0&&nb.report.health.decisions[0].reason==="no_available_backup","no healthy backup means no write");
+    const guardStall=mock({watchdog:["JP-slow"]}),stalledGuard=await originalFactory(guardStall.api).run(guardArgs,guardTag);
+    check(stalledGuard.report.health.stop&&guardStall.changes.length===0,"unreturned callback never treated as confirmed failure");
+    const inactive=mock({fail:["JP-slow"]});await originalFactory(inactive.api).run({...guardArgs,autoSelect:false},guardTag);
+    check(inactive.calls.length===0&&inactive.changes.length===0,"global auto selection disables recovery");
+    const disabledGuard=mock({fail:["JP-slow"]});await originalFactory(disabledGuard.api).run({...guardArgs,autoRecovery:false},guardTag);
+    check(disabledGuard.calls.length===0&&disabledGuard.changes.length===0,"recovery toggle disables guard");
+    const quietGuard=mock({startTime:local(3),fail:["JP-slow"]});await originalFactory(quietGuard.api).run(guardArgs,guardTag);
+    check(quietGuard.calls.length===0&&quietGuard.changes.length===0,"recovery respects quiet hours");
+    const exhausted=mock({fail:["JP-slow"]}),ec=originalFactory(exhausted.api),es=ec.newState(exhausted.api.now());es.charged=200000000;es.recoveryCharged=40000000;exhausted.store.set("routingrules.smart-selection.v1",JSON.stringify(es));
+    await ec.run(guardArgs,guardTag);check(exhausted.calls.length===0&&exhausted.changes.length===0,"total and reserved limits enforced");
+    const multi=mock({groups:{A:["JP-slow","JP-fast"],B:["JP-slow","JP-fast"],C:["JP-slow","DIRECT"]},selected:{A:"JP-slow",B:"JP-slow",C:"JP-slow"},fail:["JP-slow"]});
+    const multiResult=await originalFactory(multi.api).run({autoRecovery:true},guardTag);
+    check(multi.calls.length===4&&multi.changes.length===2&&multi.selected.C==="JP-slow"&&multiResult.report.health.status==="recovered","deduplicate current and backup across groups; mixed group untouched");
+    const mobileGuard=mock({ssid:"",fail:["JP-slow"]});await originalFactory(mobileGuard.api).run(guardArgs,guardTag);
+    check(mobileGuard.selected["日本线路"]==="JP-fast","same-run recovery works without SSID");
+    const priority=mock({fail:["JP-slow"]});const prio=await originalFactory(priority.api).run(guardArgs,{tag:"定时检测"});
+    check(prio.report.health.status==="recovered"&&priority.calls.every(c=>c.method==="head"),"scheduled quality run restores service before any download");
+    const event=mock({fail:["JP-slow"]});await originalFactory(event.api).run({...guardArgs,autoProbe:false},{tag:"网络变化"});
+    check(event.selected["日本线路"]==="JP-fast","network-change recovery independent of scheduled quality toggle");
+    const rejecting=mock({fail:["JP-slow"],rejectSwitch:true});const rejected=await originalFactory(rejecting.api).run(guardArgs,guardTag);
+    check(rejected.report.health.decisions[0].reason==="switch_not_confirmed"&&rejecting.selected["日本线路"]==="JP-slow","failed writes not counted as recovery");
+    const aliasGuard=mock({groups:{HK:["香港中转节点①","香港中转节点②"]},selected:{HK:"香港节点(中转)②"},fail:["香港中转节点②"]});await originalFactory(aliasGuard.api).run({autoRecovery:true},guardTag);
+    check(aliasGuard.selected.HK==="香港中转节点①"&&aliasGuard.calls.every(c=>c.node==="香港中转节点①"||c.node==="香港中转节点②"),"alias recovery uses original candidate names");
+    const boundaryGuard=mock({startTime:local(23,59,59,950),fail:["JP-slow"]});await originalFactory(boundaryGuard.api).run(guardArgs,guardTag);
+    check(boundaryGuard.calls.length===1&&boundaryGuard.changes.length===0,"no recovery requests or writes after quiet boundary");
     return {passed};
   })();
 }

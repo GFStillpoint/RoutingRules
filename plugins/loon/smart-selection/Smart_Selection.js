@@ -1,9 +1,9 @@
-// Smart Selection 1.0.0-rc.5 | RoutingRules | quality-based selection
+// Smart Selection 1.0.0-rc.6 | RoutingRules | quality-based selection
 // Loon 3.5.1 (983)+. Scoped leaf groups only; no MitM or credential collection.
 function createSmartSelection(api) {
   "use strict";
-  const VERSION="1.0.0-rc.5", KEY="routingrules.smart-selection.v1", LOCK=KEY+".lease";
-  const MB=1000000, H=3600000, BATCH=6, RUN_BYTES=16*MB, RUN_MS=155000;
+  const VERSION="1.0.0-rc.6", KEY="routingrules.smart-selection.v1", LOCK=KEY+".lease";
+  const MB=1000000, H=3600000, BATCH=6, RUN_BYTES=16*MB, RUN_MS=155000, HEALTH_BYTES=320000, HEALTH_MS=45000, HEALTH_COST=8000;
   const now=api.now, own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   const unique=a=>Array.from(new Set(a));
   const validName=x=>typeof x==="string"&&x.trim().length>0&&x.length<=300;
@@ -52,7 +52,7 @@ function createSmartSelection(api) {
       quiet.start=clock(args.quietStart,"00:00");quiet.end=clock(args.quietEnd,"08:00");
       if(quiet.start===quiet.end)throw Error("休眠开始时间和结束时间不能相同");
     }
-    return {budget:budget*MB,groups:unique(groups),managed:unique(managed),autoSelect:args.autoSelect!==false&&args.autoSelect!=="false",notify:args.notify===true||args.notify==="true",quiet};
+    return {budget:budget*MB,groups:unique(groups),managed:unique(managed),autoSelect:args.autoSelect!==false&&args.autoSelect!=="false",notify:args.notify===true||args.notify==="true",autoRecovery:args.autoRecovery!==false&&args.autoRecovery!=="false",autoProbe:args.autoProbe!==false&&args.autoProbe!=="false",quiet};
   }
   const inScope=(opts,name)=>opts.managed.length===0||opts.managed.includes(name);
   function nodeKey(x){
@@ -93,14 +93,19 @@ function createSmartSelection(api) {
     const deepTurn=(s.cursor||0)%4===0&&left>=12*MB&&share>=3*MB;
     return {limit:Math.floor(Math.min(left,RUN_BYTES,Math.max(floor,1.35*share,deepTurn?10.2*MB:0))),left,slots,deepTurn};
   }
-  function newState(t) {return {v:1,day:day(t),charged:0,actual:0,records:{},last:null,cursor:0};}
+  const recoveryOn=opts=>opts.autoRecovery&&opts.autoSelect;
+  const recoveryReserve=opts=>recoveryOn(opts)?Math.floor(opts.budget*.2):0;
+  const qualityCap=(opts,s)=>Math.max(0,opts.budget-Math.max(0,recoveryReserve(opts)-(s.recoveryCharged||0)));
+  function newState(t) {return {v:1,day:day(t),charged:0,actual:0,recoveryCharged:0,records:{},last:null,cursor:0};}
   function load(){
     const raw=api.read(KEY);
     if(!raw)return newState(now());
     const s=safeParse(raw);
     if(!s||s.v!==1||typeof s.day!=="string"||!Number.isSafeInteger(s.charged)||s.charged<0||!Number.isSafeInteger(s.actual)||s.actual<0||!s.records||typeof s.records!=="object"||Array.isArray(s.records))throw Error("本地记录异常；为避免重复消耗预算，停止测速");
     // Do not reset after a backwards clock change.
-    if(day(now())>s.day){s.day=day(now());s.charged=0;s.actual=0;}
+    if(s.recoveryCharged==null)s.recoveryCharged=0;
+    if(!Number.isSafeInteger(s.recoveryCharged)||s.recoveryCharged<0||s.recoveryCharged>s.charged)throw Error("本地预算记录异常");
+    if(day(now())>s.day){s.day=day(now());s.charged=0;s.actual=0;s.recoveryCharged=0;}
     return s;
   }
   function save(s){if(api.write(KEY,JSON.stringify(s))!==true)throw Error("本地存储失败，停止测速");}
@@ -249,19 +254,20 @@ function createSmartSelection(api) {
     const retry=merged.filter(x=>{const r=retryInfo(getRecord(s,net,x));return r.failures&&(manual||r.retryAt<=now());})
       .sort((a,b)=>(getRecord(s,net,a).lastAttempt-getRecord(s,net,b).lastAttempt));
     // Leave a slot for eligible recovery probes while testing healthy nodes first.
-    return unique(untested.concat(normal.slice(0,BATCH-1),retry,normal.slice(BATCH-1)));
+    return unique(untested.concat(normal.slice(0,BATCH-1),retry,normal.slice(BATCH-1))).filter(n=>!faultActive(s,net,n)||current.includes(n));
   }
   function reserve(s,opts,run,bytes,token){
     verifyLease(token);
     if(day(now())!==s.day||s.charged+bytes>opts.budget||run.charged+bytes>(run.limit??RUN_BYTES))return false;
-    s.charged+=bytes;run.charged+=bytes;save(s);return true;
+    if(run.health&&s.recoveryCharged+bytes>recoveryReserve(opts))return false;
+    s.charged+=bytes;run.charged+=bytes;if(run.health)s.recoveryCharged+=bytes;save(s);return true;
   }
   async function request(node,url,method,bytes,s,opts,run,token,trace=false) {
     // Reserve requested payload plus a conservative per-request allowance.
     // This is an estimate, not a physical transport-layer byte counter.
     if(quietStop(opts,run))return {skipped:true};
     if(run.net&&!sameNetwork(run.net)){run.stop=true;run.stopReason="网络环境变化";return {skipped:true};}
-    const allowance=bytes+16000;
+    const allowance=bytes+(run.health?HEALTH_COST:16000);
     if(!reserve(s,opts,run,allowance,token))return {skipped:true};
     const start=now();
     const timeout=method==="head"||trace?5000:15000;
@@ -273,7 +279,7 @@ function createSmartSelection(api) {
     else if(typeof r.data==="string")n=r.data.length;
     if(!Number.isSafeInteger(n)||n<0)n=0;
     // Unexpected oversized responses are charged retrospectively, then halt the run.
-    if(n>bytes){const extra=Math.max(0,n-allowance);s.charged+=extra;run.charged+=extra;}
+    if(n>bytes){const extra=Math.max(0,n-allowance);s.charged+=extra;run.charged+=extra;if(run.health)s.recoveryCharged+=extra;}
     s.actual+=n;run.actual+=n;verifyLease(token);save(s);
     if(r.watchdog){run.stop=true;return {ok:false,error:"回调超时，停止本批",elapsed,n};}
     if(n>allowance){run.stop=true;return {ok:false,error:"响应超过预期，停止本批",elapsed,n};}
@@ -344,6 +350,91 @@ function createSmartSelection(api) {
     }
     if(info.downloads.length||info.services.length){rec.supplement=info;run.supplements.push({node,...info});save(s);}
   }
+  // A separate lightweight path: no download scores, no manual-selection hold.
+  async function recover(groups,s,net,opts,token,force=false){
+    const start=now(),run={start,net,health:true,limit:HEALTH_BYTES,charged:0,actual:0,stop:false,stopReason:null};
+    const eligible=groups.filter(g=>g.autoEligible&&!g.error&&g.nodes.includes(g.selected)&&inScope(opts,g.name));
+    const targets=[["Google","https://www.gstatic.com/generate_204",204],["Apple","https://www.apple.com/library/test/success.html",200]];
+    const cache=new Map(),decisions=[];
+    const key=n=>recKey(net,n);
+    if(!s.healthFaults||typeof s.healthFaults!=="object"||Array.isArray(s.healthFaults))s.healthFaults={};
+    if(!s.recoveryAttempts||typeof s.recoveryAttempts!=="object"||Array.isArray(s.recoveryAttempts))s.recoveryAttempts={};
+    for(const k of Object.keys(s.healthFaults))if(s.healthFaults[k]<=now())delete s.healthFaults[k];
+    for(const k of Object.keys(s.recoveryAttempts))if(s.recoveryAttempts[k]<=now())delete s.recoveryAttempts[k];
+    const left=Math.max(0,Math.min(opts.budget-s.charged,recoveryReserve(opts)-s.recoveryCharged));
+    const current=unique(eligible.map(g=>g.selected));
+    // Keep a share for emergency confirmation, and pace low-budget configurations.
+    const need=Math.max(1,current.length)*HEALTH_COST;
+    const interval=Math.max(60000,Math.ceil(Math.max(1,activeMinutes(opts,start))*60000*need/Math.max(1,left*.8)));
+    const last=s.healthCheck||{};
+    if(!force&&last.net===net.key&&last.signature===JSON.stringify(current.slice().sort())&&start-last.at<interval-1000){
+      return {status:"paced",chargedMB:0,decisions:[],checks:[],stop:false,intervalMs:interval};
+    }
+    const can=()=>!run.stop&&!quietStop(opts,run)&&sameNetwork(net)&&now()-start<HEALTH_MS-10000;
+    async function check(node,both=false){
+      let checks=cache.get(node);if(!checks){checks=[];cache.set(node,checks);}
+      for(let i=checks.length;i<targets.length;i++){
+        if(!both&&checks.some(x=>x.ok))break;
+        if(!can())break;
+        const [name,url,status]=targets[i],r=await request(node,url,"head",0,s,opts,run,token);
+        if(r.skipped)break;
+        checks.push({target:name,ok:r.ok&&r.status===status,status:r.status||null,ms:r.elapsed||null,transportFailure:r.error==="连接失败或超时",error:r.error||null});
+      }
+      const good=checks.filter(x=>x.ok).length;
+      // Unexpected HTTP responses or missing callbacks are not proof that the path is dead.
+      return {good,failed:checks.length===2&&checks.every(x=>x.transportFailure),confirmed:checks.length===2&&good===2};
+    }
+    for(const g of eligible){
+      if(!can())break;
+      const from=g.selected,base={group:g.name,from,to:null};
+      const live=await check(from);
+      if(live.good){delete s.healthFaults[key(from)];decisions.push({...base,reason:"healthy"});continue;}
+      if(!live.failed){decisions.push({...base,reason:"health_unconfirmed"});continue;}
+      s.healthFaults[key(from)]=now()+30*60000;save(s);
+      if(g.nodes.length<2){decisions.push({...base,reason:"no_backup"});continue;}
+      const ordered=g.nodes.filter(n=>n!==from).sort((a,b)=>
+        (quality(getRecord(s,net,b),net,now()).score??-1)-(quality(getRecord(s,net,a),net,now()).score??-1)||a.localeCompare(b));
+      let target=null;
+      for(const candidate of ordered){
+        if(!can())break;
+        const q=await check(candidate,true);
+        if(q.confirmed){target=candidate;delete s.healthFaults[key(candidate)];break;}
+        if(q.failed)s.healthFaults[key(candidate)]=now()+30*60000;
+      }
+      if(!target){decisions.push({...base,reason:"no_available_backup"});continue;}
+      const controlKey=JSON.stringify([net.key,g.name]);
+      if(s.recoveryAttempts[controlKey]>now()){decisions.push({...base,reason:"recovery_write_hold"});continue;}
+      if(!can())break;
+      verifyLease(token);
+      const latest=await discover(config(),{...opts,groups:[g.name]},{});
+      if(!can()||latest.length!==1||latest[0].error||!latest[0].autoEligible||latest[0].selected!==from||latest[0].selectedRaw!==g.selectedRaw||!latest[0].nodes.includes(target)||!latest[0].nodes.includes(from)){
+        decisions.push({...base,reason:"preflight_changed"});continue;
+      }
+      if(typeof api.setSelected!=="function"){decisions.push({...base,reason:"selection_api_unavailable"});continue;}
+      s.recoveryAttempts[controlKey]=now()+5*60000;save(s);
+      verifyLease(token);
+      if(!can())break;
+      let accepted=false,actual=from;
+      try{accepted=api.setSelected(g.name,target)===true;actual=resolveNode(api.selected(g.name),latest[0].nodes).node;}catch(_){}
+      const switched=accepted&&actual===target;
+      if(!s.control||typeof s.control!=="object"||Array.isArray(s.control))s.control={};
+      if(switched){
+        g.selected=actual;g.selectedRaw=api.selected(g.name);g.selectionMatch=resolveNode(g.selectedRaw,g.nodes).match;
+        s.control[controlKey]={observed:actual,holdUntil:0,lastSwitch:now(),pending:null};
+        delete s.recoveryAttempts[controlKey];
+      }else s.control[controlKey]={observed:actual,holdUntil:now()+2*H,lastSwitch:0,pending:null};
+      save(s);decisions.push({...base,to:target,actual,accepted,switched,reason:switched?"recovered":"switch_not_confirmed"});
+    }
+    const checks=Array.from(cache,([node,results])=>({node,results}));
+    if(checks.length)s.healthCheck={at:start,net:net.key,signature:JSON.stringify(unique(eligible.map(g=>g.selected)).sort())};
+    for(const k of Object.keys(s.healthFaults).slice(0,Math.max(0,Object.keys(s.healthFaults).length-600)))delete s.healthFaults[k];
+    for(const k of Object.keys(s.recoveryAttempts).slice(0,Math.max(0,Object.keys(s.recoveryAttempts).length-300)))delete s.recoveryAttempts[k];
+    save(s);
+    const changes=decisions.filter(d=>d.switched);
+    if(opts.notify&&changes.length&&typeof api.notify==="function")try{api.notify("线路已恢复",changes.map(d=>d.group+"："+d.to).join("\n"));}catch(_){}
+    return {status:run.stop?"interrupted":changes.length?"recovered":decisions.some(d=>d.reason!=="healthy")?"attention":checks.length?"checked":"skipped",chargedMB:run.charged/MB,decisions,checks,stop:run.stop,stopReason:run.stopReason,intervalMs:interval};
+  }
+  const faultActive=(s,net,node)=>(s.healthFaults?.[recKey(net,node)]||0)>now();
   // Decision engine: pure scoring and selection; never mutates Loon configuration.
   function choose(g,s,net,run,opts,control,t){
     const current=g.selected;
@@ -362,12 +453,12 @@ function createSmartSelection(api) {
     const completeFailure=x=>x&&x.mbps==null&&x.attempts>=3&&x.error&&!String(x.error).includes("回调超时");
     const lastTwo=currentRec?.samples?.slice(-2)||[];
     const bad=lastTwo.length===2&&lastTwo.every(x=>fresh(x,t,2*H)&&completeFailure(x))&&completeFailure(thisCurrent);
-    const eligible=g.nodes.filter(x=>x!==current).map(node=>({node,q:quality(getRecord(s,net,node),net,t),record:getRecord(s,net,node)}))
+    const eligible=g.nodes.filter(x=>x!==current&&!faultActive(s,net,x)).map(node=>({node,q:quality(getRecord(s,net,node),net,t),record:getRecord(s,net,node)}))
       .filter(x=>x.q.score!=null&&x.q.samples>=2&&x.q.success>=80&&x.record&&t-x.record.lastDownload<=H&&x.record.samples.filter(y=>Number.isFinite(y.mbps)&&fresh(y,t,net.known?24*H:2*H)).length>=2)
       .sort((a,b)=>b.q.score-a.q.score);
     const best=eligible.find(x=>run.samples.some(y=>y.node===x.node&&y.sample.mbps!=null&&!String(y.sample.error||"").includes("回调超时")));
     if(!best)return result("no_fresh_confirmed_candidate");
-    if(bad)return result("confirmed_failure",{to:best.node,urgent:true,score:best.q.score,previousScore:cq.score});
+    if(bad&&!recoveryOn(opts))return result("confirmed_failure",{to:best.node,urgent:true,score:best.q.score,previousScore:cq.score});
     if(t-(control.lastSwitch||0)<30*60000)return result("switch_cooldown");
     if(cq.score==null||cq.samples<2||!thisCurrent||thisCurrent.mbps==null)return result("current_not_comparable");
     const gain=best.q.score-cq.score;
@@ -430,7 +521,7 @@ function createSmartSelection(api) {
   }
   function buildReport(groups,s,net,opts,run){
     return {version:VERSION,mode:opts.autoSelect?"智能选路":"观察模式",network:net.label,networkIdentified:net.known,networkSessionScoped:!!net.baseKey,
-      day:s.day,budgetMB:opts.budget/MB,chargedMB:Math.round(s.charged/MB*100)/100,receivedMB:Math.round(s.actual/MB*100)/100,
+      day:s.day,budgetMB:opts.budget/MB,recoveryBudgetMB:recoveryReserve(opts)/MB,recoveryChargedMB:(s.recoveryCharged||0)/MB,chargedMB:Math.round(s.charged/MB*100)/100,receivedMB:Math.round(s.actual/MB*100)/100,
       batch:run?{tested:run.tested,chargedMB:Math.round(run.charged/MB*100)/100,stop:run.stop,stopReason:run.stopReason||null,
         elapsedMs:now()-run.start,uniqueCandidates:unique(groups.flatMap(g=>g.nodes)).length,
         remainingThisRun:unique(groups.flatMap(g=>g.nodes)).filter(x=>!run.tested.includes(x)).length,
@@ -463,12 +554,14 @@ function createSmartSelection(api) {
   async function run(args,context={}){
     const opts=options(args);
     const tag=String(context.tag||"");
+    const isHealth=tag.includes("连接保障"),isNetwork=tag.includes("网络变化");
     const isReport=tag.includes("质量报告"); // backward compatibility for cached old entry
     const unified=tag.includes("一键诊断")||tag.includes("立即检测");
-    if(unified)context={...context,group:"",node:""};
+    if(unified||isHealth||isNetwork)context={...context,group:"",node:""};
+    if((isHealth&&!recoveryOn(opts))||(isNetwork&&!opts.autoProbe&&!recoveryOn(opts)))return {title:"线路优选",content:"自动检测已关闭"};
     if(!isReport&&quietAt(opts,now())){
       const report={version:VERSION,status:"quiet_hours",quietHours:{enabled:true,start:clockText(opts.quiet.start),end:clockText(opts.quiet.end)},batch:{tested:[],chargedMB:0,decisions:[],stopReason:"休眠时段"},diagnostic:{schema:3,generatedAt:new Date(now()).toISOString(),checks:{lightProbe:"not_run",downloadProbe:"not_run",policySwitch:"not_attempted"}}};
-      api.log("SMART_SELECTION_DIAGNOSTIC_BEGIN");api.log(JSON.stringify(report));api.log("SMART_SELECTION_DIAGNOSTIC_END");
+      if(!isHealth){api.log("SMART_SELECTION_DIAGNOSTIC_BEGIN");api.log(JSON.stringify(report));api.log("SMART_SELECTION_DIAGNOSTIC_END");}
       return {title:"休眠中",content:"休眠时段 "+quietLabel(opts)+"，结束后恢复自动检测。",report};
     }
     const c=config();let net=network(c);
@@ -479,8 +572,21 @@ function createSmartSelection(api) {
       if(!isReport){net=sessionNetwork(s,net,tag);save(s);}else if(!net.known&&s.networkSession?.base==="unknown"){net={...net,baseKey:net.key,key:"unknown-"+s.networkSession.epoch};}
       const groups=await discover(c,opts,context);
       if(isReport){const report=buildReport(groups,s,net,opts,null);api.log(JSON.stringify(report));return {title:"线路质量报告",content:summary(report),report};}
-      const automatic=tag.includes("定时检测")||tag.includes("网络变化")||tag.includes("自动检测");
-      const plan=budgetPlan(opts,s,now(),automatic),probeOpts=opts;
+      const automatic=tag.includes("定时检测")||isNetwork||tag.includes("自动检测");
+      const guardStarted=now();
+      let health=null;
+      if(recoveryOn(opts)&&(isHealth||automatic||unified)){
+        health=await recover(groups,s,net,opts,token,isNetwork||unified);
+        if(isHealth||isNetwork&&!opts.autoProbe||health.stop||health.status==="recovered"||health.status==="attention"){
+          const report={version:VERSION,mode:"连接保障",network:net.label,day:s.day,budgetMB:opts.budget/MB,chargedMB:s.charged/MB,recoveryBudgetMB:recoveryReserve(opts)/MB,recoveryChargedMB:s.recoveryCharged/MB,health};
+          api.log("SMART_SELECTION_HEALTH "+JSON.stringify(report));
+          const restored=health.decisions.filter(d=>d.switched);
+          const content=restored.length?restored.map(d=>d.group+"："+d.to).join("\n"):health.status==="attention"?"部分线路暂未恢复":health.status==="interrupted"?"检测未完成":health.status==="paced"?"连接保障已启用":"连接检查完成";
+          return {title:restored.length?"线路已恢复":"连接保障",content,report};
+        }
+      }
+      const cap=qualityCap(opts,s),probeOpts={...opts,budget:cap};
+      const plan=budgetPlan(probeOpts,s,now(),automatic);
       const run={start:now(),net,limit:plan.limit,charged:0,actual:0,tested:[],samples:[],supplements:[],egress:[],deferred:[],decisions:[],stop:false,stopReason:null};
       const candidates=queue(groups,s,net,unified);
       const decided=new Set();
@@ -500,7 +606,7 @@ function createSmartSelection(api) {
       // Alias labels are local to this run; no raw IP or IP hash is logged or persisted.
       const aliases=new Map();
       async function observeEgress(){
-        if(!unified||quietStop(opts,run)||run.stop)return;
+        if(!unified||quietStop(opts,run)||run.stop||health&&now()-guardStarted>=40000)return;
         for(const item of run.samples.filter(x=>x.sample.ok>0&&!run.egress.some(e=>e.node===x.node))){
           if(run.stop||now()-run.start>RUN_MS-20000||!sameNetwork(net))break;
           const r=await request(item.node,"https://speed.cloudflare.com/cdn-cgi/trace","get",4096,s,probeOpts,run,token,true);
@@ -513,6 +619,7 @@ function createSmartSelection(api) {
       }
       for(const node of candidates){
         if(quietStop(opts,run))break;
+        if(health&&now()-guardStarted>=40000){run.stopReason="连接保障优先";break;}
         if(retryInfo(getRecord(s,net,node)).failures){
           await checkpoint();
           await observeEgress();
@@ -529,7 +636,7 @@ function createSmartSelection(api) {
         if(sample.attempts){if(!["休眠时段","网络环境变化"].includes(run.stopReason)||sample.attempts>=3)record(s,net,node,sample);run.tested.push(node);run.samples.push({node,sample});api.log(JSON.stringify({node,sample}));save(s);}
       }
       await checkpoint(true);
-      if(!run.stop&&(tag.includes("立即检测")||automatic)&&!quietStop(opts,run)){
+      if(!run.stop&&(!health||now()-guardStarted<25000)&&(tag.includes("立即检测")||automatic)&&!quietStop(opts,run)){
         const eligible=run.samples.filter(x=>x.sample.mbps!=null).sort((a,b)=>
           (getRecord(s,net,a.node)?.supplement?.at||0)-(getRecord(s,net,b.node)?.supplement?.at||0)||b.sample.mbps-a.sample.mbps);
         if(eligible.length)await supplement(eligible[0].node,s,net,opts,run,token);
@@ -546,7 +653,8 @@ function createSmartSelection(api) {
       s.cursor=(s.cursor||0)+1;prune(s);s.last=now();save(s);
       if(!run.stopReason)run.stopReason=run.stop?"请求异常，提前结束":candidates.length===0?(run.deferred.length?"故障节点退避中":"没有可测速节点"):"本轮候选检测完成";
       const report=buildReport(groups,s,net,opts,run);
-      report.diagnostic={schema:4,settings:{quietHours:{enabled:opts.quiet.enabled,start:clockText(opts.quiet.start),end:clockText(opts.quiet.end)},autoSelect:opts.autoSelect,scopeMode:opts.managed.length?"specified":"all",managedGroups:opts.managed,matchedManagedGroups:opts.autoSelect?groups.filter(g=>inScope(opts,g.name)&&g.autoEligible).map(g=>g.name):[],groupTypeVerification:"not_exposed_by_documented_api"},generatedAt:new Date(now()).toISOString(),scope:unified?"all_configured_groups":"configured_scope",checks:{
+      if(health)report.health=health;
+      report.diagnostic={schema:5,settings:{quietHours:{enabled:opts.quiet.enabled,start:clockText(opts.quiet.start),end:clockText(opts.quiet.end)},autoSelect:opts.autoSelect,autoRecovery:opts.autoRecovery,scopeMode:opts.managed.length?"specified":"all",managedGroups:opts.managed,matchedManagedGroups:opts.autoSelect?groups.filter(g=>inScope(opts,g.name)&&g.autoEligible).map(g=>g.name):[],groupTypeVerification:"not_exposed_by_documented_api"},generatedAt:new Date(now()).toISOString(),scope:unified?"all_configured_groups":"configured_scope",checks:{
         groupDiscovery:groups.length>0&&groups.every(g=>!g.error)?"pass":groups.some(g=>!g.error)?"partial":"fail",
         selectedRead:groups.every(g=>g.selected)?"pass":"partial",
         selectedMembership:groups.every(g=>g.selected&&g.nodes.includes(g.selected))?"pass":"mismatch_or_unknown",
@@ -561,7 +669,7 @@ function createSmartSelection(api) {
       return {title:run.stopReason==="休眠时段"?"休眠中":"线路优选",content:summary(report),report};
     }finally{release(token);}
   }
-  return {run,quality,queue,options,network,newState,buildReport,choose,quietAt,resolveNode,budgetPlan};
+  return {run,quality,queue,options,network,newState,buildReport,choose,quietAt,resolveNode,budgetPlan,recoveryReserve,qualityCap};
 }
 
 if (typeof module !== "undefined" && module.exports) {
