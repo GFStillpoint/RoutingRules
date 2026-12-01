@@ -1,6 +1,6 @@
 # Rule conflicts / 规则冲突报告
 
-Generated / 检测时间: `2026-11-30T08:10:24+00:00`
+Generated / 检测时间: `2026-12-01T15:59:45+00:00`
 
 [JSON data / 结构化数据](conflicts.json)
 
