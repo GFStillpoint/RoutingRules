@@ -5,7 +5,7 @@
 # SOURCE: sources/custom/US_AI.list
 # SOURCE: sources/custom/US_Google.list
 # SOURCE: sources/custom/US_Finance.list
-# RULES: 1301
+# RULES: 1348
 
 DOMAIN-SUFFIX,openai.com
 DOMAIN-SUFFIX,chatgpt.com
@@ -104,6 +104,53 @@ DOMAIN-SUFFIX,whatsapp.net
 DOMAIN-SUFFIX,wa.me
 DOMAIN-SUFFIX,oculus.com
 DOMAIN-SUFFIX,oculuscdn.com
+DOMAIN-SUFFIX,atmeta.com
+DOMAIN-SUFFIX,llama.com
+DOMAIN-SUFFIX,aboutfacebook.com
+DOMAIN-SUFFIX,accountkit.com
+DOMAIN-SUFFIX,facebook.design
+DOMAIN-SUFFIX,facebookmail.com
+DOMAIN-SUFFIX,facebookemail.com
+DOMAIN-SUFFIX,facebookbrand.com
+DOMAIN-SUFFIX,facebookblueprint.net
+DOMAIN-SUFFIX,facebookpay.com
+DOMAIN-SUFFIX,facebookportal.com
+DOMAIN-SUFFIX,facebookconnect.com
+DOMAIN-SUFFIX,fb.careers
+DOMAIN-SUFFIX,fbcdn.com
+DOMAIN-SUFFIX,fbsbx.net
+DOMAIN-SUFFIX,fbcdn-a.akamaihd.net
+DOMAIN-SUFFIX,fbmessenger.com
+DOMAIN-SUFFIX,fbrell.com
+DOMAIN-SUFFIX,fburl.com
+DOMAIN-SUFFIX,ig.me
+DOMAIN-SUFFIX,igcdn.com
+DOMAIN-SUFFIX,igsonar.com
+DOMAIN-SUFFIX,igtv.com
+DOMAIN-SUFFIX,instagr.am
+DOMAIN-SUFFIX,instagram-brand.com
+DOMAIN-SUFFIX,instagram-engineering.com
+DOMAIN-SUFFIX,instagram-press.com
+DOMAIN-SUFFIX,instagram-press.net
+DOMAIN-SUFFIX,whatsapp.biz
+DOMAIN-SUFFIX,whatsappbrand.com
+DOMAIN-SUFFIX,ocul.us
+DOMAIN-SUFFIX,oculusvr.com
+DOMAIN-SUFFIX,oculusforbusiness.com
+DOMAIN-SUFFIX,oculusbrand.com
+DOMAIN-SUFFIX,oculusconnect.com
+DOMAIN-SUFFIX,workplace.com
+IP-CIDR,129.134.0.0/17,no-resolve
+IP-CIDR,157.240.0.0/17,no-resolve
+IP-CIDR,173.252.64.0/18,no-resolve
+IP-CIDR,179.60.192.0/22,no-resolve
+IP-CIDR,185.60.216.0/22,no-resolve
+IP-CIDR,31.13.24.0/21,no-resolve
+IP-CIDR,31.13.64.0/18,no-resolve
+IP-CIDR,66.220.144.0/20,no-resolve
+IP-CIDR,69.171.224.0/19,no-resolve
+IP-CIDR,69.63.176.0/20,no-resolve
+IP-CIDR6,2a03:2880::/32,no-resolve
 DOMAIN-SUFFIX,cursor.com
 DOMAIN-SUFFIX,cursor.sh
 DOMAIN-SUFFIX,windsurf.com

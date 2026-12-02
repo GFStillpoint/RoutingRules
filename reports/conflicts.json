@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T15:59:45+00:00",
+  "generated_at": "2026-12-02T07:43:30+00:00",
   "rule_counts": {
     "US": {
-      "before": 1301,
-      "after": 1301
+      "before": 1348,
+      "after": 1348
     },
     "Crypto": {
       "before": 375,
@@ -12,7 +12,7 @@
     },
     "Overseas": {
       "before": 7019,
-      "after": 6800
+      "after": 6788
     },
     "Direct": {
       "before": 5414,
@@ -94,6 +94,15 @@
     },
     {
       "rule": "DOMAIN-SUFFIX,abc.xyz",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "DOMAIN-SUFFIX,accountkit.com",
       "kept_in": [
         "US"
       ],
@@ -1051,6 +1060,15 @@
       "rule": "DOMAIN-SUFFIX,infura.io",
       "kept_in": [
         "Crypto"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "DOMAIN-SUFFIX,instagr.am",
+      "kept_in": [
+        "US"
       ],
       "removed_from": [
         "Overseas"
@@ -2018,6 +2036,96 @@
       "removed_from": [
         "Overseas"
       ]
+    },
+    {
+      "rule": "IP-CIDR,129.134.0.0/17,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,157.240.0.0/17,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,173.252.64.0/18,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,179.60.192.0/22,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,185.60.216.0/22,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,31.13.24.0/21,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,31.13.64.0/18,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,66.220.144.0/20,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,69.171.224.0/19,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "IP-CIDR,69.63.176.0/20,no-resolve",
+      "kept_in": [
+        "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
     }
   ],
   "retained_exact_duplicates": [
@@ -2090,6 +2198,17 @@
         "Overseas"
       ],
       "rules": [
+        "DOMAIN-SUFFIX,aboutfacebook.com",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
         "DOMAIN-SUFFIX,cdninstagram.com",
         "DOMAIN-KEYWORD,instagram"
       ]
@@ -2112,8 +2231,118 @@
         "Overseas"
       ],
       "rules": [
+        "DOMAIN-SUFFIX,facebook.design",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
         "DOMAIN-SUFFIX,facebook.net",
         "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,facebookblueprint.net",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,facebookbrand.com",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,facebookconnect.com",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,facebookemail.com",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,facebookmail.com",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,facebookpay.com",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,facebookportal.com",
+        "DOMAIN-KEYWORD,facebook"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,fbcdn-a.akamaihd.net",
+        "DOMAIN-KEYWORD,fbcdn"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,fbcdn.com",
+        "DOMAIN-KEYWORD,fbcdn"
       ]
     },
     {
@@ -2134,8 +2363,63 @@
         "Overseas"
       ],
       "rules": [
+        "DOMAIN-SUFFIX,instagram-brand.com",
+        "DOMAIN-KEYWORD,instagram"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,instagram-engineering.com",
+        "DOMAIN-KEYWORD,instagram"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,instagram-press.com",
+        "DOMAIN-KEYWORD,instagram"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,instagram-press.net",
+        "DOMAIN-KEYWORD,instagram"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
         "DOMAIN-SUFFIX,instagram.com",
         "DOMAIN-KEYWORD,instagram"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,whatsapp.biz",
+        "DOMAIN-KEYWORD,whatsapp"
       ]
     },
     {
@@ -2157,6 +2441,17 @@
       ],
       "rules": [
         "DOMAIN-SUFFIX,whatsapp.net",
+        "DOMAIN-KEYWORD,whatsapp"
+      ]
+    },
+    {
+      "type": "domain_keyword",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,whatsappbrand.com",
         "DOMAIN-KEYWORD,whatsapp"
       ]
     },
@@ -2268,6 +2563,17 @@
       "rules": [
         "DOMAIN-SUFFIX,ecb.europa.eu",
         "DOMAIN-SUFFIX,europa.eu"
+      ]
+    },
+    {
+      "type": "domain_suffix",
+      "categories": [
+        "US",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN-SUFFIX,fbcdn-a.akamaihd.net",
+        "DOMAIN-SUFFIX,akamaihd.net"
       ]
     },
     {

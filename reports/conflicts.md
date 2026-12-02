@@ -1,6 +1,6 @@
 # Rule conflicts / 规则冲突报告
 
-Generated / 检测时间: `2026-12-01T15:59:45+00:00`
+Generated / 检测时间: `2026-12-02T07:43:30+00:00`
 
 [JSON data / 结构化数据](conflicts.json)
 
@@ -10,12 +10,12 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 
 | Category / 分类 | Before / 处理前 | After / 处理后 |
 | --- | ---: | ---: |
-| US | 1301 | 1301 |
+| US | 1348 | 1348 |
 | Crypto | 375 | 375 |
-| Overseas | 7019 | 6800 |
+| Overseas | 7019 | 6788 |
 | Direct | 5414 | 5410 |
 
-## Removed exact duplicates / 已去重 (222)
+## Removed exact duplicates / 已去重 (234)
 
 | Rule / 规则 | Kept in / 保留于 | Removed from / 移除于 |
 | --- | --- | --- |
@@ -28,6 +28,7 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 | DOMAIN-SUFFIX,aave.com | Crypto | Overseas |
 | DOMAIN-SUFFIX,abc.net.au | US | Overseas |
 | DOMAIN-SUFFIX,abc.xyz | US | Overseas |
+| DOMAIN-SUFFIX,accountkit.com | US | Overseas |
 | DOMAIN-SUFFIX,admob.com | US | Overseas |
 | DOMAIN-SUFFIX,adsense.com | US | Overseas |
 | DOMAIN-SUFFIX,afr.com | US | Overseas |
@@ -134,6 +135,7 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 | DOMAIN-SUFFIX,imf.org | US | Direct |
 | DOMAIN-SUFFIX,independent.co.uk | US | Overseas |
 | DOMAIN-SUFFIX,infura.io | Crypto | Overseas |
+| DOMAIN-SUFFIX,instagr.am | US | Overseas |
 | DOMAIN-SUFFIX,investing.com | US | Overseas |
 | DOMAIN-SUFFIX,jan.ai | US | Overseas |
 | DOMAIN-SUFFIX,japantimes.co.jp | US | Overseas |
@@ -241,6 +243,16 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 | DOMAIN-SUFFIX,yt.be | US | Overseas |
 | DOMAIN-SUFFIX,ytimg.com | US | Overseas |
 | DOMAIN-SUFFIX,zerohedge.com | US | Overseas |
+| IP-CIDR,129.134.0.0/17,no-resolve | US | Overseas |
+| IP-CIDR,157.240.0.0/17,no-resolve | US | Overseas |
+| IP-CIDR,173.252.64.0/18,no-resolve | US | Overseas |
+| IP-CIDR,179.60.192.0/22,no-resolve | US | Overseas |
+| IP-CIDR,185.60.216.0/22,no-resolve | US | Overseas |
+| IP-CIDR,31.13.24.0/21,no-resolve | US | Overseas |
+| IP-CIDR,31.13.64.0/18,no-resolve | US | Overseas |
+| IP-CIDR,66.220.144.0/20,no-resolve | US | Overseas |
+| IP-CIDR,69.171.224.0/19,no-resolve | US | Overseas |
+| IP-CIDR,69.63.176.0/20,no-resolve | US | Overseas |
 
 ## Retained peer duplicates / 同层重复 (7)
 
@@ -254,7 +266,7 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 | USER-AGENT,com.apple.trustd* | Overseas, Direct |
 | USER-AGENT,hearthstone* | Overseas, Direct |
 
-## Structural overlaps / 匹配范围重叠 (107)
+## Structural overlaps / 匹配范围重叠 (125)
 
 Detected domain suffix relationships, explicit keyword containment and overlapping IP networks. These are structural checks, not exhaustive runtime matches. / 检测域名后缀、明确的关键词包含关系及 IP 网段重叠；不等同于实际流量匹配的穷尽检测。
 
@@ -264,13 +276,30 @@ Detected domain suffix relationships, explicit keyword containment and overlappi
 | Type / 类型 | Category A | Rule A | Category B | Rule B |
 | --- | --- | --- | --- | --- |
 | domain_suffix | US | DOMAIN-SUFFIX,coindesk.com | Crypto | DOMAIN,data.coindesk.com |
+| domain_keyword | US | DOMAIN-SUFFIX,aboutfacebook.com | Overseas | DOMAIN-KEYWORD,facebook |
 | domain_keyword | US | DOMAIN-SUFFIX,cdninstagram.com | Overseas | DOMAIN-KEYWORD,instagram |
 | domain_keyword | US | DOMAIN-SUFFIX,facebook.com | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebook.design | Overseas | DOMAIN-KEYWORD,facebook |
 | domain_keyword | US | DOMAIN-SUFFIX,facebook.net | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebookblueprint.net | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebookbrand.com | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebookconnect.com | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebookemail.com | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebookmail.com | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebookpay.com | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,facebookportal.com | Overseas | DOMAIN-KEYWORD,facebook |
+| domain_keyword | US | DOMAIN-SUFFIX,fbcdn-a.akamaihd.net | Overseas | DOMAIN-KEYWORD,fbcdn |
+| domain_keyword | US | DOMAIN-SUFFIX,fbcdn.com | Overseas | DOMAIN-KEYWORD,fbcdn |
 | domain_keyword | US | DOMAIN-SUFFIX,fbcdn.net | Overseas | DOMAIN-KEYWORD,fbcdn |
+| domain_keyword | US | DOMAIN-SUFFIX,instagram-brand.com | Overseas | DOMAIN-KEYWORD,instagram |
+| domain_keyword | US | DOMAIN-SUFFIX,instagram-engineering.com | Overseas | DOMAIN-KEYWORD,instagram |
+| domain_keyword | US | DOMAIN-SUFFIX,instagram-press.com | Overseas | DOMAIN-KEYWORD,instagram |
+| domain_keyword | US | DOMAIN-SUFFIX,instagram-press.net | Overseas | DOMAIN-KEYWORD,instagram |
 | domain_keyword | US | DOMAIN-SUFFIX,instagram.com | Overseas | DOMAIN-KEYWORD,instagram |
+| domain_keyword | US | DOMAIN-SUFFIX,whatsapp.biz | Overseas | DOMAIN-KEYWORD,whatsapp |
 | domain_keyword | US | DOMAIN-SUFFIX,whatsapp.com | Overseas | DOMAIN-KEYWORD,whatsapp |
 | domain_keyword | US | DOMAIN-SUFFIX,whatsapp.net | Overseas | DOMAIN-KEYWORD,whatsapp |
+| domain_keyword | US | DOMAIN-SUFFIX,whatsappbrand.com | Overseas | DOMAIN-KEYWORD,whatsapp |
 | domain_suffix | US | DOMAIN,agent-stores.s3.amazonaws.com | Overseas | DOMAIN-SUFFIX,amazonaws.com |
 | domain_suffix | US | DOMAIN,agent-stores.s3.us-east-1.amazonaws.com | Overseas | DOMAIN-SUFFIX,amazonaws.com |
 | domain_suffix | US | DOMAIN,anysphere-binaries.s3.us-east-1.amazonaws.com | Overseas | DOMAIN-SUFFIX,amazonaws.com |
@@ -281,6 +310,7 @@ Detected domain suffix relationships, explicit keyword containment and overlappi
 | domain_suffix | US | DOMAIN-SUFFIX,copilot.microsoft.com | Overseas | DOMAIN-SUFFIX,microsoft.com |
 | domain_suffix | US | DOMAIN-SUFFIX,designer.microsoft.com | Overseas | DOMAIN-SUFFIX,microsoft.com |
 | domain_suffix | US | DOMAIN-SUFFIX,ecb.europa.eu | Overseas | DOMAIN-SUFFIX,europa.eu |
+| domain_suffix | US | DOMAIN-SUFFIX,fbcdn-a.akamaihd.net | Overseas | DOMAIN-SUFFIX,akamaihd.net |
 | domain_suffix | US | DOMAIN-SUFFIX,gle | Overseas | DOMAIN-SUFFIX,c.gle |
 | domain_suffix | US | DOMAIN-SUFFIX,gle | Overseas | DOMAIN-SUFFIX,goo.gle |
 | domain_suffix | US | DOMAIN-SUFFIX,goog | Overseas | DOMAIN,voice.telephony.goog |
