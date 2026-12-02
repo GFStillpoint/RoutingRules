@@ -14,7 +14,7 @@ RoutingRules is a curated and continuously maintained collection of network rout
 
 | 分类 / Category | 内容 / Coverage |
 | --- | --- |
-| US | AI 服务、Google 生态、全球财经与新闻媒体 / AI services, Google ecosystem, financial news and international media |
+| US | AI 服务、Google 与 Meta 生态（Facebook、Instagram、WhatsApp、Threads 等）、全球财经与新闻媒体 / AI services, Google and Meta ecosystems (Facebook, Instagram, WhatsApp, Threads, etc.), financial news and international media |
 | Crypto | 加密资产、交易所、钱包、行情分析、量化交易及链上服务 / Crypto assets, exchanges, wallets, market analytics, algorithmic trading and on-chain services |
 | Overseas | GitHub、国际网站及网络工具 / GitHub, international websites and online utilities |
 | Direct | 中国大陆常用服务、银行、支付及 Apple 服务 / Mainland Chinese services, banking, payments and Apple services |

@@ -128,6 +128,11 @@ def build() -> dict[Path, str]:
         "DOMAIN-SUFFIX,google.com", "DOMAIN-SUFFIX,google.cn",
         "DOMAIN-SUFFIX,youtube.com", "DOMAIN-SUFFIX,gmail.com",
         "DOMAIN-SUFFIX,googleapis.com", "DOMAIN-KEYWORD,google",
+        "DOMAIN-SUFFIX,facebook.com", "DOMAIN-SUFFIX,instagram.com",
+        "DOMAIN-SUFFIX,whatsapp.net", "DOMAIN-SUFFIX,threads.com",
+        "DOMAIN-SUFFIX,meta.ai", "DOMAIN-SUFFIX,atmeta.com",
+        "DOMAIN-SUFFIX,llama.com", "IP-CIDR,157.240.0.0/17,no-resolve",
+        "IP-CIDR6,2a03:2880::/32,no-resolve",
     ))
     must_include("Crypto", crypto, ("DOMAIN-SUFFIX,hyperliquid.xyz", "DOMAIN-SUFFIX,tradingview.com"))
     must_include("Direct", direct, (
