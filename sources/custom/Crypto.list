@@ -352,6 +352,14 @@ DOMAIN-SUFFIX,bitunix.com
 # Trading applications and on-chain terminals
 # Source: https://github.com/buddies2705/awesome-perp-dex
 DOMAIN-SUFFIX,based.one
+# Independent Hyperliquid trading clients and BasedApp legacy/documentation hosts
+# Official sites: https://hl-terminal.com/ ; https://dexari.com/ ; https://www.liquid.trade/
+# BasedApp: https://basedapp.gitbook.io/docs/others/official-links ; https://blog.basedapp.io/
+DOMAIN-SUFFIX,hl-terminal.com
+DOMAIN-SUFFIX,dexari.com
+DOMAIN-SUFFIX,liquid.trade
+DOMAIN-SUFFIX,basedapp.io
+DOMAIN,basedapp.gitbook.io
 DOMAIN-SUFFIX,dreamcash.xyz
 DOMAIN-SUFFIX,hyena.trade
 DOMAIN-SUFFIX,usefelix.xyz

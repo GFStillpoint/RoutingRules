@@ -138,6 +138,9 @@ def build() -> dict[Path, str]:
     must_include("Crypto", crypto, (
         "DOMAIN-SUFFIX,0xarchive.io", "DOMAIN-SUFFIX,hydromancer.xyz",
         "DOMAIN-SUFFIX,allium.so", "DOMAIN-SUFFIX,goldsky.com",
+        "DOMAIN-SUFFIX,based.one", "DOMAIN-SUFFIX,hl-terminal.com",
+        "DOMAIN-SUFFIX,dexari.com", "DOMAIN-SUFFIX,liquid.trade",
+        "DOMAIN-SUFFIX,basedapp.io", "DOMAIN,basedapp.gitbook.io",
     ))
     must_include("Direct", direct, (
         "DOMAIN-SUFFIX,qcc.com", "DOMAIN-SUFFIX,qichacha.com",
