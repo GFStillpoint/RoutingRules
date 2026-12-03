@@ -3,7 +3,7 @@
 # SUGGESTED POLICY: client-selected strategy; policy is assigned by the Loon client
 # AUTO-GENERATED: edit sources/custom/*.list, not this file
 # SOURCE: sources/custom/Crypto.list
-# RULES: 395
+# RULES: 400
 
 DOMAIN-SUFFIX,phantom.com
 DOMAIN-SUFFIX,phantom.app
@@ -319,6 +319,11 @@ DOMAIN-SUFFIX,reya.xyz
 DOMAIN-SUFFIX,hotstuff.trade
 DOMAIN-SUFFIX,bitunix.com
 DOMAIN-SUFFIX,based.one
+DOMAIN-SUFFIX,hl-terminal.com
+DOMAIN-SUFFIX,dexari.com
+DOMAIN-SUFFIX,liquid.trade
+DOMAIN-SUFFIX,basedapp.io
+DOMAIN,basedapp.gitbook.io
 DOMAIN-SUFFIX,dreamcash.xyz
 DOMAIN-SUFFIX,hyena.trade
 DOMAIN-SUFFIX,usefelix.xyz

@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T08:48:43+00:00",
+  "generated_at": "2026-12-03T15:22:50+00:00",
   "rule_counts": {
     "US": {
       "before": 1348,
       "after": 1348
     },
     "Crypto": {
-      "before": 395,
-      "after": 395
+      "before": 400,
+      "after": 400
     },
     "Overseas": {
       "before": 7019,
@@ -2904,6 +2904,17 @@
       "rules": [
         "DOMAIN-SUFFIX,openaicomproductionae4b.blob.core.windows.net",
         "DOMAIN-SUFFIX,windows.net"
+      ]
+    },
+    {
+      "type": "domain_suffix",
+      "categories": [
+        "Crypto",
+        "Overseas"
+      ],
+      "rules": [
+        "DOMAIN,basedapp.gitbook.io",
+        "DOMAIN-SUFFIX,gitbook.io"
       ]
     },
     {

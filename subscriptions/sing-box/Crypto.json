@@ -3,6 +3,7 @@
   "rules": [
     {
       "domain": [
+        "basedapp.gitbook.io",
         "binance-docs.github.io",
         "bingx-api.github.io",
         "bybit-exchange.github.io",
@@ -55,6 +56,7 @@
         "banxa.com",
         "base.org",
         "based.one",
+        "basedapp.io",
         "basedbot.app",
         "basescan.org",
         "beincrypto.com",
@@ -154,6 +156,7 @@
         "delta.exchange",
         "deribit.com",
         "derive.xyz",
+        "dexari.com",
         "dexscreener.com",
         "dextools.io",
         "dexview.com",
@@ -206,6 +209,7 @@
         "helixapp.com",
         "hibachi.xyz",
         "hitbtc.com",
+        "hl-terminal.com",
         "hmx.org",
         "holdstation.com",
         "hollaex.com",
@@ -245,6 +249,7 @@
         "li.fi",
         "lido.fi",
         "lighter.xyz",
+        "liquid.trade",
         "luno.com",
         "magiceden.io",
         "marginfi.com",
