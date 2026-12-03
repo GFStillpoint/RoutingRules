@@ -3,7 +3,7 @@
 # SUGGESTED POLICY: client-selected strategy; policy is assigned by the Loon client
 # AUTO-GENERATED: edit sources/custom/*.list, not this file
 # SOURCE: sources/custom/Crypto.list
-# RULES: 375
+# RULES: 395
 
 DOMAIN-SUFFIX,phantom.com
 DOMAIN-SUFFIX,phantom.app
@@ -380,3 +380,23 @@ DOMAIN,techbureau-api-document.readthedocs.io
 DOMAIN,photon-sol.tinyastro.io
 DOMAIN,tradoor.rsalianto.com
 DOMAIN,data.coindesk.com
+DOMAIN-SUFFIX,0xarchive.io
+DOMAIN-SUFFIX,hydromancer.xyz
+DOMAIN-SUFFIX,hyperdash.com
+DOMAIN-SUFFIX,hypedexer.com
+DOMAIN-SUFFIX,ironflow.sh
+DOMAIN-SUFFIX,tiktape.xyz
+DOMAIN-SUFFIX,dwellir.com
+DOMAIN-SUFFIX,goldrush.dev
+DOMAIN-SUFFIX,uniblock.dev
+DOMAIN-SUFFIX,allium.so
+DOMAIN-SUFFIX,goldsky.com
+DOMAIN-SUFFIX,sqd.dev
+DOMAIN-SUFFIX,subsquid.io
+DOMAIN-SUFFIX,subquery.network
+DOMAIN-SUFFIX,envio.dev
+DOMAIN-SUFFIX,ghostgraph.xyz
+DOMAIN-SUFFIX,ghostlogs.xyz
+DOMAIN-SUFFIX,sonarx.com
+DOMAIN-SUFFIX,ormilabs.com
+DOMAIN-SUFFIX,blockdaemon.com

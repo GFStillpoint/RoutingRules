@@ -1,6 +1,6 @@
 # Rule conflicts / 规则冲突报告
 
-Generated / 检测时间: `2026-12-02T21:36:51+00:00`
+Generated / 检测时间: `2026-12-03T08:48:43+00:00`
 
 [JSON data / 结构化数据](conflicts.json)
 
@@ -11,7 +11,7 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 | Category / 分类 | Before / 处理前 | After / 处理后 |
 | --- | ---: | ---: |
 | US | 1348 | 1348 |
-| Crypto | 375 | 375 |
+| Crypto | 395 | 395 |
 | Overseas | 7019 | 6788 |
 | Direct | 5414 | 5410 |
 
