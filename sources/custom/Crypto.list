@@ -426,3 +426,29 @@ DOMAIN,techbureau-api-document.readthedocs.io
 DOMAIN,photon-sol.tinyastro.io
 DOMAIN,tradoor.rsalianto.com
 DOMAIN,data.coindesk.com
+
+# Historical and real-time DEX market data, order books and replay
+# Sources: https://0xarchive.io/ ; https://app.hypr.markets/ecosystem/apis-data-and-indexers
+DOMAIN-SUFFIX,0xarchive.io
+DOMAIN-SUFFIX,hydromancer.xyz
+DOMAIN-SUFFIX,hyperdash.com
+DOMAIN-SUFFIX,hypedexer.com
+DOMAIN-SUFFIX,ironflow.sh
+DOMAIN-SUFFIX,tiktape.xyz
+DOMAIN-SUFFIX,dwellir.com
+DOMAIN-SUFFIX,goldrush.dev
+DOMAIN-SUFFIX,uniblock.dev
+
+# On-chain data indexing, historical archives and query infrastructure
+# Sources: https://developers.uniswap.org/docs/unichain/tools/data-indexers ; https://app.hypr.markets/ecosystem/apis-data-and-indexers
+DOMAIN-SUFFIX,allium.so
+DOMAIN-SUFFIX,goldsky.com
+DOMAIN-SUFFIX,sqd.dev
+DOMAIN-SUFFIX,subsquid.io
+DOMAIN-SUFFIX,subquery.network
+DOMAIN-SUFFIX,envio.dev
+DOMAIN-SUFFIX,ghostgraph.xyz
+DOMAIN-SUFFIX,ghostlogs.xyz
+DOMAIN-SUFFIX,sonarx.com
+DOMAIN-SUFFIX,ormilabs.com
+DOMAIN-SUFFIX,blockdaemon.com

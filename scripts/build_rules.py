@@ -135,6 +135,10 @@ def build() -> dict[Path, str]:
         "IP-CIDR6,2a03:2880::/32,no-resolve",
     ))
     must_include("Crypto", crypto, ("DOMAIN-SUFFIX,hyperliquid.xyz", "DOMAIN-SUFFIX,tradingview.com"))
+    must_include("Crypto", crypto, (
+        "DOMAIN-SUFFIX,0xarchive.io", "DOMAIN-SUFFIX,hydromancer.xyz",
+        "DOMAIN-SUFFIX,allium.so", "DOMAIN-SUFFIX,goldsky.com",
+    ))
     must_include("Direct", direct, (
         "DOMAIN-SUFFIX,qcc.com", "DOMAIN-SUFFIX,qichacha.com",
         "DOMAIN,sysdk.cl2009.com", "DOMAIN,analytics.oceanengine.com",
