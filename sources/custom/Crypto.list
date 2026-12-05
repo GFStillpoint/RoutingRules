@@ -53,6 +53,9 @@ DOMAIN-SUFFIX,coincheck.com
 DOMAIN-SUFFIX,bitmart.com
 DOMAIN-SUFFIX,coinex.com
 
+# Exchange web frontends and static assets
+DOMAIN-SUFFIX,bnbstatic.com
+
 # Blockchains, L1 L2 and networks [24]
 DOMAIN-SUFFIX,bitcoin.org
 DOMAIN-SUFFIX,ethereum.org
