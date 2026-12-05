@@ -1,6 +1,6 @@
 # Rule conflicts / 规则冲突报告
 
-Generated / 检测时间: `2026-12-05T07:38:39+00:00`
+Generated / 检测时间: `2026-12-05T15:59:15+00:00`
 
 [JSON data / 结构化数据](conflicts.json)
 
@@ -11,11 +11,11 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 | Category / 分类 | Before / 处理前 | After / 处理后 |
 | --- | ---: | ---: |
 | US | 1348 | 1348 |
-| Crypto | 400 | 400 |
-| Overseas | 7019 | 6788 |
+| Crypto | 401 | 401 |
+| Overseas | 7019 | 6787 |
 | Direct | 5414 | 5410 |
 
-## Removed exact duplicates / 已去重 (234)
+## Removed exact duplicates / 已去重 (235)
 
 | Rule / 规则 | Kept in / 保留于 | Removed from / 移除于 |
 | --- | --- | --- |
@@ -60,6 +60,7 @@ Specialized rules (US, Crypto) take precedence over exact duplicates in general 
 | DOMAIN-SUFFIX,blogblog.com | US | Overseas |
 | DOMAIN-SUFFIX,blogger.com | US | Overseas |
 | DOMAIN-SUFFIX,bloomberg.com | US | Overseas |
+| DOMAIN-SUFFIX,bnbstatic.com | Crypto | Overseas |
 | DOMAIN-SUFFIX,brookings.edu | US | Overseas |
 | DOMAIN-SUFFIX,businessinsider.com | US | Overseas |
 | DOMAIN-SUFFIX,bwbx.io | US | Overseas |

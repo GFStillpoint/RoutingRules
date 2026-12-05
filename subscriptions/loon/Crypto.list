@@ -3,7 +3,7 @@
 # SUGGESTED POLICY: client-selected strategy; policy is assigned by the Loon client
 # AUTO-GENERATED: edit sources/custom/*.list, not this file
 # SOURCE: sources/custom/Crypto.list
-# RULES: 400
+# RULES: 401
 
 DOMAIN-SUFFIX,phantom.com
 DOMAIN-SUFFIX,phantom.app
@@ -51,6 +51,7 @@ DOMAIN-SUFFIX,bithumb.com
 DOMAIN-SUFFIX,coincheck.com
 DOMAIN-SUFFIX,bitmart.com
 DOMAIN-SUFFIX,coinex.com
+DOMAIN-SUFFIX,bnbstatic.com
 DOMAIN-SUFFIX,bitcoin.org
 DOMAIN-SUFFIX,ethereum.org
 DOMAIN-SUFFIX,solana.com

@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T07:38:39+00:00",
+  "generated_at": "2026-12-05T15:59:15+00:00",
   "rule_counts": {
     "US": {
       "before": 1348,
       "after": 1348
     },
     "Crypto": {
-      "before": 400,
-      "after": 400
+      "before": 401,
+      "after": 401
     },
     "Overseas": {
       "before": 7019,
-      "after": 6788
+      "after": 6787
     },
     "Direct": {
       "before": 5414,
@@ -384,6 +384,15 @@
       "rule": "DOMAIN-SUFFIX,bloomberg.com",
       "kept_in": [
         "US"
+      ],
+      "removed_from": [
+        "Overseas"
+      ]
+    },
+    {
+      "rule": "DOMAIN-SUFFIX,bnbstatic.com",
+      "kept_in": [
+        "Crypto"
       ],
       "removed_from": [
         "Overseas"
