@@ -1,0 +1,32 @@
+{
+  "artifacts": {
+    "subscriptions/loon/Crypto.list": "84a1640eb26953f1cc68617baf64bccd831e59006fb230e565f0bcd32ed55eab",
+    "subscriptions/loon/Direct.list": "bf08db158d4af9b828bfcb7d4dee9a454f0238ed56f3162e37f92ff64432131c",
+    "subscriptions/loon/Overseas.list": "aad3e4bc51e748f65de2413463c8316fb4c1746f337b4bf6e206d65af69259e4",
+    "subscriptions/loon/US.list": "772f0704ee417dbec99860b5f7b9d9cd86dd56ac40e75cfd4c93226b6dce6976",
+    "subscriptions/sing-box/Crypto.json": "05c4429d8edc5ffcace7c587af8b0ee59c03f36aa44eaaad142067b038a1fe38",
+    "subscriptions/sing-box/Crypto.srs": "3568e5fff97002c38df7125a4681206e467943b506c491da22383a655a52d8ae",
+    "subscriptions/sing-box/Direct.json": "087598fc30c979bc8c6c31f7ab24a21a1932f99e8b2e225d8128cc27cad521ea",
+    "subscriptions/sing-box/Direct.srs": "a951e6a6a0025c1cfd67bf2416d9a4f9ab8cdca245cd781e4465651bc677ceb4",
+    "subscriptions/sing-box/Overseas.json": "8262482604b5bdcac3db0584734bec71d8672ee04a80dec2da9a10c2a611daba",
+    "subscriptions/sing-box/Overseas.srs": "07d22bec3d072d1e88fb65427f00a0704696430c5043cd01227b7483d775fc02",
+    "subscriptions/sing-box/US.json": "8e24ae10e7e03fb44f38f71fa2162e56e1a20eb48567c851db62ac164367f03c",
+    "subscriptions/sing-box/US.srs": "e2ac43e62c4a0dc98d84f6c733a41b99858c7a24606ac938ce6ae58e22f6dd8e"
+  },
+  "policy_sha256": "f6f0ca57bf8d1d4fa1f92a75b70cb142ca3ff925f53fa7d8685e533bf36c1294",
+  "release_id": "9aaadfcfcd5562ddf9acc558aba6f23576d7f77675417b83fdcf59c84a4cacf0",
+  "schema": 1,
+  "sources": {
+    "v2fly": {
+      "archived": false,
+      "asset": "dlc.dat_plain.yml",
+      "commit": "3b638b55da25c985a89e9e00fe124030dea87eab",
+      "id": "v2fly",
+      "license": "MIT",
+      "published_at": "2026-12-05T03:27:53Z",
+      "release": "20261205032744",
+      "repository": "v2fly/domain-list-community",
+      "sha256": "43d35b69d63daa4d41808f2591d826016b91d1c51f69c4112f447733624697aa"
+    }
+  }
+}
