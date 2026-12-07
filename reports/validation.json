@@ -1,0 +1,232 @@
+{
+  "errors": [],
+  "passed": true,
+  "probes": [
+    {
+      "expected": "US",
+      "host": "ios.chat.openai.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "US",
+      "host": "files.oaiusercontent.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "US",
+      "host": "gemini.google.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "US",
+      "host": "api.githubcopilot.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "US",
+      "host": "whatsapp.net",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "US",
+      "host": "threads.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "US",
+      "host": "bloomberg.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "fapi.binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "fstream.binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "bin.bnbstatic.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "api.hyperliquid.xyz",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "hl-terminal.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "dexari.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "basedapp.gitbook.io",
+      "matches": [
+        "Crypto",
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "0xarchive.io",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Crypto",
+      "host": "tradingview.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Overseas",
+      "host": "github.com",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Overseas",
+      "host": "raw.githubusercontent.com",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Overseas",
+      "host": "telegram.org",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Overseas",
+      "host": "developer.apple.com",
+      "matches": [
+        "Overseas",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "apple.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "icloud.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "qcc.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "sysdk.cl2009.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "psbc.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "unionpay.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "qq.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "expected": "Direct",
+      "host": "deepseek.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    }
+  ]
+}
