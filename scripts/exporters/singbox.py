@@ -4,12 +4,15 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-FIELDS={"domain":"domain","domain_suffix":"domain_suffix","domain_keyword":"domain_keyword","ip_cidr":"ip_cidr"}
+FIELDS={"domain":"domain","domain_suffix":"domain_suffix","domain_keyword":"domain_keyword","ip_cidr":"ip_cidr","domain_regex":"domain_regex"}
+
+def supports(r):
+    return r.type!="user_agent"
 
 def convert(rules):
     fields=defaultdict(set)
     for r in rules:
-        if r.type!="user_agent": fields[FIELDS[r.type]].add(r.value)
+        if supports(r): fields[FIELDS[r.type]].add(r.value)
     if not fields: raise ValueError("Empty sing-box rule set")
     return {"version":2,"rules":[{k:sorted(v)} for k,v in sorted(fields.items())]}
 

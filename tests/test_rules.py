@@ -39,9 +39,10 @@ class TestRules(unittest.TestCase):
         return {"client_formats":["loon","singbox"],"tiers":[["S"],["G"]],"categories":{"S":[{"source":"v","list":"special"}],"G":[{"source":"v","list":"global"}]}}
     def test_adapter(self):
         ds=self.fixture()["v"]
-        self.assertEqual(len(ds.lists["global"]),2)
+        self.assertEqual(len(ds.lists["global"]),3)
         self.assertEqual(ds.lists["global"][1][1].attributes,("cn",))
-        self.assertEqual(ds.unsupported["global"][0]["type"],"regexp")
+        self.assertEqual(ds.unsupported["global"],[])
+        self.assertEqual(ds.lists["global"][2][0].type,"domain_regex")
         with self.assertRaises(ValueError): parse_flat(FIXTURE,{"absent"},"v")
         with self.assertRaises(ValueError): parse_flat(FIXTURE.replace(b"length: 3",b"length: 4"),{"global"},"v")
         with self.assertRaises(ValueError): parse_flat(FIXTURE.replace(b"domain:example.com",b"bad:example.com"),{"global"},"v")
@@ -114,7 +115,10 @@ class TestRules(unittest.TestCase):
         records={"S":{Rule("domain_suffix","example.com")},"G":{Rule("domain_suffix","other.com")}}
         cfg={"minimum_counts":{"S":1,"G":1},"probes":[{"category":"S","host":"a.example.com"}],"required_rules":[],"migration":{"approved":False}}
         self.assertTrue(validate(records,cfg,{"tiers":[["S"],["G"]]},candidate=True)["passed"])
-        self.assertFalse(validate(records,cfg,{"tiers":[["S"],["G"]]},candidate=False)["passed"])
+        from pipeline.release import verify_initial_release
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaisesRegex(ValueError,"no approved release"):
+                verify_initial_release(Path(tmp),{"validation":cfg})
     def test_ip_and_user_agent(self):
         ip=Rule.from_classical("IP-CIDR6,2a03:2880::/32,no-resolve")
         self.assertEqual(line(ip),"IP-CIDR6,2a03:2880::/32,no-resolve")
@@ -127,7 +131,37 @@ class TestRules(unittest.TestCase):
             sub=root/"subscriptions"/"loon";sub.mkdir(parents=True)
             for c in ("S","G"): (sub/f"{c}.list").write_text("DOMAIN-SUFFIX,old.example\n")
             with patch("exporters.singbox.compile_all",side_effect=RuntimeError("compiler failed")):
-                with self.assertRaisesRegex(RuntimeError,"compiler failed"): build(root,datasets=self.fixture())
+                with self.assertRaisesRegex(RuntimeError,"compiler failed"): build(root,candidate=True,datasets=self.fixture())
             self.assertEqual((sub/"S.list").read_text(),"DOMAIN-SUFFIX,old.example\n")
             self.assertFalse((root/"reports").exists())
+    def test_regex_projection(self):
+        from exporters import loon,singbox
+        r=Rule("domain_regex",r"^cdn[0-9]+\\.example\\.com$".replace("\\\\","\\"))
+        self.assertTrue(Index({r}).host("cdn12.example.com"))
+        self.assertFalse(loon.supports(r))
+        self.assertTrue(singbox.supports(r))
+        self.assertIn({"domain_regex":[r.value]},convert({r})["rules"])
+    def test_assignment_shadowing(self):
+        r=Rule("domain","api.example.com")
+        cfg={"minimum_counts":{"S":1,"G":1},"probes":[],"required_rules":[]}
+        result=validate({"S":{Rule("domain_suffix","example.com")},"G":{r}},cfg,{"tiers":[["S"],["G"]]},candidate=True,assignments={r:"G"})
+        self.assertFalse(result["passed"])
+        self.assertTrue(result["assignment_conflicts"])
+    def test_historical_route_changes(self):
+        from pipeline.audit import route_changes
+        r=Rule("domain","api.example.com")
+        result=route_changes({"S":set(),"G":{r}},{"S":{Rule("domain_suffix","example.com")},"G":{r}},[["S"],["G"]])
+        self.assertEqual(result[0]["changes"],{"G->S":1})
+    def test_release_manifest_tamper(self):
+        from pipeline.release import build_manifest,verify_initial_release
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); (root/"subscriptions").mkdir(); (root/"reports").mkdir()
+            for n in ("one","two","three"): (root/"subscriptions"/n).write_text(n)
+            cfg={"policies":{"categories":{"S":[]}},"validation":{"migration":{"baseline":"fixture","approved_manifest":None}}}
+            m=build_manifest(root,cfg,{})
+            cfg["validation"]["migration"]["approved_manifest"]=m["release_id"]
+            (root/"reports"/"release.json").write_text(json.dumps(m))
+            self.assertEqual(verify_initial_release(root,cfg)["release_id"],m["release_id"])
+            (root/"subscriptions"/"one").write_text("changed")
+            with self.assertRaisesRegex(ValueError,"artifact mismatch"): verify_initial_release(root,cfg)
 if __name__=="__main__": unittest.main()

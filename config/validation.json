@@ -11,7 +11,7 @@
   "max_coverage_loss": 0.01,
   "migration": {
     "baseline": "e739121c99f8b279555439bda93dfb0a91cc6262",
-    "approved": false
+    "approved_manifest": null
   },
   "probes": [
     {
@@ -126,6 +126,75 @@
     {
       "category": "Direct",
       "host": "deepseek.com"
+    },
+    {
+      "category": "US",
+      "host": "facebook.com"
+    },
+    {
+      "category": "US",
+      "host": "meta.com"
+    },
+    {
+      "category": "US",
+      "host": "instagram.com"
+    },
+    {
+      "category": "US",
+      "host": "messenger.com"
+    },
+    {
+      "category": "US",
+      "host": "openai.com"
+    },
+    {
+      "category": "US",
+      "host": "claude.ai"
+    },
+    {
+      "category": "Crypto",
+      "host": "binance.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "phantom.app"
+    },
+    {
+      "category": "Direct",
+      "host": "alipay.com"
+    },
+    {
+      "category": "Direct",
+      "host": "12306.cn"
+    },
+    {
+      "category": "Direct",
+      "host": "icbc.com.cn"
+    },
+    {
+      "category": "Direct",
+      "host": "ccb.com"
+    },
+    {
+      "category": "Direct",
+      "host": "bankofchina.com"
+    },
+    {
+      "category": "Direct",
+      "host": "taobao.com"
+    },
+    {
+      "category": "Direct",
+      "host": "jd.com"
+    },
+    {
+      "category": "Direct",
+      "host": "weixin.qq.com"
+    },
+    {
+      "category": "Overseas",
+      "host": "testflight.apple.com",
+      "allow_peer": true
     }
   ],
   "required_rules": [

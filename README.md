@@ -81,6 +81,6 @@ Exact duplicates of specialized rules are removed from general rule sets during 
 | [assets/](assets/) | 项目文档图示 / Documentation diagrams |
 | [.github/workflows/](.github/workflows/) | 自动更新与发布 / Automated updates and publishing |
 
-主要来源为 [V2Fly Domain List Community](https://github.com/v2fly/domain-list-community)，使用官方展开后的正式发布数据（MIT，见 [许可声明](LICENSES/V2Fly-MIT.txt)）。 / The primary source is V2Fly's officially flattened release data (MIT; see license notice). Necessary explicit exceptions are recorded in config/overrides.json. Routing matches do not imply trust or endorsement.
+主要来源为 [V2Fly Domain List Community](https://github.com/v2fly/domain-list-community)，使用官方展开后的正式发布数据（MIT，见 [许可声明](LICENSES/V2Fly-MIT.txt)）。 / The primary source is V2Fly's officially flattened release data (MIT; see license notice). Necessary explicit exceptions are recorded in config/overrides.json. Routing matches do not imply trust or endorsement. Domain regular expressions are exported to sing-box where supported; Loon-specific and sing-box-specific limitations are listed in the audit. / 域名正则按客户端能力导出，格式差异见审计报告。
 
 欢迎通过 Issues 或 Pull Requests 提供建议与补充规则。 / Suggestions and contributions are welcome through Issues and Pull Requests.

@@ -1,4 +1,5 @@
 import ipaddress
+import re
 
 class Index:
     def __init__(self,rules):
@@ -6,6 +7,7 @@ class Index:
         self.suffix={r.value for r in self.rules if r.type=="domain_suffix"}
         self.full={r.value for r in self.rules if r.type=="domain"}
         self.keyword={r.value for r in self.rules if r.type=="domain_keyword"}
+        self.regex=[re.compile(r.value) for r in sorted(self.rules) if r.type=="domain_regex"]
         self.networks=[(ipaddress.ip_network(r.value),r.no_resolve) for r in self.rules if r.type=="ip_cidr"]
     def suffix_match(self,value):
         labels=value.lower().split(".")
@@ -19,7 +21,16 @@ class Index:
         return False
     def host(self,value):
         value=value.lower().rstrip(".")
-        return value in self.full or self.suffix_match(value) or any(k in value for k in self.keyword)
+        return value in self.full or self.suffix_match(value) or any(k in value for k in self.keyword) or any(p.search(value) for p in self.regex)
+    def overlaps(self,r):
+        if r in self.rules: return True
+        if r.type=="domain": return self.host(r.value)
+        if r.type=="domain_suffix":
+            return self.host(r.value) or any(v.endswith("."+r.value) for v in self.full|self.suffix)
+        if r.type=="ip_cidr":
+            net=ipaddress.ip_network(r.value)
+            return any(net.version==n.version and net.overlaps(n) for n,_ in self.networks)
+        return False
 
 def deduplicate(records,tiers,assignments):
     removed=[]; higher=set()

@@ -13,7 +13,8 @@ from core.conflicts import inspect
 from core.models import load_classical,Rule
 from core.validation import validate
 from exporters import loon,singbox
-from pipeline.audit import compare,markdown
+from pipeline.audit import compare,markdown,route_changes
+from pipeline.release import build_manifest,verify_initial_release
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -36,20 +37,23 @@ def dump(path,obj):
 
 def build(root=ROOT,candidate=False,datasets=None,compiler="sing-box"):
     cfg=read_config(root); policy=cfg["policies"]
+    receipt=None if candidate else verify_initial_release(root,cfg)
     datasets=datasets if datasets is not None else load_sources(cfg["sources"],policy)
     records,origins=classify(datasets,policy)
     assignments=apply_overrides(records,origins,cfg["overrides"])
+    intended={c:set(rs) for c,rs in records.items()}
     removed=deduplicate(records,policy["tiers"],assignments)
     protected=set(assignments)|{Rule.from_dict(r) for r in cfg["validation"]["required_rules"]}
     compacted=compact(records,protected)
     prev=old_records(root,records)
-    quality=validate(records,cfg["validation"],policy,prev,candidate)
+    quality=validate(records,cfg["validation"],policy,prev,candidate,assignments,intended)
     report=inspect(records,policy["tiers"],removed)
     report["compacted"]=compacted
     report["sources_by_category"]={c:sorted({o.source+":"+o.group for r in rs for o in origins[(c,r)]}) for c,rs in records.items()}
     report["unsupported_upstream"]={k:{n:v for n,v in ds.unsupported.items() if v} for k,ds in datasets.items()}
-    report["format_limitations"]={c:{"singbox_user_agent_skipped":sum(r.type=="user_agent" for r in rs),"singbox_no_resolve_client_specific":sum(r.no_resolve for r in rs)} for c,rs in records.items()}
-    changes=compare(prev,records)
+    report["format_limitations"]={c:{"loon_unsupported":[r.as_dict() for r in sorted(rs) if not loon.supports(r)],"singbox_unsupported":[r.as_dict() for r in sorted(rs) if not singbox.supports(r)],"singbox_no_resolve_client_specific":sum(r.no_resolve for r in rs)} for c,rs in records.items()}
+    loon_records={c:{r for r in rs if loon.supports(r)} for c,rs in records.items()}
+    changes=compare(prev,loon_records)
     print(json.dumps({"counts":report["rule_counts"],"quality":quality,"changes":{c:{k:v for k,v in x.items() if k not in ("moved","uncovered")} for c,x in changes.items()}},ensure_ascii=False),flush=True)
     if not quality["passed"]: raise ValueError("Publishing gate: "+"; ".join(quality["errors"]))
     with tempfile.TemporaryDirectory(prefix="routingrules-",dir=root) as tmp:
@@ -65,12 +69,14 @@ def build(root=ROOT,candidate=False,datasets=None,compiler="sing-box"):
         (reports/"conflicts.md").write_text(markdown(report),encoding="utf-8")
         dump(reports/"upstream.json",{"schema":1,"sources":{k:ds.metadata for k,ds in datasets.items()}})
         dump(reports/"validation.json",quality)
+        dump(reports/"release.json",build_manifest(stage,cfg,{k:ds.metadata for k,ds in datasets.items()}))
+        if receipt: dump(reports/"migration-receipt.json",receipt)
         last=root/"reports"/"changes.json"
         if any(x["exact_added"] or x["exact_removed"] for x in changes.values()) or not last.exists(): dump(reports/"changes.json",changes)
         else: shutil.copy2(last,reports/"changes.json")
         if candidate:
-            m=cfg["validation"]["migration"]; diff=compare(old_records(root,records,m["baseline"]),records)
-            dump(reports/"migration.json",{"baseline":m["baseline"],"approved":m["approved"],"coverage":diff,"unsupported_upstream":report["unsupported_upstream"]})
+            m=cfg["validation"]["migration"]; baseline=old_records(root,records,m["baseline"]); diff=compare(baseline,loon_records)
+            dump(reports/"migration.json",{"baseline":m["baseline"],"coverage":diff,"routing":route_changes(baseline,loon_records,policy["tiers"]),"format_limitations":report["format_limitations"]})
             print("MIGRATION SUMMARY",json.dumps({c:{"before":x["before"],"after":x["after"],"same_category_loss":x["same_category_coverage_loss"],"moved":len(x["moved"]),"uncovered":len(x["uncovered"])} for c,x in diff.items()}),flush=True)
         for p in sorted(stage.rglob("*")):
             if p.is_file():

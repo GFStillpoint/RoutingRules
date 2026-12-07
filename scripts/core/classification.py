@@ -36,7 +36,7 @@ def apply_overrides(records,origins,config):
                 assignments[r]=cat
             elif action=="exclude": exclusions.add((cat,r))
             else:
-                records[cat].add(r); origins[(cat,r)].add(Origin("override","add"))
+                records[cat].add(r); origins[(cat,r)].add(Origin("override",str(group.get("origin","add"))))
     for r,cat in assignments.items():
         if (cat,r) in exclusions: raise ValueError(f"Assigned and excluded: {r}")
         for c in records: records[c].discard(r)

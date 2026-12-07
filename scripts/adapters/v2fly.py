@@ -12,7 +12,7 @@ from adapters.base import Adapter,Dataset
 from core.models import Rule,Origin
 
 LIMIT=40*1024*1024
-TYPES={"domain":"domain_suffix","full":"domain","keyword":"domain_keyword"}
+TYPES={"domain":"domain_suffix","full":"domain","keyword":"domain_keyword","regexp":"domain_regex"}
 ATTRS=re.compile(r":(@[A-Za-z0-9_!.-]+(?:,@[A-Za-z0-9_!.-]+)*)$")
 
 def download(url,limit=LIMIT):
@@ -46,9 +46,6 @@ def parse_flat(data,names,source):
             attr=ATTRS.search(value)
             attrs=tuple(sorted(x[1:] for x in attr.group(1).split(","))) if attr else ()
             if attr: value=value[:attr.start()]
-            if kind=="regexp":
-                skips.append({"type":"regexp","value":value,"attributes":list(attrs)})
-                continue
             if kind not in TYPES: raise ValueError(f"Unsupported syntax {kind}")
             rows.append((Rule(TYPES[kind],value),Origin(source,name,attrs)))
         if not rows: raise ValueError(f"No supported matches: {name}")
@@ -72,7 +69,7 @@ class V2FlyAdapter(Adapter):
             target=json.loads(download(f"{api}/git/tags/{target['sha']}",2*1024*1024))["object"]
         if target["type"]!="commit" or not re.fullmatch(r"[a-f0-9]{40}",target["sha"]): raise ValueError("Invalid release commit")
         status=json.loads(download(api,2*1024*1024))
-        if status.get("archived"): print(f"WARNING: upstream repository archived: {repo}",flush=True)
+        if status.get("archived"): raise ValueError(f"Upstream repository archived: {repo}")
         assets={a["name"]:a for a in release["assets"]}
         def asset(name,limit):
             a=assets[name]; url=a["browser_download_url"]

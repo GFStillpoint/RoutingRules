@@ -182,7 +182,10 @@
     "Overseas": [
       {
         "source": "v2fly",
-        "list": "geolocation-!cn"
+        "list": "geolocation-!cn",
+        "exclude_attributes": [
+          "cn"
+        ]
       },
       {
         "source": "v2fly",

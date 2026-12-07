@@ -3063,6 +3063,34 @@
           "value": "bnbstatic.com"
         }
       ]
+    },
+    {
+      "action": "add",
+      "category": "Direct",
+      "reason": "Core mainland public transport and financial services are policy anchors; official service domains, not historical list restoration.",
+      "origin": "maintainer policy",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "12306.cn"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "icbc.com.cn"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ccb.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bankofchina.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "alipay.com"
+        }
+      ]
     }
   ]
 }
