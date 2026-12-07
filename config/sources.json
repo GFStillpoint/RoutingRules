@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "v2fly",
+      "adapter": "v2fly_release",
+      "repository": "v2fly/domain-list-community",
+      "release": "latest",
+      "asset": "dlc.dat_plain.yml",
+      "checksum_asset": "dlc.dat_plain.yml.sha256sum",
+      "license": "MIT",
+      "notice": "LICENSES/V2Fly-MIT.txt"
+    }
+  ]
+}

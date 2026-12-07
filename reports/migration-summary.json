@@ -1,0 +1,31 @@
+{
+  "baseline": "e739121c99f8b279555439bda93dfb0a91cc6262",
+  "upstream_snapshot": "59ce4ed1a2800535ac6dd07e33fd081c14770784",
+  "curated_migration": {
+    "US_AI": {
+      "old": 256,
+      "retained": 109
+    },
+    "US_Google": {
+      "old": 779,
+      "retained": 30
+    },
+    "US_Finance": {
+      "old": 314,
+      "retained": 247
+    },
+    "Crypto": {
+      "old": 401,
+      "retained": 338
+    },
+    "Overseas": {
+      "old": 28,
+      "retained": 11
+    },
+    "Direct": {
+      "old": 151,
+      "retained": 5
+    }
+  },
+  "approval": false
+}
