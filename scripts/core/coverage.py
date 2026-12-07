@@ -32,3 +32,20 @@ def deduplicate(records,tiers,assignments):
             current.update(records[cat])
         higher.update(current)
     return removed
+
+def compact(records,protected):
+    """Same-category containment only; preserve explicit and peer matches."""
+    from collections import Counter
+    counts=Counter(r for rs in records.values() for r in rs)
+    removed=[]
+    for cat,rs in records.items():
+        suffix={r.value for r in rs if r.type=="domain_suffix"}
+        for r in sorted(rs):
+            if r in protected or counts[r]>1 or r.type not in {"domain","domain_suffix"}: continue
+            labels=r.value.split(".")
+            first=0 if r.type=="domain" else 1
+            parents=[".".join(labels[i:]) for i in range(first,len(labels)) if ".".join(labels[i:]) in suffix]
+            if parents:
+                rs.remove(r)
+                removed.append({"category":cat,"rule":r.as_dict(),"covered_by":parents[-1]})
+    return removed

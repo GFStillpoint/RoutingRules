@@ -61,6 +61,15 @@ class V2FlyAdapter(Adapter):
         endpoint="latest" if version=="latest" else "tags/"+urllib.parse.quote(version,safe="")
         release=json.loads(download(f"https://api.github.com/repos/{repo}/releases/{endpoint}",2*1024*1024))
         if release.get("draft") or release.get("prerelease"): raise ValueError("Not a stable release")
+        api=f"https://api.github.com/repos/{repo}"
+        tag=urllib.parse.quote(release["tag_name"],safe="")
+        target=json.loads(download(f"{api}/git/ref/tags/{tag}",2*1024*1024))["object"]
+        for _ in range(4):
+            if target["type"]!="tag": break
+            target=json.loads(download(f"{api}/git/tags/{target['sha']}",2*1024*1024))["object"]
+        if target["type"]!="commit" or not re.fullmatch(r"[a-f0-9]{40}",target["sha"]): raise ValueError("Invalid release commit")
+        status=json.loads(download(api,2*1024*1024))
+        if status.get("archived"): print(f"WARNING: upstream repository archived: {repo}",flush=True)
         assets={a["name"]:a for a in release["assets"]}
         def asset(name,limit):
             a=assets[name]; url=a["browser_download_url"]
@@ -74,5 +83,5 @@ class V2FlyAdapter(Adapter):
         body=asset(filename,LIMIT); digest=hashlib.sha256(body).hexdigest()
         if digest!=checksum[0].lower(): raise ValueError("SHA-256 mismatch")
         lists,unsupported=parse_flat(body,names,spec["id"])
-        meta={"id":spec["id"],"repository":repo,"release":release["tag_name"],"sha256":digest,"asset":filename,"license":spec["license"],"published_at":release.get("published_at")}
+        meta={"id":spec["id"],"repository":repo,"release":release["tag_name"],"sha256":digest,"asset":filename,"license":spec["license"],"published_at":release.get("published_at"),"commit":target["sha"],"archived":bool(status.get("archived"))}
         return Dataset(lists,meta,unsupported)

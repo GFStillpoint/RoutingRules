@@ -10,7 +10,7 @@ from core.models import Rule,Origin
 from adapters.v2fly import parse_flat,V2FlyAdapter
 from adapters.base import Dataset
 from core.classification import classify,apply_overrides
-from core.coverage import Index,deduplicate
+from core.coverage import Index,deduplicate,compact
 from core.conflicts import inspect
 from exporters.singbox import convert
 from exporters.loon import line
@@ -36,7 +36,7 @@ class TestRules(unittest.TestCase):
         groups,skips=parse_flat(FIXTURE,{"global","special"},"v")
         return {"v":Dataset(groups,{"release":"fixture"},skips)}
     def policy(self):
-        return {"tiers":[["S"],["G"]],"categories":{"S":[{"source":"v","list":"special"}],"G":[{"source":"v","list":"global"}]}}
+        return {"client_formats":["loon","singbox"],"tiers":[["S"],["G"]],"categories":{"S":[{"source":"v","list":"special"}],"G":[{"source":"v","list":"global"}]}}
     def test_adapter(self):
         ds=self.fixture()["v"]
         self.assertEqual(len(ds.lists["global"]),2)
@@ -50,7 +50,7 @@ class TestRules(unittest.TestCase):
         prefix="https://github.com/owner/repo/releases/download/test/"
         checksum=b"0"*64+b"  test.yml\n"
         release=json.dumps({"tag_name":"test","assets":[{"name":"test.yml","browser_download_url":prefix+"test.yml","size":len(FIXTURE)},{"name":"test.sha","browser_download_url":prefix+"test.sha","size":len(checksum)}]}).encode()
-        with patch("adapters.v2fly.download",side_effect=[release,checksum,FIXTURE]):
+        with patch("adapters.v2fly.download",side_effect=[release,json.dumps({"object":{"type":"commit","sha":"a"*40}}).encode(),b'{"archived":false}',checksum,FIXTURE]):
             with self.assertRaisesRegex(ValueError,"SHA-256"): V2FlyAdapter().load(spec,{"global"})
     def test_end_to_end(self):
         records,origins=classify(self.fixture(),self.policy())
@@ -93,6 +93,17 @@ class TestRules(unittest.TestCase):
         self.assertEqual(records,{"A":set(),"B":{r}})
         apply_overrides(records,defaultdict(set),{"groups":[{"action":"exclude","category":"B","reason":"test","rules":[r.as_dict()]}]})
         self.assertEqual(records["B"],set())
+    def test_safe_compaction(self):
+        parent=Rule("domain_suffix","example.com")
+        child=Rule("domain_suffix","x.example.com")
+        exact=Rule("domain","api.example.com")
+        protected=Rule("domain","p.example.com")
+        shared=Rule("domain","same.example.com")
+        records={"A":{parent,child,exact,protected,shared},"B":{shared}}
+        dropped=compact(records,{protected})
+        self.assertEqual(len(dropped),2)
+        self.assertEqual(records["A"],{parent,protected,shared})
+        self.assertTrue(Index(records["A"]).host("api.example.com"))
     def test_audit(self):
         old={"A":{Rule("domain","x.example.com")},"B":set()}
         new={"A":set(),"B":{Rule("domain_suffix","example.com")}}

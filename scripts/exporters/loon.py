@@ -6,4 +6,4 @@ def line(r):
     return f"{kind},{r.value}"+(",no-resolve" if r.no_resolve else "")
 
 def export(records,root):
-    return {root/"loon"/f"{c}.list":"\n".join([f"# NAME: {c}","# AUTO-GENERATED: edit config/, not subscriptions/","# V2Fly (MIT); see LICENSES/ and reports/upstream.json",f"# RULES: {len(rs)}","",*[line(r) for r in sorted(rs)],""]) for c,rs in records.items()}
+    return {root/"loon"/f"{c}.list":"\n".join([f"# NAME: {c}","# AUTO-GENERATED: edit config/, not subscriptions/","# See reports/upstream.json and LICENSES/ for source provenance",f"# RULES: {len(rs)}","",*[line(r) for r in sorted(rs)],""]) for c,rs in records.items()}

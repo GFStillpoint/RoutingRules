@@ -15,5 +15,5 @@ def compare(old,new):
 def markdown(report):
     rows=["# Rule conflicts / 规则冲突报告","","| Category | Rules |","| --- | ---: |"]
     rows.extend(f"| {c} | {n} |" for c,n in report["rule_counts"].items())
-    rows+=["",f"- Removed exact duplicates: {len(report['removed_duplicates'])}",f"- Retained peer duplicates: {len(report['retained_exact_duplicates'])}",f"- Structural overlaps: {len(report['range_overlaps'])}","","Full details / 完整明细: [conflicts.json](conflicts.json)."]
+    rows+=["",f"- Removed exact duplicates: {len(report['removed_duplicates'])}",f"- Retained peer duplicates: {len(report['retained_exact_duplicates'])}",f"- Structural overlaps: {len(report['range_overlaps'])}",f"- Same-category containment compaction: {len(report.get('compacted',[]))}","","Full details / 完整明细: [conflicts.json](conflicts.json)."]
     return "\n".join(rows)+"\n"

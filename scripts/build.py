@@ -8,9 +8,9 @@ import subprocess
 import tempfile
 from adapters import load_sources
 from core.classification import classify,apply_overrides
-from core.coverage import deduplicate
+from core.coverage import deduplicate,compact
 from core.conflicts import inspect
-from core.models import load_classical
+from core.models import load_classical,Rule
 from core.validation import validate
 from exporters import loon,singbox
 from pipeline.audit import compare,markdown
@@ -40,9 +40,13 @@ def build(root=ROOT,candidate=False,datasets=None,compiler="sing-box"):
     records,origins=classify(datasets,policy)
     assignments=apply_overrides(records,origins,cfg["overrides"])
     removed=deduplicate(records,policy["tiers"],assignments)
+    protected=set(assignments)|{Rule.from_dict(r) for r in cfg["validation"]["required_rules"]}
+    compacted=compact(records,protected)
     prev=old_records(root,records)
     quality=validate(records,cfg["validation"],policy,prev,candidate)
     report=inspect(records,policy["tiers"],removed)
+    report["compacted"]=compacted
+    report["sources_by_category"]={c:sorted({o.source+":"+o.group for r in rs for o in origins[(c,r)]}) for c,rs in records.items()}
     report["unsupported_upstream"]={k:{n:v for n,v in ds.unsupported.items() if v} for k,ds in datasets.items()}
     report["format_limitations"]={c:{"singbox_user_agent_skipped":sum(r.type=="user_agent" for r in rs),"singbox_no_resolve_client_specific":sum(r.no_resolve for r in rs)} for c,rs in records.items()}
     changes=compare(prev,records)
@@ -50,9 +54,13 @@ def build(root=ROOT,candidate=False,datasets=None,compiler="sing-box"):
     if not quality["passed"]: raise ValueError("Publishing gate: "+"; ".join(quality["errors"]))
     with tempfile.TemporaryDirectory(prefix="routingrules-",dir=root) as tmp:
         stage=Path(tmp); subs=stage/"subscriptions"; reports=stage/"reports"; reports.mkdir()
-        for p,text in {**loon.export(records,subs),**singbox.export(records,subs)}.items():
+        exporters={"loon":loon,"singbox":singbox}
+        outputs={}
+        for fmt in policy["client_formats"]:
+            outputs.update(exporters[fmt].export(records,subs))
+        for p,text in outputs.items():
             p.parent.mkdir(parents=True,exist_ok=True); p.write_text(text,encoding="utf-8")
-        singbox.compile_all(records,subs,compiler)
+        if "singbox" in policy["client_formats"]: singbox.compile_all(records,subs,compiler)
         dump(reports/"conflicts.json",report)
         (reports/"conflicts.md").write_text(markdown(report),encoding="utf-8")
         dump(reports/"upstream.json",{"schema":1,"sources":{k:ds.metadata for k,ds in datasets.items()}})
