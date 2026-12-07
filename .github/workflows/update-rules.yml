@@ -41,6 +41,8 @@ jobs:
           install -m 0755 "$RUNNER_TEMP/sing-box-$version-linux-amd64/sing-box" "$RUNNER_TEMP/sing-box"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Build and verify complete candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail

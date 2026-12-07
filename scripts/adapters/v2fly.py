@@ -1,5 +1,6 @@
 """Verified, official flattened V2Fly release; no upstream code execution."""
 import hashlib
+import os
 import json
 import re
 import time
@@ -17,6 +18,8 @@ ATTRS=re.compile(r":(@[A-Za-z0-9_!.-]+(?:,@[A-Za-z0-9_!.-]+)*)$")
 def download(url,limit=LIMIT):
     if not url.startswith("https://"): raise ValueError("HTTPS required")
     req=urllib.request.Request(url,headers={"User-Agent":"RoutingRules/2","Accept":"*/*"})
+    if urllib.parse.urlparse(url).hostname=="api.github.com" and os.environ.get("GH_TOKEN"):
+        req.add_unredirected_header("Authorization","Bearer "+os.environ["GH_TOKEN"])
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req,timeout=50) as res: body=res.read(limit+1)
