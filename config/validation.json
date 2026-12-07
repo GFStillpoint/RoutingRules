@@ -11,7 +11,7 @@
   "max_coverage_loss": 0.01,
   "migration": {
     "baseline": "e739121c99f8b279555439bda93dfb0a91cc6262",
-    "approved_manifest": null,
+    "approved_manifest": "06c7d373640c575c1241da4128f4bc5cd49a46b83b663970d12d486c1c92a2f1",
     "curated_sources": {
       "US": [
         "US_AI",
