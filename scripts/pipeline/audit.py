@@ -36,3 +36,20 @@ def route_changes(old,new,tiers):
             examples.setdefault(key,[]).append(host)
         result.append({"order":order,"sample_count":len(hosts),"changes":counts,"hosts":examples})
     return result
+
+
+def curated_coverage(root,migration,records):
+    """Audit maintainer-curated source rules, not only former generated output."""
+    import subprocess
+    from core.models import load_classical
+    from exporters import loon
+    indices={c:Index(r for r in rs if loon.supports(r)) for c,rs in records.items()}
+    result={}
+    for cat,groups in migration.get("curated_sources",{}).items():
+        for name in groups:
+            path=f"sources/custom/{name}.list"
+            raw=subprocess.check_output(["git","show",f"{migration['baseline']}:{path}"],cwd=root,text=True)
+            rules=load_classical(raw)
+            missing=[r.as_dict() for r in sorted(rules) if not indices[cat].covers(r)]
+            result[name]={"category":cat,"before":len(rules),"covered":len(rules)-len(missing),"uncovered":missing}
+    return result

@@ -11,7 +11,24 @@
   "max_coverage_loss": 0.01,
   "migration": {
     "baseline": "e739121c99f8b279555439bda93dfb0a91cc6262",
-    "approved_manifest": null
+    "approved_manifest": null,
+    "curated_sources": {
+      "US": [
+        "US_AI",
+        "US_Google",
+        "US_Finance"
+      ],
+      "Crypto": [
+        "Crypto"
+      ],
+      "Overseas": [
+        "Overseas"
+      ],
+      "Direct": [
+        "Direct"
+      ]
+    },
+    "legacy_source_policy": "Replace historical third-party general lists; differences are migration evidence, not a requirement to restore obsolete upstream content."
   },
   "probes": [
     {
@@ -214,6 +231,30 @@
       "category": "Crypto",
       "type": "domain_suffix",
       "value": "bnbstatic.com"
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "17.0.0.0/8",
+      "no_resolve": true
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "2403:300::/32",
+      "no_resolve": true
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "2620:149::/32",
+      "no_resolve": true
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "2a01:b740::/32",
+      "no_resolve": true
     }
   ]
 }

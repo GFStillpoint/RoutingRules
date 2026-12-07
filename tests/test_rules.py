@@ -156,12 +156,13 @@ class TestRules(unittest.TestCase):
         from pipeline.release import build_manifest,verify_initial_release
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); (root/"subscriptions").mkdir(); (root/"reports").mkdir()
-            for n in ("one","two","three"): (root/"subscriptions"/n).write_text(n)
+            for n in ("loon/S.list","sing-box/S.json","sing-box/S.srs"):
+                p=root/"subscriptions"/n; p.parent.mkdir(exist_ok=True); p.write_text(n)
             cfg={"policies":{"categories":{"S":[]}},"validation":{"migration":{"baseline":"fixture","approved_manifest":None}}}
             m=build_manifest(root,cfg,{})
             cfg["validation"]["migration"]["approved_manifest"]=m["release_id"]
             (root/"reports"/"release.json").write_text(json.dumps(m))
             self.assertEqual(verify_initial_release(root,cfg)["release_id"],m["release_id"])
-            (root/"subscriptions"/"one").write_text("changed")
+            (root/"subscriptions"/"loon/S.list").write_text("changed")
             with self.assertRaisesRegex(ValueError,"artifact mismatch"): verify_initial_release(root,cfg)
 if __name__=="__main__": unittest.main()

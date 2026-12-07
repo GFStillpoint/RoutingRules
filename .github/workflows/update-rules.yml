@@ -49,7 +49,12 @@ jobs:
           if [ "$GITHUB_REF" = refs/heads/main ]; then
             python scripts/build.py
           else
-            python scripts/build.py --candidate
+            /usr/bin/time -v python scripts/build.py --candidate
+            cp -a reports "$RUNNER_TEMP/initial-reports"
+            /usr/bin/time -v python scripts/build.py --candidate --replay
+            cmp reports/release.json "$RUNNER_TEMP/initial-reports/release.json"
+            rm -r reports
+            mv "$RUNNER_TEMP/initial-reports" reports
           fi
       - uses: actions/upload-artifact@v4
         with:

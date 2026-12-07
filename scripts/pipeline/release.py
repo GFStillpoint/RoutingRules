@@ -16,7 +16,8 @@ def policy_digest(config):
 
 def build_manifest(stage,config,sources):
     paths=[p for p in (stage/"subscriptions").rglob("*") if p.is_file()]
-    if len(paths)!=len(config["policies"]["categories"])*3: raise ValueError("Incomplete subscription release")
+    expected={f"subscriptions/{folder}/{c}.{ext}" for c in config["policies"]["categories"] for folder,ext in (("loon","list"),("sing-box","json"),("sing-box","srs"))}
+    if {p.relative_to(stage).as_posix() for p in paths}!=expected: raise ValueError("Incomplete or unexpected subscription release")
     artifacts={p.relative_to(stage).as_posix():digest(p.read_bytes()) for p in sorted(paths)}
     manifest={"schema":1,"policy_sha256":policy_digest(config),"sources":sources,"artifacts":artifacts}
     return {**manifest,"release_id":digest(canonical(manifest))}

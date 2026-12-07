@@ -3091,6 +3091,34 @@
           "value": "alipay.com"
         }
       ]
+    },
+    {
+      "category": "Direct",
+      "action": "add",
+      "reason": "Apple-owned network prefixes documented for enterprise connectivity; preserve direct routing under project Apple policy.",
+      "origin": "https://support.apple.com/en-us/101555",
+      "rules": [
+        {
+          "type": "ip_cidr",
+          "value": "17.0.0.0/8",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "2403:300::/32",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "2620:149::/32",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "2a01:b740::/32",
+          "no_resolve": true
+        }
+      ]
     }
   ]
 }
