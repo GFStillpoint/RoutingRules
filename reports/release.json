@@ -1,20 +1,20 @@
 {
   "artifacts": {
     "subscriptions/loon/Crypto.list": "84a1640eb26953f1cc68617baf64bccd831e59006fb230e565f0bcd32ed55eab",
-    "subscriptions/loon/Direct.list": "bf08db158d4af9b828bfcb7d4dee9a454f0238ed56f3162e37f92ff64432131c",
+    "subscriptions/loon/Direct.list": "377759358a177c1a870fd67499a823e6bf391d6a81fce38efee1c78d02913be4",
     "subscriptions/loon/Overseas.list": "aad3e4bc51e748f65de2413463c8316fb4c1746f337b4bf6e206d65af69259e4",
     "subscriptions/loon/US.list": "772f0704ee417dbec99860b5f7b9d9cd86dd56ac40e75cfd4c93226b6dce6976",
     "subscriptions/sing-box/Crypto.json": "05c4429d8edc5ffcace7c587af8b0ee59c03f36aa44eaaad142067b038a1fe38",
     "subscriptions/sing-box/Crypto.srs": "3568e5fff97002c38df7125a4681206e467943b506c491da22383a655a52d8ae",
-    "subscriptions/sing-box/Direct.json": "087598fc30c979bc8c6c31f7ab24a21a1932f99e8b2e225d8128cc27cad521ea",
-    "subscriptions/sing-box/Direct.srs": "a951e6a6a0025c1cfd67bf2416d9a4f9ab8cdca245cd781e4465651bc677ceb4",
+    "subscriptions/sing-box/Direct.json": "3cca8535278af3bc21d6949f42bb52dae7447f493010b9c47e4a227014a9a413",
+    "subscriptions/sing-box/Direct.srs": "74ad0c064fa11f403a8e8bd94b42bc1b131bc5933900532ea91114a1fc4ad542",
     "subscriptions/sing-box/Overseas.json": "8262482604b5bdcac3db0584734bec71d8672ee04a80dec2da9a10c2a611daba",
     "subscriptions/sing-box/Overseas.srs": "07d22bec3d072d1e88fb65427f00a0704696430c5043cd01227b7483d775fc02",
     "subscriptions/sing-box/US.json": "8e24ae10e7e03fb44f38f71fa2162e56e1a20eb48567c851db62ac164367f03c",
     "subscriptions/sing-box/US.srs": "e2ac43e62c4a0dc98d84f6c733a41b99858c7a24606ac938ce6ae58e22f6dd8e"
   },
-  "policy_sha256": "f6f0ca57bf8d1d4fa1f92a75b70cb142ca3ff925f53fa7d8685e533bf36c1294",
-  "release_id": "9aaadfcfcd5562ddf9acc558aba6f23576d7f77675417b83fdcf59c84a4cacf0",
+  "policy_sha256": "bc9de215cc6566cf0f862fdad85743a5ee95d7b9332e99ca12f874e25e63674a",
+  "release_id": "06c7d373640c575c1241da4128f4bc5cd49a46b83b663970d12d486c1c92a2f1",
   "schema": 1,
   "sources": {
     "v2fly": {

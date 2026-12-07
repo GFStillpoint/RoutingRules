@@ -12,10 +12,10 @@
       "uncovered": []
     },
     "Direct": {
-      "after": 7726,
+      "after": 7730,
       "before": 5410,
       "exact_added": 3175,
-      "exact_removed": 859,
+      "exact_removed": 855,
       "moved": [
         {
           "covered_by": [
@@ -1072,7 +1072,7 @@
         }
       ],
       "new_coverage": 3133,
-      "same_category_coverage_loss": 699,
+      "same_category_coverage_loss": 695,
       "uncovered": [
         {
           "type": "domain",
@@ -3108,11 +3108,6 @@
         {
           "no_resolve": true,
           "type": "ip_cidr",
-          "value": "17.0.0.0/8"
-        },
-        {
-          "no_resolve": true,
-          "type": "ip_cidr",
           "value": "182.254.116.0/24"
         },
         {
@@ -3174,21 +3169,6 @@
           "no_resolve": true,
           "type": "ip_cidr",
           "value": "205.180.175.0/24"
-        },
-        {
-          "no_resolve": true,
-          "type": "ip_cidr",
-          "value": "2403:300::/32"
-        },
-        {
-          "no_resolve": true,
-          "type": "ip_cidr",
-          "value": "2620:149::/32"
-        },
-        {
-          "no_resolve": true,
-          "type": "ip_cidr",
-          "value": "2a01:b740::/32"
         },
         {
           "no_resolve": true,
@@ -4324,6 +4304,16 @@
           "rule": {
             "type": "domain_suffix",
             "value": "zhijianfengyi.cn"
+          }
+        },
+        {
+          "covered_by": [
+            "Direct"
+          ],
+          "rule": {
+            "no_resolve": true,
+            "type": "ip_cidr",
+            "value": "17.252.156.0/23"
           }
         }
       ],
@@ -26173,11 +26163,6 @@
         {
           "no_resolve": true,
           "type": "ip_cidr",
-          "value": "17.252.156.0/23"
-        },
-        {
-          "no_resolve": true,
-          "type": "ip_cidr",
           "value": "173.192.222.160/27"
         },
         {
@@ -26505,6 +26490,44 @@
       "uncovered": []
     }
   },
+  "curated_coverage": {
+    "Crypto": {
+      "before": 401,
+      "category": "Crypto",
+      "covered": 401,
+      "uncovered": []
+    },
+    "Direct": {
+      "before": 151,
+      "category": "Direct",
+      "covered": 151,
+      "uncovered": []
+    },
+    "Overseas": {
+      "before": 28,
+      "category": "Overseas",
+      "covered": 28,
+      "uncovered": []
+    },
+    "US_AI": {
+      "before": 256,
+      "category": "US",
+      "covered": 256,
+      "uncovered": []
+    },
+    "US_Finance": {
+      "before": 314,
+      "category": "US",
+      "covered": 314,
+      "uncovered": []
+    },
+    "US_Google": {
+      "before": 779,
+      "category": "US",
+      "covered": 779,
+      "uncovered": []
+    }
+  },
   "format_limitations": {
     "Crypto": {
       "loon_unsupported": [],
@@ -26526,7 +26549,7 @@
           "value": "^.+-mihayo\\.akamaized\\.net$"
         }
       ],
-      "singbox_no_resolve_client_specific": 0,
+      "singbox_no_resolve_client_specific": 4,
       "singbox_unsupported": []
     },
     "Overseas": {
@@ -27154,6 +27177,7 @@
       "singbox_unsupported": []
     }
   },
+  "legacy_source_policy": "Replace historical third-party general lists; differences are migration evidence, not a requirement to restore obsolete upstream content.",
   "routing": [
     {
       "changes": {

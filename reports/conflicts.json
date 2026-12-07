@@ -9662,7 +9662,7 @@
           "value": "^.+-mihayo\\.akamaized\\.net$"
         }
       ],
-      "singbox_no_resolve_client_specific": 0,
+      "singbox_no_resolve_client_specific": 4,
       "singbox_unsupported": []
     },
     "Overseas": {
@@ -10290,6 +10290,7 @@
       "singbox_unsupported": []
     }
   },
+  "limitations": "Regex overlaps use concrete domain witnesses; arbitrary regex-language intersection and keyword intersections are not exhaustively proved.",
   "range_overlaps": [
     {
       "categories": [
@@ -13197,6 +13198,40 @@
         }
       ],
       "type": "domain_suffix"
+    },
+    {
+      "categories": [
+        "Overseas",
+        "Direct"
+      ],
+      "rules": [
+        {
+          "type": "domain_regex",
+          "value": "(^|\\.)[a-z][1-9][0-9][a-z]\\.com$"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "z28j.com"
+        }
+      ],
+      "type": "regex_witness"
+    },
+    {
+      "categories": [
+        "Overseas",
+        "Direct"
+      ],
+      "rules": [
+        {
+          "type": "domain_regex",
+          "value": "(^|\\.)uu[a-z][1-9][0-9]?\\.com$"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "uuu9.com"
+        }
+      ],
+      "type": "regex_witness"
     }
   ],
   "removed_duplicates": [
@@ -28818,7 +28853,7 @@
   ],
   "rule_counts": {
     "Crypto": 585,
-    "Direct": 7729,
+    "Direct": 7733,
     "Overseas": 20264,
     "US": 2372
   },
@@ -28830,6 +28865,7 @@
       "v2fly:category-cryptocurrency"
     ],
     "Direct": [
+      "override:https://support.apple.com/en-us/101555",
       "override:maintainer policy",
       "override:{'commit': 'e739121c99f8b279555439bda93dfb0a91cc6262', 'path': 'sources/custom/Direct.list'}",
       "v2fly:apple",
