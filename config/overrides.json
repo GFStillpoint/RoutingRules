@@ -1,0 +1,3124 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "action": "add",
+      "category": "US",
+      "reason": "Previously curated match not covered by the selected upstream lists.",
+      "origin": {
+        "commit": "e739121c99f8b279555439bda93dfb0a91cc6262",
+        "path": "sources/custom/US_AI.list"
+      },
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "codex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "openaicom.imgix.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "openaiapi-site.azureedge.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "openaicomproductionae4b.blob.core.windows.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "production-openaicom-storage.azureedge.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "openaiassets.z19.web.core.windows.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "designer.microsoft.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "copilot-proxy.githubusercontent.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "genspark.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "you.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pi.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "character.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "phind.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "felo.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "z.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fbpigeon.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fbcdn-a.akamaihd.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "instagr.am"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "whatsapp.biz"
+        },
+        {
+          "type": "ip_cidr",
+          "value": "129.134.0.0/17",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "157.240.0.0/17",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "173.252.64.0/18",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "179.60.192.0/22",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "185.60.216.0/22",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "31.13.24.0/21",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "31.13.64.0/18",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "66.220.144.0/20",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "69.171.224.0/19",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "69.63.176.0/20",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "2a03:2880::/32",
+          "no_resolve": true
+        },
+        {
+          "type": "domain_suffix",
+          "value": "replit.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lovable.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lovable.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bolt.new"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "v0.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cognition.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "silkcompute.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "huggingface.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "replicate.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fal.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "together.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fireworks.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "deepinfra.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "novita.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hyperbolic.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lepton.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ideogram.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "runwayml.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "suno.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "udio.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "luma.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pika.art"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "heygen.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "synthesia.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "stability.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "civitai.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "leonardo.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "krea.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "recraft.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "magnific.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hailuoai.video"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "chatboxai.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cherry-ai.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jan.ai"
+        },
+        {
+          "type": "domain",
+          "value": "cdn.workos.com"
+        },
+        {
+          "type": "domain",
+          "value": "forwarder.workos.com"
+        },
+        {
+          "type": "domain",
+          "value": "frontend-apps-multi-region.workos.com"
+        },
+        {
+          "type": "domain",
+          "value": "setup.workos.com"
+        },
+        {
+          "type": "domain",
+          "value": "images.workoscdn.com"
+        },
+        {
+          "type": "domain",
+          "value": "workos.imgix.net"
+        },
+        {
+          "type": "domain",
+          "value": "js.intercomcdn.com"
+        },
+        {
+          "type": "domain",
+          "value": "ct.sendgrid.net"
+        },
+        {
+          "type": "domain",
+          "value": "rum.browser-intake-datadoghq.com"
+        },
+        {
+          "type": "domain",
+          "value": "substrate.office.com"
+        },
+        {
+          "type": "domain",
+          "value": "substrate.svc.cloud.microsoft"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "roo-code.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "continue.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "augmentcode.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tabnine.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ampcode.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "warp.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sourcegraph.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "refuseless.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "venice.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "abliteration.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "baseten.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "modal.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "beam.cloud"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "runpod.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "vast.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lambda.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "anyscale.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "replicate.delivery"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "gradio.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "huggingfaceusercontent.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "descript.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "play.ht"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fish.audio"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "topazlabs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hedra.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "haiper.ai"
+        },
+        {
+          "type": "domain",
+          "value": "anysphere-binaries.s3.us-east-1.amazonaws.com"
+        },
+        {
+          "type": "domain",
+          "value": "agent-stores.s3.us-east-1.amazonaws.com"
+        },
+        {
+          "type": "domain",
+          "value": "agent-stores.s3.amazonaws.com"
+        },
+        {
+          "type": "domain",
+          "value": "cursor.blob.core.windows.net"
+        },
+        {
+          "type": "domain",
+          "value": "accounts.spacex.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "kling.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "qwen.ai"
+        },
+        {
+          "type": "domain",
+          "value": "api-st.siliconflow.cn"
+        }
+      ]
+    },
+    {
+      "action": "add",
+      "category": "US",
+      "reason": "Previously curated match not covered by the selected upstream lists.",
+      "origin": {
+        "commit": "e739121c99f8b279555439bda93dfb0a91cc6262",
+        "path": "sources/custom/US_Google.list"
+      },
+      "rules": [
+        {
+          "type": "domain_keyword",
+          "value": "1e100"
+        },
+        {
+          "type": "domain_keyword",
+          "value": "blogspot"
+        },
+        {
+          "type": "domain_keyword",
+          "value": "gmail"
+        },
+        {
+          "type": "domain_keyword",
+          "value": "google"
+        },
+        {
+          "type": "domain_keyword",
+          "value": "youtube"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "googleapps-cn.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "googleweblight.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "googleflights.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "googlemashups.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "googlepages.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "googlescholar.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "plus.codes"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "androidtv.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "chromeexperiments.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "crbug.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "crrev.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pkg.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "recaptcha.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "app-measurement.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "recaptcha-cn.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "geminicli.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "google.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "flowmusic.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "vids.new"
+        },
+        {
+          "type": "domain",
+          "value": "google-gemini.github.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "producer.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "riffusion.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "alphafoldserver.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "googleapis-cn.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "gstatic-cn.com"
+        }
+      ]
+    },
+    {
+      "action": "add",
+      "category": "US",
+      "reason": "Previously curated match not covered by the selected upstream lists.",
+      "origin": {
+        "commit": "e739121c99f8b279555439bda93dfb0a91cc6262",
+        "path": "sources/custom/US_Finance.list"
+      },
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "bloomberglinea.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bna.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "reutersagency.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "marketwatch.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ftstatic.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "econ.st"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fortune.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "investing.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "seekingalpha.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "morningstar.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "spglobal.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "spindices.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tradingeconomics.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zerohedge.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thestreet.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fool.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "benzinga.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fxstreet.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coindesk.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cointelegraph.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "finance.yahoo.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "yimg.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "imf.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "worldbank.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bis.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "oecd.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "federalreserve.gov"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ecb.europa.eu"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bankofengland.co.uk"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "boj.or.jp"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rba.gov.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sec.gov"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nasdaq.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nyse.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cmegroup.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lseg.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "euronext.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jpx.co.jp"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hkex.com.hk"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "asx.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "deutsche-boerse.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "swift.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nytimg.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "washingtonpost.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "wapo.st"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "latimes.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lat.ms"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "time.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theatlantic.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "newyorker.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "condenast.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "wired.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "techcrunch.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "arstechnica.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "arstechnica.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "engadget.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zdnet.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theregister.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theregister.co.uk"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "news.ycombinator.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "restofworld.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theinformation.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thehill.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "foreignpolicy.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "foreignaffairs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "newsweek.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "npr.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "politico.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "politico.eu"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "axios.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "semafor.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "abcnews.go.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "news.yahoo.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "yahoo.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "msn.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "guardian.co.uk"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "independent.co.uk"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "telegraph.co.uk"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dw.de"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "spiegel.de"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lemonde.fr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "france24.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rfi.fr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "euronews.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "elpais.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "epimg.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "corriere.it"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "corriereobjects.it"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "straitstimes.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "channelnewsasia.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "koreaherald.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "euromoney.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "globalcapital.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "centralbanking.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "risk.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "institutionalinvestor.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "investmentnews.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "americanbanker.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "finextra.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fintechfutures.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "globalcustodian.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thetradenews.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "marketsmedia.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pehub.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pitchbook.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "mergermarket.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dealstreetasia.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "citywire.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pionline.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "wealthmanagement.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "etf.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "etftrends.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "etfexpress.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fintechnews.sg"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fundselectorasia.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "moneyweek.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "morningbrew.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "quartz.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "investopedia.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "marketscreener.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "barchart.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "finviz.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "stockanalysis.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "koyfin.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "kitco.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "oilprice.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "energyintel.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "icis.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "freightwaves.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "supplychaindive.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "splash247.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thehustle.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fsb.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "iosco.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fitchratings.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fitchsolutions.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "moodys.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "moodysanalytics.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sifma.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "isda.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "iif.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "wto.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "unctad.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nber.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "piie.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bruegel.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "brookings.edu"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cepr.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cepr.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "adb.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aiib.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "afdb.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "idb.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cftc.gov"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "treasury.gov"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "stlouisfed.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "frb.stlouisfed.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bankofcanada.ca"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "upi.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "propublica.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theintercept.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theconversation.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thetimes.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "scientificamerican.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nature.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "science.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "newscientist.com"
+        },
+        {
+          "type": "domain",
+          "value": "news.sky.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "handelsblatt.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "faz.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zeit.de"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tagesschau.de"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lefigaro.fr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lesechos.fr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "latribune.fr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lepoint.fr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "liberation.fr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nzz.ch"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "swissinfo.ch"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "srf.ch"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ilsole24ore.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "repubblica.it"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ansa.it"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "expansion.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "elmundo.es"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lavanguardia.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rtve.es"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cbc.ca"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ctvnews.ca"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "globalnews.ca"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "globeandmail.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "financialpost.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nationalpost.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thestar.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bnnbloomberg.ca"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "abc.net.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sbs.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "afr.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "smh.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theage.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theaustralian.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "news.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "crikey.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "japantimes.co.jp"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "japantoday.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jiji.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "koreatimes.co.kr"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "yonhapnews.co.kr"
+        },
+        {
+          "type": "domain",
+          "value": "koreajoongangdaily.joins.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "chosun.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "businesstimes.com.sg"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "todayonline.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "asiaone.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "theedgemalaysia.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thestar.com.my"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "malaymail.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thejakartapost.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jakartaglobe.id"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bangkokpost.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nationthailand.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "vietnamnews.vn"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "vnexpress.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rappler.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "philstar.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "inquirer.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "taipeitimes.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "focustaiwan.tw"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thenationalnews.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "arabnews.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "gulfnews.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zawya.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "khaleejtimes.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "haaretz.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "timesofisrael.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jpost.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "middleeasteye.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "africanews.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "allafrica.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "news24.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "businessday.ng"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "moneyweb.co.za"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "infobae.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "clarin.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lanacion.com.ar"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "braziljournal.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "eluniversal.com.mx"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "reforma.com"
+        }
+      ]
+    },
+    {
+      "action": "add",
+      "category": "Crypto",
+      "reason": "Previously curated match not covered by the selected upstream lists.",
+      "origin": {
+        "commit": "e739121c99f8b279555439bda93dfb0a91cc6262",
+        "path": "sources/custom/Crypto.list"
+      },
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "phantom.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "phantom.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "solflare.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "backpack.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rabby.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rainbow.me"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "exodus.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "safe.global"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ledger.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tangem.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zerion.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "argent.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tokenpocket.pro"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "imtoken.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "mathwallet.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tonkeeper.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "keplr.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "phemex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "backpack.exchange"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "upbit.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bithumb.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coincheck.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitmart.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "solana.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "solana.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sui.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aptos.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "arbitrum.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "optimism.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "polygon.technology"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "avax.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tron.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "near.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cosmos.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ton.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "injective.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "monad.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "berachain.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zksync.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "stellar.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "polkadot.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cardano.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jup.ag"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "raydium.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "orca.so"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "meteora.ag"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "kamino.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "drift.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "marinade.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jito.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jito.wtf"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sanctum.so"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "marginfi.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pancakeswap.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sushi.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "curve.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "compound.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lido.fi"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "balancer.fi"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pendle.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aerodrome.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dydx.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "gmx.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pump.fun"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pumpportal.fun"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fomo.family"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dexscreener.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dextools.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "birdeye.so"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "geckoterminal.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "defillama.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dune.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "arkm.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nansen.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bubblemaps.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rugcheck.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tokensniffer.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "axiom.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bullx.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cryptorank.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "messari.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "glassnode.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "santiment.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tokenterminal.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dropstab.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dexview.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "step.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tradingview.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tradingview-widget.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tradingview-gateway.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "openmarket.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "kiyotaka.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "velo.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bookmap.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "exocharts.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aggr.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "magiceden.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tensor.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "blur.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zora.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "metaplex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "solscan.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "solana.fm"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bscscan.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "basescan.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "arbiscan.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "polygonscan.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tronscan.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "mempool.space"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "blockstream.info"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tonviewer.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aptoscan.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "suiscan.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "helius.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "helius-rpc.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "quicknode.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "quiknode.pro"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "alchemy.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "chainstack.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ankr.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "reown.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "getblock.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rpcpool.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tatum.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "moralis.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "thegraph.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "layerzero.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "wormhole.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "portalbridge.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pyth.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "blockaid.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "blowfish.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "chain.link"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "circle.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tether.to"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "paxos.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "moonpay.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "transak.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ramp.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "banxa.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "mercuryo.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "onramper.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "decrypt.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "blockworks.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bankless.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitcoinmagazine.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cryptoslate.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinbureau.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitcoin.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "beincrypto.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cryptobriefing.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "walletv.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "virgo.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "asterdex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "apex.exchange"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bequant.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "b1.run"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "big.one"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bit2c.co.il"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bit2me.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitbns.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitopro.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitrue.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitso.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bit.team"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bittrade.co.jp"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitvavo.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "blofin.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "btcbox.jp"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "btcmarkets.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "btcturk.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "btse.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bullish.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bybit.id"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinmate.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coins.ph"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinspot.com.au"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "deepcoin.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "delta.exchange"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "digifinex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fmfw.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "foxbit.com.br"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hashkey.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hitbtc.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hollaex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "independentreserve.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "indodax.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "latoken.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lbank.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "luno.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "mercadobitcoin.com.br"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "mudrex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ndax.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "onetrading.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "p2pb2b.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "paymium.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "poloniex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tokocrypto.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "toobit.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "weex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "whitebit.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "woox.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "xt.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zaif.jp"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "zebpay.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "edgex.exchange"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "grvt.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "standx.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "trade.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "variational.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sunx.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aevo.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "paradex.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pacifica.fi"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "extended.exchange"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hibachi.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "derive.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dydx.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nado.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "orderly.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "gmtrade.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "decibel.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "flash.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "phoenix.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "parcl.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "goosefx.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hxro.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ostium.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aark.digital"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "mux.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "rage.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pear.garden"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "symm.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hmx.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ipor.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "avantisfi.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "synthetix.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "myx.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "synfutures.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "satori.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bluefin.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "astros.ag"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "storm.tg"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "helixapp.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fulcrom.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "holdstation.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "elfi.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "gains.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ethereal.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ondoperps.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "reya.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hotstuff.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitunix.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "based.one"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hl-terminal.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dexari.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "liquid.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "basedapp.io"
+        },
+        {
+          "type": "domain",
+          "value": "basedapp.gitbook.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dreamcash.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hyena.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "usefelix.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "markets.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "senpi.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "minara.ai"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ventuals.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "miracletrade.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "basedbot.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "trojan.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bonkbot.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "padre.gg"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pumpfomo.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinank.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hyblockcapital.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "laevitas.ch"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tensorcharts.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "gocharting.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "materialindicators.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tapesurf.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "fundingrates.app"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cryptoquant.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "flowsurface.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "altfins.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "freqtrade.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hummingbot.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "octobot.cloud"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jesse.trade"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "nautilustrader.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "superalgos.org"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "quantconnect.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "3commas.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cryptohopper.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "pionex.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinmetrics.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinapi.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "kaiko.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "amberdata.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tardis.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "crypto-lake.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "aperiodic.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bitquery.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coinranking.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "li.fi"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "across.to"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "debridge.finance"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "allbridge.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "kyberswap.com"
+        },
+        {
+          "type": "domain",
+          "value": "binance-docs.github.io"
+        },
+        {
+          "type": "domain",
+          "value": "bingx-api.github.io"
+        },
+        {
+          "type": "domain",
+          "value": "coins-docs.github.io"
+        },
+        {
+          "type": "domain",
+          "value": "huobiapi.github.io"
+        },
+        {
+          "type": "domain",
+          "value": "hyperliquid.gitbook.io"
+        },
+        {
+          "type": "domain",
+          "value": "hashkeyglobal-apidoc.readme.io"
+        },
+        {
+          "type": "domain",
+          "value": "phemex-docs.github.io"
+        },
+        {
+          "type": "domain",
+          "value": "techbureau-api-document.readthedocs.io"
+        },
+        {
+          "type": "domain",
+          "value": "photon-sol.tinyastro.io"
+        },
+        {
+          "type": "domain",
+          "value": "tradoor.rsalianto.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "0xarchive.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hydromancer.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hyperdash.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hypedexer.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ironflow.sh"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "tiktape.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dwellir.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "goldrush.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "uniblock.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "allium.so"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "goldsky.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sqd.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "subsquid.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "subquery.network"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "envio.dev"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ghostgraph.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ghostlogs.xyz"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "sonarx.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ormilabs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "blockdaemon.com"
+        }
+      ]
+    },
+    {
+      "action": "add",
+      "category": "Overseas",
+      "reason": "Previously curated match not covered by the selected upstream lists.",
+      "origin": {
+        "commit": "e739121c99f8b279555439bda93dfb0a91cc6262",
+        "path": "sources/custom/Overseas.list"
+      },
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "cdn.tldraw.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "app.buildwithfern.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "prod.ferndocs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "files.buildwithfern.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "icons.ferndocs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ident.me"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ipwho.is"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ipapi.co"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "8-lives-cat.io"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "jianke-3.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "hushedge.com"
+        }
+      ]
+    },
+    {
+      "action": "add",
+      "category": "Direct",
+      "reason": "Previously curated match not covered by the selected upstream lists.",
+      "origin": {
+        "commit": "e739121c99f8b279555439bda93dfb0a91cc6262",
+        "path": "sources/custom/Direct.list"
+      },
+      "rules": [
+        {
+          "type": "domain",
+          "value": "sysdk.cl2009.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "czbank.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "stepfun.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dashscope.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cn-beijing.maas.aliyuncs.com"
+        }
+      ]
+    },
+    {
+      "action": "assign",
+      "category": "Overseas",
+      "reason": "Existing Apple developer service exceptions; broader overlaps remain client-ordered.",
+      "rules": [
+        {
+          "type": "domain",
+          "value": "developer.apple.com"
+        },
+        {
+          "type": "domain",
+          "value": "testflight.apple.com"
+        }
+      ]
+    },
+    {
+      "action": "assign",
+      "category": "Crypto",
+      "reason": "Maintainer-specified Binance CDN routing.",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "bnbstatic.com"
+        }
+      ]
+    },
+    {
+      "action": "add",
+      "category": "Direct",
+      "reason": "Core mainland public transport and financial services are policy anchors; official service domains, not historical list restoration.",
+      "origin": "maintainer policy",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "12306.cn"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "icbc.com.cn"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ccb.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "bankofchina.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "alipay.com"
+        }
+      ]
+    },
+    {
+      "category": "Direct",
+      "action": "add",
+      "reason": "Apple-owned network prefixes documented for enterprise connectivity; preserve direct routing under project Apple policy.",
+      "origin": "https://support.apple.com/en-us/101555",
+      "rules": [
+        {
+          "type": "ip_cidr",
+          "value": "17.0.0.0/8",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "2403:300::/32",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "2620:149::/32",
+          "no_resolve": true
+        },
+        {
+          "type": "ip_cidr",
+          "value": "2a01:b740::/32",
+          "no_resolve": true
+        }
+      ]
+    }
+  ]
+}

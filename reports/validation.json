@@ -1,0 +1,887 @@
+{
+  "assignment_conflicts": [
+    {
+      "category": "Overseas",
+      "client": "loon",
+      "other": "Direct",
+      "relation": "peer",
+      "rule": {
+        "type": "domain",
+        "value": "developer.apple.com"
+      }
+    },
+    {
+      "category": "Overseas",
+      "client": "loon",
+      "other": "Direct",
+      "relation": "peer",
+      "rule": {
+        "type": "domain",
+        "value": "testflight.apple.com"
+      }
+    },
+    {
+      "category": "Overseas",
+      "client": "singbox",
+      "other": "Direct",
+      "relation": "peer",
+      "rule": {
+        "type": "domain",
+        "value": "developer.apple.com"
+      }
+    },
+    {
+      "category": "Overseas",
+      "client": "singbox",
+      "other": "Direct",
+      "relation": "peer",
+      "rule": {
+        "type": "domain",
+        "value": "testflight.apple.com"
+      }
+    }
+  ],
+  "continuity": {
+    "Crypto": {
+      "count_change": 0.0,
+      "coverage_loss": 0,
+      "previous": 585
+    },
+    "Direct": {
+      "count_change": 0.0,
+      "coverage_loss": 0,
+      "previous": 7730
+    },
+    "Overseas": {
+      "count_change": 0.0,
+      "coverage_loss": 0,
+      "previous": 20114
+    },
+    "US": {
+      "count_change": 0.0,
+      "coverage_loss": 0,
+      "previous": 2369
+    }
+  },
+  "errors": [],
+  "passed": true,
+  "probes": [
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "ios.chat.openai.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "files.oaiusercontent.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "gemini.google.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "api.githubcopilot.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "whatsapp.net",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "threads.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "bloomberg.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "fapi.binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "fstream.binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "bin.bnbstatic.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "api.hyperliquid.xyz",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "hl-terminal.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "dexari.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "basedapp.gitbook.io",
+      "matches": [
+        "Crypto",
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "0xarchive.io",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "tradingview.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Overseas",
+      "host": "github.com",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Overseas",
+      "host": "raw.githubusercontent.com",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Overseas",
+      "host": "telegram.org",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Overseas",
+      "host": "developer.apple.com",
+      "matches": [
+        "Overseas",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "apple.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "icloud.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "qcc.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "sysdk.cl2009.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "psbc.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "unionpay.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "qq.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "deepseek.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "facebook.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "meta.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "instagram.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "messenger.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "openai.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "claude.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Crypto",
+      "host": "phantom.app",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "alipay.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "12306.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "icbc.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "ccb.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "bankofchina.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "taobao.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "jd.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "weixin.qq.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Overseas",
+      "host": "testflight.apple.com",
+      "matches": [
+        "Overseas",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "ios.chat.openai.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "files.oaiusercontent.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "gemini.google.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "api.githubcopilot.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "whatsapp.net",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "threads.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "bloomberg.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "fapi.binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "fstream.binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "bin.bnbstatic.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "api.hyperliquid.xyz",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "hl-terminal.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "dexari.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "basedapp.gitbook.io",
+      "matches": [
+        "Crypto",
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "0xarchive.io",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "tradingview.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Overseas",
+      "host": "github.com",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Overseas",
+      "host": "raw.githubusercontent.com",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Overseas",
+      "host": "telegram.org",
+      "matches": [
+        "Overseas"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Overseas",
+      "host": "developer.apple.com",
+      "matches": [
+        "Overseas",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "apple.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "icloud.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "qcc.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "sysdk.cl2009.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "psbc.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "unionpay.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "qq.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "deepseek.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "facebook.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "meta.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "instagram.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "messenger.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "openai.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "claude.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "binance.com",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Crypto",
+      "host": "phantom.app",
+      "matches": [
+        "Crypto"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "alipay.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "12306.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "icbc.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "ccb.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "bankofchina.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "taobao.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "jd.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "weixin.qq.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Overseas",
+      "host": "testflight.apple.com",
+      "matches": [
+        "Overseas",
+        "Direct"
+      ],
+      "passed": true
+    }
+  ],
+  "warnings": []
+}

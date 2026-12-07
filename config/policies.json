@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "tiers": [
+    [
+      "US",
+      "Crypto"
+    ],
+    [
+      "Overseas",
+      "Direct"
+    ]
+  ],
+  "categories": {
+    "US": [
+      {
+        "source": "v2fly",
+        "list": "category-ai-!cn"
+      },
+      {
+        "source": "v2fly",
+        "list": "google"
+      },
+      {
+        "source": "v2fly",
+        "list": "alphabet"
+      },
+      {
+        "source": "v2fly",
+        "list": "meta"
+      },
+      {
+        "source": "v2fly",
+        "list": "bloomberg"
+      },
+      {
+        "source": "v2fly",
+        "list": "reuters"
+      },
+      {
+        "source": "v2fly",
+        "list": "thomsonreuters"
+      },
+      {
+        "source": "v2fly",
+        "list": "wsj"
+      },
+      {
+        "source": "v2fly",
+        "list": "ft"
+      },
+      {
+        "source": "v2fly",
+        "list": "economist"
+      },
+      {
+        "source": "v2fly",
+        "list": "cnbc"
+      },
+      {
+        "source": "v2fly",
+        "list": "forbes"
+      },
+      {
+        "source": "v2fly",
+        "list": "nikkei"
+      },
+      {
+        "source": "v2fly",
+        "list": "afp"
+      },
+      {
+        "source": "v2fly",
+        "list": "ap"
+      },
+      {
+        "source": "v2fly",
+        "list": "bbc"
+      },
+      {
+        "source": "v2fly",
+        "list": "cnn"
+      },
+      {
+        "source": "v2fly",
+        "list": "aljazeera"
+      },
+      {
+        "source": "v2fly",
+        "list": "asahi"
+      },
+      {
+        "source": "v2fly",
+        "list": "dw"
+      },
+      {
+        "source": "v2fly",
+        "list": "insider"
+      },
+      {
+        "source": "v2fly",
+        "list": "kyodonews"
+      },
+      {
+        "source": "v2fly",
+        "list": "nytimes"
+      },
+      {
+        "source": "v2fly",
+        "list": "scmp"
+      },
+      {
+        "source": "v2fly",
+        "list": "theguardian"
+      },
+      {
+        "source": "v2fly",
+        "list": "gannett"
+      },
+      {
+        "source": "v2fly",
+        "list": "nbcuniversal"
+      },
+      {
+        "source": "v2fly",
+        "list": "nhk"
+      },
+      {
+        "source": "v2fly",
+        "list": "hketgroup"
+      },
+      {
+        "source": "v2fly",
+        "list": "barrons"
+      },
+      {
+        "source": "v2fly",
+        "list": "cnet"
+      },
+      {
+        "source": "v2fly",
+        "list": "dowjones"
+      },
+      {
+        "source": "v2fly",
+        "list": "voxmedia"
+      },
+      {
+        "source": "v2fly",
+        "list": "dailymail"
+      },
+      {
+        "source": "v2fly",
+        "list": "cbs"
+      },
+      {
+        "source": "v2fly",
+        "list": "pbs"
+      },
+      {
+        "source": "v2fly",
+        "list": "thetimes"
+      },
+      {
+        "source": "v2fly",
+        "list": "mainichi"
+      },
+      {
+        "source": "v2fly",
+        "list": "yomiuri"
+      },
+      {
+        "source": "v2fly",
+        "list": "9news"
+      }
+    ],
+    "Crypto": [
+      {
+        "source": "v2fly",
+        "list": "category-cryptocurrency"
+      }
+    ],
+    "Overseas": [
+      {
+        "source": "v2fly",
+        "list": "geolocation-!cn",
+        "exclude_attributes": [
+          "cn"
+        ]
+      },
+      {
+        "source": "v2fly",
+        "list": "github"
+      },
+      {
+        "source": "v2fly",
+        "list": "telegram"
+      }
+    ],
+    "Direct": [
+      {
+        "source": "v2fly",
+        "list": "cn"
+      },
+      {
+        "source": "v2fly",
+        "list": "apple",
+        "exclusive_within_tier": true
+      }
+    ]
+  },
+  "client_formats": [
+    "loon",
+    "singbox"
+  ]
+}

@@ -1,12 +1,12 @@
 # RoutingRules
 
-RoutingRules 是一个持续维护的网络分流规则集，按服务类型整理域名与 IP 规则，并提供适配不同客户端的订阅文件及网络规则扩展。
+RoutingRules 是面向多客户端的网络分流规则治理与自动化发布项目，采用可替换上游、配置化分类、统一数据模型和独立格式导出器。
 
-RoutingRules is a curated and continuously maintained collection of network routing rules. It organizes domain and IP rules by service category and publishes client-specific subscription files and network rule extensions.
+RoutingRules is a cross-platform routing rule management and publishing framework with replaceable sources, policy-driven classification, a normalized rule model, and independent exporters.
 
 ## 架构 / Architecture
 
-统一整理规则，按客户端格式发布。上游来源与自定义规则独立维护，特定网络场景的规则扩展以客户端插件形式提供。 / Rules are processed centrally and published in client-specific formats. Upstream sources and custom rules are maintained separately; specialized network rules are provided as client-specific plugins.
+通过统一模型连接数据接入、规则治理与客户端发布；服务映射、特殊规则和验证标准分别配置。 / A shared model connects source adapters, policy governance and client exporters. Service mappings, explicit overrides and validation are configured separately.
 
 ![RoutingRules architecture / 项目架构](assets/architecture.svg)
 
@@ -48,6 +48,10 @@ Exact duplicates of specialized rules are removed from general rule sets during 
 
 [冲突报告 / Conflict report](reports/conflicts.md) · [结构化数据 / JSON](reports/conflicts.json)
 
+## 特殊分流 / Policy overrides
+
+使用 `config/policies.json` 引用上游服务分类，通过 `config/overrides.json` 添加、指定归属或排除个别规则。规则范围冲突仍需遵循客户端顺序。 / Map upstream service categories in `config/policies.json`; add, assign or exclude individual matches in `config/overrides.json`. Runtime precedence remains client-controlled for overlapping ranges.
+
 ## 规则扩展与插件 / Rule Extensions & Plugins
 
 针对特定网络场景，项目同时提供可独立启用的客户端规则插件。 / The project also provides independently enabled rule plugins for specialized network scenarios.
@@ -61,7 +65,7 @@ Exact duplicates of specialized rules are removed from general rule sets during 
 
 ## 自动更新 / Automatic Updates
 
-项目每天同步上游规则，与自定义规则统一整理、去重及校验，并生成各客户端的订阅文件。 / Upstream and custom rules are merged, deduplicated and validated daily before being exported into client-specific subscription files.
+每日检查上游正式发布及 SHA-256 校验文件，统一构建并验证后发布；内容未变化不提交，失败保留上一有效版本。 / Verify the upstream release and checksum, build and validate before publication; unchanged outputs produce no commit and failures preserve the last valid version.
 
 更新计划 / Schedule: **00:17 UTC (08:17 UTC+8)**
 
@@ -69,8 +73,7 @@ Exact duplicates of specialized rules are removed from general rule sets during 
 
 | 目录 / Directory | 用途 / Purpose |
 | --- | --- |
-| [sources/upstream/](sources/upstream/) | 上游来源配置 / Upstream source registry |
-| [sources/custom/](sources/custom/) | 自定义规则 / Curated custom rules |
+| [config/](config/) | 数据来源、分类、例外及验证标准 / Sources, policies, overrides and validation |
 | [subscriptions/](subscriptions/) | 按客户端格式发布的规则 / Client-specific subscriptions |
 | [scripts/](scripts/) | 统一规则整理及各格式生成 / Shared rule processing and format-specific exporters |
 | [plugins/](plugins/) | 客户端规则扩展 / Client-specific rule plugins |
@@ -78,6 +81,6 @@ Exact duplicates of specialized rules are removed from general rule sets during 
 | [assets/](assets/) | 项目文档图示 / Documentation diagrams |
 | [.github/workflows/](.github/workflows/) | 自动更新与发布 / Automated updates and publishing |
 
-基础规则来源包括 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，并结合本项目维护的服务域名。 / Base rules draw on [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script), supplemented by curated service domains.
+主要来源为 [V2Fly Domain List Community](https://github.com/v2fly/domain-list-community)，使用官方展开后的正式发布数据（MIT，见 [许可声明](LICENSES/V2Fly-MIT.txt)）。 / The primary source is V2Fly's officially flattened release data (MIT; see license notice). Necessary explicit exceptions are recorded in config/overrides.json. Routing matches do not imply trust or endorsement. Domain regular expressions are exported to sing-box where supported; Loon-specific and sing-box-specific limitations are listed in the audit. / 域名正则按客户端能力导出，格式差异见审计报告。
 
 欢迎通过 Issues 或 Pull Requests 提供建议与补充规则。 / Suggestions and contributions are welcome through Issues and Pull Requests.

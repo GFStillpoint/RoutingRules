@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "minimum_counts": {
+    "US": 1000,
+    "Crypto": 350,
+    "Overseas": 3000,
+    "Direct": 3000
+  },
+  "max_count_drop": 0.05,
+  "max_count_growth": 0.2,
+  "max_coverage_loss": 0.01,
+  "migration": {
+    "baseline": "e739121c99f8b279555439bda93dfb0a91cc6262",
+    "approved_manifest": "06c7d373640c575c1241da4128f4bc5cd49a46b83b663970d12d486c1c92a2f1",
+    "curated_sources": {
+      "US": [
+        "US_AI",
+        "US_Google",
+        "US_Finance"
+      ],
+      "Crypto": [
+        "Crypto"
+      ],
+      "Overseas": [
+        "Overseas"
+      ],
+      "Direct": [
+        "Direct"
+      ]
+    },
+    "legacy_source_policy": "Replace historical third-party general lists; differences are migration evidence, not a requirement to restore obsolete upstream content."
+  },
+  "probes": [
+    {
+      "category": "US",
+      "host": "ios.chat.openai.com"
+    },
+    {
+      "category": "US",
+      "host": "files.oaiusercontent.com"
+    },
+    {
+      "category": "US",
+      "host": "gemini.google.com"
+    },
+    {
+      "category": "US",
+      "host": "api.githubcopilot.com"
+    },
+    {
+      "category": "US",
+      "host": "whatsapp.net"
+    },
+    {
+      "category": "US",
+      "host": "threads.com"
+    },
+    {
+      "category": "US",
+      "host": "bloomberg.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "fapi.binance.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "fstream.binance.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "bin.bnbstatic.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "api.hyperliquid.xyz"
+    },
+    {
+      "category": "Crypto",
+      "host": "hl-terminal.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "dexari.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "basedapp.gitbook.io"
+    },
+    {
+      "category": "Crypto",
+      "host": "0xarchive.io"
+    },
+    {
+      "category": "Crypto",
+      "host": "tradingview.com"
+    },
+    {
+      "category": "Overseas",
+      "host": "github.com"
+    },
+    {
+      "category": "Overseas",
+      "host": "raw.githubusercontent.com"
+    },
+    {
+      "category": "Overseas",
+      "host": "telegram.org"
+    },
+    {
+      "category": "Overseas",
+      "host": "developer.apple.com",
+      "allow_peer": true
+    },
+    {
+      "category": "Direct",
+      "host": "apple.com"
+    },
+    {
+      "category": "Direct",
+      "host": "icloud.com"
+    },
+    {
+      "category": "Direct",
+      "host": "qcc.com"
+    },
+    {
+      "category": "Direct",
+      "host": "sysdk.cl2009.com"
+    },
+    {
+      "category": "Direct",
+      "host": "psbc.com"
+    },
+    {
+      "category": "Direct",
+      "host": "unionpay.com"
+    },
+    {
+      "category": "Direct",
+      "host": "qq.com"
+    },
+    {
+      "category": "Direct",
+      "host": "deepseek.com"
+    },
+    {
+      "category": "US",
+      "host": "facebook.com"
+    },
+    {
+      "category": "US",
+      "host": "meta.com"
+    },
+    {
+      "category": "US",
+      "host": "instagram.com"
+    },
+    {
+      "category": "US",
+      "host": "messenger.com"
+    },
+    {
+      "category": "US",
+      "host": "openai.com"
+    },
+    {
+      "category": "US",
+      "host": "claude.ai"
+    },
+    {
+      "category": "Crypto",
+      "host": "binance.com"
+    },
+    {
+      "category": "Crypto",
+      "host": "phantom.app"
+    },
+    {
+      "category": "Direct",
+      "host": "alipay.com"
+    },
+    {
+      "category": "Direct",
+      "host": "12306.cn"
+    },
+    {
+      "category": "Direct",
+      "host": "icbc.com.cn"
+    },
+    {
+      "category": "Direct",
+      "host": "ccb.com"
+    },
+    {
+      "category": "Direct",
+      "host": "bankofchina.com"
+    },
+    {
+      "category": "Direct",
+      "host": "taobao.com"
+    },
+    {
+      "category": "Direct",
+      "host": "jd.com"
+    },
+    {
+      "category": "Direct",
+      "host": "weixin.qq.com"
+    },
+    {
+      "category": "Overseas",
+      "host": "testflight.apple.com",
+      "allow_peer": true
+    }
+  ],
+  "required_rules": [
+    {
+      "category": "US",
+      "type": "ip_cidr",
+      "value": "157.240.0.0/17",
+      "no_resolve": true
+    },
+    {
+      "category": "US",
+      "type": "ip_cidr",
+      "value": "2a03:2880::/32",
+      "no_resolve": true
+    },
+    {
+      "category": "Crypto",
+      "type": "domain_suffix",
+      "value": "bnbstatic.com"
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "17.0.0.0/8",
+      "no_resolve": true
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "2403:300::/32",
+      "no_resolve": true
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "2620:149::/32",
+      "no_resolve": true
+    },
+    {
+      "category": "Direct",
+      "type": "ip_cidr",
+      "value": "2a01:b740::/32",
+      "no_resolve": true
+    }
+  ]
+}
