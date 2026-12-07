@@ -1,6 +1,6 @@
 # NAME: Crypto
 # AUTO-GENERATED: edit config/, not subscriptions/
-# V2Fly (MIT); see LICENSES/ and reports/upstream.json
+# See reports/upstream.json and LICENSES/ for source provenance
 # RULES: 585
 
 DOMAIN,basedapp.gitbook.io

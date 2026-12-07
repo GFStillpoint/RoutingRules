@@ -2,7 +2,9 @@
   "schema": 1,
   "sources": {
     "v2fly": {
+      "archived": false,
       "asset": "dlc.dat_plain.yml",
+      "commit": "3b638b55da25c985a89e9e00fe124030dea87eab",
       "id": "v2fly",
       "license": "MIT",
       "published_at": "2026-12-05T03:27:53Z",
