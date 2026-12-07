@@ -1,88 +1,80 @@
 name: Update routing rule subscriptions
-
 on:
   schedule:
-    # Daily at 00:17 UTC = 08:17 China Standard Time.
     - cron: '17 0 * * *'
   workflow_dispatch:
   push:
+    branches: [main, refactor/v2]
+    paths: ['config/**', 'scripts/**', 'tests/**', 'requirements.txt', '.github/workflows/update-rules.yml']
+  pull_request:
     branches: [main]
-    paths:
-      - 'sources/**'
-      - 'scripts/**'
-      - '.github/workflows/update-rules.yml'
-
+    paths: ['config/**', 'scripts/**', 'tests/**', 'requirements.txt', '.github/workflows/update-rules.yml']
 permissions:
-  contents: write
-
+  contents: read
 concurrency:
-  group: update-loon-subscriptions
+  group: routingrules-build
   cancel-in-progress: false
-
 jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
-
-      - name: Fetch upstream and generate LIST and JSON subscriptions
-        run: python3 scripts/build_rules.py
-
-      - name: Verify expected rules and ensure no raw domain-set syntax
-        shell: bash
-        run: |
-          for file in subscriptions/loon/US.list subscriptions/loon/Crypto.list subscriptions/loon/Direct.list subscriptions/loon/Overseas.list; do
-            test -s "$file"
-            ! grep -Eq '^\.' "$file"
-          done
-          grep -qx 'DOMAIN-SUFFIX,openai.com' subscriptions/loon/US.list
-          grep -qx 'DOMAIN-SUFFIX,hyperliquid.xyz' subscriptions/loon/Crypto.list
-          grep -qx 'DOMAIN-SUFFIX,qcc.com' subscriptions/loon/Direct.list
-          grep -qx 'DOMAIN-SUFFIX,apple.com' subscriptions/loon/Direct.list
-          grep -qx 'DOMAIN-SUFFIX,github.com' subscriptions/loon/Overseas.list
-
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Test rule engine
+        run: python -m unittest discover -s tests -v
       - name: Install pinned sing-box compiler
         shell: bash
         run: |
           set -euo pipefail
           version=1.11.15
-          archive="sing-box-${version}-linux-amd64.tar.gz"
-          curl --fail --location --retry 3 --silent --show-error \
-            "https://github.com/SagerNet/sing-box/releases/download/v${version}/${archive}" \
-            -o "$RUNNER_TEMP/$archive"
-          echo "950af37eb2d7e55dddae34a18411cd617303fd99d2dc75bc76b6dd9fcd97d9c5  $RUNNER_TEMP/$archive" | sha256sum -c -
+          archive="sing-box-$version-linux-amd64.tar.gz"
+          curl --fail --location --retry 3 --silent --show-error "https://github.com/SagerNet/sing-box/releases/download/v$version/$archive" -o "$RUNNER_TEMP/$archive"
+          echo "950af37eb2d7e55dddae34a18411cd617303fd99d2dc75b6dd9fcd97d9c5  $RUNNER_TEMP/$archive" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
-          install -m 0755 "$RUNNER_TEMP/sing-box-${version}-linux-amd64/sing-box" "$RUNNER_TEMP/sing-box"
+          install -m 0755 "$RUNNER_TEMP/sing-box-$version-linux-amd64/sing-box" "$RUNNER_TEMP/sing-box"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-
-      - name: Compile and verify sing-box binary rule sets
+      - name: Build and verify complete candidate
         shell: bash
         run: |
-          sing-box version
-          python3 scripts/build_singbox.py
-          for name in US Crypto Overseas Direct; do
-            test -s "subscriptions/sing-box/$name.json"
-            test -s "subscriptions/sing-box/$name.srs"
-          done
-
-      - name: Verify conflict reports
-        shell: bash
-        run: |
-          test -s reports/conflicts.json
-          test -s reports/conflicts.md
-          python3 -m json.tool reports/conflicts.json > /dev/null
-
-      - name: Commit changed generated files only
-        shell: bash
-        run: |
-          git add subscriptions/ reports/
-          if git diff --cached --quiet; then
-            echo "All generated subscriptions are up to date"
-            exit 0
+          set -euo pipefail
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            python scripts/build.py
+          else
+            python scripts/build.py --candidate
           fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: routingrules-output
+          path: |
+            subscriptions/
+            reports/
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/refactor/v2')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: routingrules-output
+          path: .
+      - name: Commit validated artifacts only
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add subscriptions/ reports/
+          if git diff --cached --quiet; then echo "No effective change"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "chore: refresh routing rule subscriptions and reports"
-          git push
+          git commit -m 'chore: publish validated routing rule subscriptions'
+          git push origin "HEAD:$GITHUB_REF_NAME"

@@ -4,6 +4,12 @@
 
 Review all README files for every development change and update affected user-facing functionality, setup, settings and structure in the same commit. Keep public documentation bilingual, written for new users, with practical instructions and no internal process narration. User-facing interfaces should use natural product language, show only useful results and actionable exceptions, and keep raw logs, compatibility experiments, test requirements and implementation details separate. Preserve truthful claims and material usage requirements.
 
+## RoutingRules v2 technical reference
+
+See [technical architecture](assets/architecture.svg). Four configuration files are independent of the adapter registry, immutable Rule model and client exporters. The V2Fly adapter consumes the official fully expanded release YAML and verifies its SHA-256; it does not run upstream code or implement include semantics. Each source record retains selected group membership and attributes. Regex rules are audited as unsupported, not converted to suffix or keyword matches. Loon USER-AGENT has no sing-box equivalent and no-resolve is client-specific.
+
+Run `python -m pip install -r requirements.txt`, `python -m unittest discover -s tests -v` and `python scripts/build.py` with the pinned sing-box compiler installed. Candidate builds use `--candidate` on the migration branch, retain production subscriptions on main, and compare the original baseline. Production is blocked until the migration audit is approved in config/validation.json. A successful compile is not proof of device-side routing; inspect peer and structural overlaps and test clients. First migration does not blindly retain historical upstream matches; explicit curated rules not covered by the chosen source are carried as traceable exceptions. Older source references in the migration report are historical, not live data dependencies. Review provenance and redistribution terms of imported historical IP and keyword exceptions before production cutover.
+
 ## Smart Selection technical reference
 
 Current candidate: 1.0.0-rc.6. The core measurement engine has device evidence from previous builds; actual automatic switching and new quiet-hours behavior require device acceptance. The underlying Loon group type is not reliably exposed. Only configure node-only select groups for automatic selection; explicit scope is available for other configurations. Runtime measurements are shared by node and network identity. The stored daily ledger is an estimate, not carrier accounting.
