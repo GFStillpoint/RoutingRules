@@ -2,12 +2,12 @@
 
 | Category | Rules |
 | --- | ---: |
-| US | 2372 |
+| US | 2373 |
 | Crypto | 585 |
 | Overseas | 20264 |
-| Direct | 7733 |
+| Direct | 7732 |
 
-- Removed exact duplicates: 2229
+- Removed exact duplicates: 2230
 - Retained peer duplicates: 1
 - Structural overlaps: 173
 - Same-category containment compaction: 1205

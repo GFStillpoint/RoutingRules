@@ -25461,6 +25461,20 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "qwen.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "qwenlm.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "racked.com"
       }
     },
@@ -28828,13 +28842,6 @@
       "removed_from": "Direct",
       "rule": {
         "type": "domain_suffix",
-        "value": "qwen.ai"
-      }
-    },
-    {
-      "removed_from": "Direct",
-      "rule": {
-        "type": "domain_suffix",
         "value": "z.ai"
       }
     }
@@ -28853,9 +28860,9 @@
   ],
   "rule_counts": {
     "Crypto": 585,
-    "Direct": 7733,
+    "Direct": 7732,
     "Overseas": 20264,
-    "US": 2372
+    "US": 2373
   },
   "schema": 2,
   "sources_by_category": {

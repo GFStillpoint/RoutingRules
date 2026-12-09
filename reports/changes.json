@@ -10,32 +10,71 @@
     "uncovered": []
   },
   "Direct": {
-    "after": 7730,
-    "before": 7726,
-    "exact_added": 4,
-    "exact_removed": 0,
-    "moved": [],
-    "new_coverage": 4,
-    "same_category_coverage_loss": 0,
+    "after": 7729,
+    "before": 7730,
+    "exact_added": 0,
+    "exact_removed": 1,
+    "moved": [
+      {
+        "covered_by": [
+          "US"
+        ],
+        "rule": {
+          "type": "domain_suffix",
+          "value": "qwenlm.ai"
+        }
+      }
+    ],
+    "new_coverage": 0,
+    "same_category_coverage_loss": 1,
     "uncovered": []
   },
   "Overseas": {
     "after": 20114,
     "before": 20114,
-    "exact_added": 0,
-    "exact_removed": 0,
+    "exact_added": 7,
+    "exact_removed": 7,
     "moved": [],
-    "new_coverage": 0,
-    "same_category_coverage_loss": 0,
-    "uncovered": []
+    "new_coverage": 5,
+    "same_category_coverage_loss": 7,
+    "uncovered": [
+      {
+        "type": "domain",
+        "value": "ntp-c.colorado.edu"
+      },
+      {
+        "type": "domain",
+        "value": "ut1-time.colorado.edu"
+      },
+      {
+        "type": "domain",
+        "value": "utcnist.colorado.edu"
+      },
+      {
+        "type": "domain",
+        "value": "utcnist2.colorado.edu"
+      },
+      {
+        "type": "domain",
+        "value": "utcnist3.colorado.edu"
+      },
+      {
+        "type": "domain_suffix",
+        "value": "ntp.ufe.cz"
+      },
+      {
+        "type": "domain_suffix",
+        "value": "time.nrc.ca"
+      }
+    ]
   },
   "US": {
-    "after": 2369,
+    "after": 2370,
     "before": 2369,
-    "exact_added": 0,
+    "exact_added": 1,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 0,
+    "new_coverage": 1,
     "same_category_coverage_loss": 0,
     "uncovered": []
   }
