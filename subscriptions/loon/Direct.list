@@ -1,7 +1,7 @@
 # NAME: Direct
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 7729
+# RULES: 7730
 
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,api.alibabacloud.com
@@ -5678,6 +5678,7 @@ DOMAIN-SUFFIX,qingsongchou.com
 DOMAIN-SUFFIX,qingstor.com
 DOMAIN-SUFFIX,qingting.fm
 DOMAIN-SUFFIX,qingtingai.net
+DOMAIN-SUFFIX,qingtingfm.com
 DOMAIN-SUFFIX,qingtingtrip.com
 DOMAIN-SUFFIX,qingzhouip.com
 DOMAIN-SUFFIX,qiniu.com

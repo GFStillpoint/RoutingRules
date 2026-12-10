@@ -5530,6 +5530,22 @@
     },
     {
       "category": "Direct",
+      "covered_by": "qingting.fm",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ad-cdn.qingting.fm"
+      }
+    },
+    {
+      "category": "Direct",
+      "covered_by": "cn",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ad-cdn.qtfm.cn"
+      }
+    },
+    {
+      "category": "Direct",
       "covered_by": "youku.com",
       "rule": {
         "type": "domain_suffix",
@@ -5602,10 +5618,26 @@
     },
     {
       "category": "Direct",
+      "covered_by": "qingting.fm",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ad.qingting.fm"
+      }
+    },
+    {
+      "category": "Direct",
       "covered_by": "qq.com",
       "rule": {
         "type": "domain_suffix",
         "value": "ad.qq.com"
+      }
+    },
+    {
+      "category": "Direct",
+      "covered_by": "cn",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ad.qtfm.cn"
       }
     },
     {
@@ -5814,6 +5846,22 @@
       "rule": {
         "type": "domain_suffix",
         "value": "adimg.uve.weibo.com"
+      }
+    },
+    {
+      "category": "Direct",
+      "covered_by": "qingting.fm",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "adlaunch.qingting.fm"
+      }
+    },
+    {
+      "category": "Direct",
+      "covered_by": "cn",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "adlaunch.qtfm.cn"
       }
     },
     {
@@ -28860,7 +28908,7 @@
   ],
   "rule_counts": {
     "Crypto": 585,
-    "Direct": 7732,
+    "Direct": 7733,
     "Overseas": 20264,
     "US": 2373
   },
