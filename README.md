@@ -14,10 +14,10 @@ RoutingRules is a cross-platform routing rule management and publishing framewor
 
 | 分类 / Category | 内容 / Coverage |
 | --- | --- |
-| US | AI 服务、Google 与 Meta 生态（Facebook、Instagram、WhatsApp、Threads 等）、全球财经与新闻媒体 / AI services, Google and Meta ecosystems (Facebook, Instagram, WhatsApp, Threads, etc.), financial news and international media |
+| US | 海外 AI 服务（含国产 AI 海外版）、Google 与 Meta 生态（Facebook、Instagram、WhatsApp、Threads 等）、全球财经与新闻媒体 / International AI services (including international editions of Chinese AI products), Google and Meta ecosystems (Facebook, Instagram, WhatsApp, Threads, etc.), financial news and international media |
 | Crypto | 加密资产、交易所及其配套网站、API、静态资源和 CDN、第三方交易终端、钱包、行情分析、量化交易、历史行情与链上数据服务 / Crypto assets, exchanges and their supporting websites, APIs, static assets and CDNs, third-party trading clients, wallets, market analytics, algorithmic trading, historical market data and on-chain data services |
 | Overseas | GitHub、国际网站及网络工具 / GitHub, international websites and online utilities |
-| Direct | 中国大陆常用服务、银行、支付及 Apple 服务 / Mainland Chinese services, banking, payments and Apple services |
+| Direct | 国产 AI 国内版、中国大陆常用服务、银行、支付及 Apple 服务 / Mainland Chinese AI editions, services, banking, payments and Apple services |
 
 ## 订阅地址 / Subscriptions
 
@@ -49,6 +49,8 @@ Exact duplicates of specialized rules are removed from general rule sets during 
 [冲突报告 / Conflict report](reports/conflicts.md) · [结构化数据 / JSON](reports/conflicts.json)
 
 ## 特殊分流 / Policy overrides
+
+AI 分流以服务面向的市场和实际区域入口为准，而非厂商国籍：国产 AI 国内版走 Direct，海外版及独立国际 API 走 US；共用入口不按域名后缀或厂商国籍强行拆分。 / Route AI by service edition and regional endpoint, not vendor nationality: mainland editions use Direct, international editions and dedicated international APIs use US. Shared endpoints are not split solely by TLD or vendor nationality.
 
 使用 `config/policies.json` 引用上游服务分类，通过 `config/overrides.json` 添加、指定归属或排除个别规则。规则范围冲突仍需遵循客户端顺序。 / Map upstream service categories in `config/policies.json`; add, assign or exclude individual matches in `config/overrides.json`. Runtime precedence remains client-controlled for overlapping ranges.
 

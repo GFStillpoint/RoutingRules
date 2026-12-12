@@ -212,6 +212,150 @@
       "category": "Overseas",
       "host": "testflight.apple.com",
       "allow_peer": true
+    },
+    {
+      "category": "Direct",
+      "host": "qianwen.com"
+    },
+    {
+      "category": "Direct",
+      "host": "tongyi.aliyun.com"
+    },
+    {
+      "category": "Direct",
+      "host": "dashscope.aliyuncs.com"
+    },
+    {
+      "category": "Direct",
+      "host": "sample.cn-beijing.maas.aliyuncs.com"
+    },
+    {
+      "category": "Direct",
+      "host": "kimi.com"
+    },
+    {
+      "category": "Direct",
+      "host": "platform.kimi.com"
+    },
+    {
+      "category": "Direct",
+      "host": "api.moonshot.cn"
+    },
+    {
+      "category": "Direct",
+      "host": "chatglm.cn"
+    },
+    {
+      "category": "Direct",
+      "host": "bigmodel.cn"
+    },
+    {
+      "category": "Direct",
+      "host": "minimaxi.com"
+    },
+    {
+      "category": "Direct",
+      "host": "hailuoai.com"
+    },
+    {
+      "category": "Direct",
+      "host": "doubao.com"
+    },
+    {
+      "category": "Direct",
+      "host": "api.stepfun.com"
+    },
+    {
+      "category": "Direct",
+      "host": "yuanbao.tencent.com"
+    },
+    {
+      "category": "Direct",
+      "host": "ernie.baidu.com"
+    },
+    {
+      "category": "US",
+      "host": "qwen.com"
+    },
+    {
+      "category": "US",
+      "host": "chat.qwen.ai"
+    },
+    {
+      "category": "US",
+      "host": "qwenlm.ai"
+    },
+    {
+      "category": "US",
+      "host": "kimi.ai"
+    },
+    {
+      "category": "US",
+      "host": "platform.kimi.ai"
+    },
+    {
+      "category": "US",
+      "host": "api.moonshot.ai"
+    },
+    {
+      "category": "US",
+      "host": "chat.z.ai"
+    },
+    {
+      "category": "US",
+      "host": "minimax.io"
+    },
+    {
+      "category": "US",
+      "host": "hailuoai.video"
+    },
+    {
+      "category": "US",
+      "host": "dola.com"
+    },
+    {
+      "category": "US",
+      "host": "ciciai.com"
+    },
+    {
+      "category": "US",
+      "host": "api.stepfun.ai"
+    },
+    {
+      "category": "US",
+      "host": "platform.stepfun.ai"
+    },
+    {
+      "category": "US",
+      "host": "dashscope-intl.aliyuncs.com"
+    },
+    {
+      "category": "US",
+      "host": "coding-intl.dashscope.aliyuncs.com"
+    },
+    {
+      "category": "US",
+      "host": "cn-hongkong.dashscope.aliyuncs.com"
+    },
+    {
+      "category": "US",
+      "host": "sample.ap-southeast-1.maas.aliyuncs.com"
+    },
+    {
+      "category": "US",
+      "host": "sample.us-east-1.maas.aliyuncs.com"
+    },
+    {
+      "category": "US",
+      "host": "sample.eu-central-1.maas.aliyuncs.com"
+    },
+    {
+      "category": "US",
+      "host": "sample.ap-northeast-1.maas.aliyuncs.com"
+    },
+    {
+      "category": "US",
+      "host": "sample.cn-hongkong.maas.aliyuncs.com"
     }
   ],
   "required_rules": [

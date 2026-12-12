@@ -3119,6 +3119,61 @@
           "no_resolve": true
         }
       ]
+    },
+    {
+      "action": "assign",
+      "category": "US",
+      "origin": "https://platform.stepfun.ai/cookbook/step-5-tool-calling",
+      "reason": "International StepFun product and API endpoints follow the US AI routing policy.",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "stepfun.ai"
+        }
+      ]
+    },
+    {
+      "action": "assign",
+      "category": "US",
+      "origin": [
+        "https://www.alibabacloud.com/help/en/model-studio/regions",
+        "https://www.alibabacloud.com/help/en/model-studio/error-code"
+      ],
+      "reason": "Model Studio international and non-mainland regional AI endpoints follow the US AI routing policy; do not redirect unrelated Alibaba Cloud services.",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "dashscope-intl.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "coding-intl.dashscope.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cn-hongkong.dashscope.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ap-southeast-1.maas.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "us-east-1.maas.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "eu-central-1.maas.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ap-northeast-1.maas.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cn-hongkong.maas.aliyuncs.com"
+        }
+      ]
     }
   ]
 }
