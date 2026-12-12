@@ -30,12 +30,12 @@
     "uncovered": []
   },
   "US": {
-    "after": 2371,
-    "before": 2370,
-    "exact_added": 1,
+    "after": 2380,
+    "before": 2371,
+    "exact_added": 9,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 1,
+    "new_coverage": 9,
     "same_category_coverage_loss": 0,
     "uncovered": []
   }

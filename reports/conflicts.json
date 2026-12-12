@@ -11628,6 +11628,40 @@
       "rules": [
         {
           "type": "domain_suffix",
+          "value": "cn-hongkong.dashscope.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dashscope.aliyuncs.com"
+        }
+      ],
+      "type": "domain_suffix"
+    },
+    {
+      "categories": [
+        "US",
+        "Direct"
+      ],
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "coding-intl.dashscope.aliyuncs.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "dashscope.aliyuncs.com"
+        }
+      ],
+      "type": "domain_suffix"
+    },
+    {
+      "categories": [
+        "US",
+        "Direct"
+      ],
+      "rules": [
+        {
+          "type": "domain_suffix",
           "value": "doubleclick.cn"
         },
         {
@@ -28973,7 +29007,7 @@
     "Crypto": 585,
     "Direct": 7733,
     "Overseas": 20264,
-    "US": 2374
+    "US": 2383
   },
   "schema": 2,
   "sources_by_category": {
@@ -28997,6 +29031,7 @@
       "v2fly:telegram"
     ],
     "US": [
+      "override:assign",
       "override:{'commit': 'e739121c99f8b279555439bda93dfb0a91cc6262', 'path': 'sources/custom/US_AI.list'}",
       "override:{'commit': 'e739121c99f8b279555439bda93dfb0a91cc6262', 'path': 'sources/custom/US_Finance.list'}",
       "override:{'commit': 'e739121c99f8b279555439bda93dfb0a91cc6262', 'path': 'sources/custom/US_Google.list'}",

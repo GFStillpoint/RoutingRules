@@ -21,6 +21,26 @@
       }
     },
     {
+      "category": "US",
+      "client": "loon",
+      "other": "Direct",
+      "relation": "lower",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "coding-intl.dashscope.aliyuncs.com"
+      }
+    },
+    {
+      "category": "US",
+      "client": "loon",
+      "other": "Direct",
+      "relation": "lower",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "cn-hongkong.dashscope.aliyuncs.com"
+      }
+    },
+    {
       "category": "Overseas",
       "client": "singbox",
       "other": "Direct",
@@ -38,6 +58,26 @@
       "rule": {
         "type": "domain",
         "value": "testflight.apple.com"
+      }
+    },
+    {
+      "category": "US",
+      "client": "singbox",
+      "other": "Direct",
+      "relation": "lower",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "coding-intl.dashscope.aliyuncs.com"
+      }
+    },
+    {
+      "category": "US",
+      "client": "singbox",
+      "other": "Direct",
+      "relation": "lower",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "cn-hongkong.dashscope.aliyuncs.com"
       }
     }
   ],
@@ -58,9 +98,9 @@
       "previous": 20114
     },
     "US": {
-      "count_change": 0.0004219409282700422,
+      "count_change": 0.003795866722901729,
       "coverage_loss": 0,
-      "previous": 2370
+      "previous": 2371
     }
   },
   "errors": [],
@@ -475,6 +515,332 @@
       "passed": true
     },
     {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "qianwen.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "tongyi.aliyun.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "dashscope.aliyuncs.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "sample.cn-beijing.maas.aliyuncs.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "kimi.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "platform.kimi.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "api.moonshot.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "chatglm.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "bigmodel.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "minimaxi.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "hailuoai.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "doubao.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "api.stepfun.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "yuanbao.tencent.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "ernie.baidu.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "qwen.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "chat.qwen.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "qwenlm.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "kimi.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "platform.kimi.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "api.moonshot.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "chat.z.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "minimax.io",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "hailuoai.video",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "dola.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "ciciai.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "api.stepfun.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "platform.stepfun.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "dashscope-intl.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "coding-intl.dashscope.aliyuncs.com",
+      "matches": [
+        "US",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "cn-hongkong.dashscope.aliyuncs.com",
+      "matches": [
+        "US",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "sample.ap-southeast-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "sample.us-east-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "sample.eu-central-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "sample.ap-northeast-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "sample.cn-hongkong.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
       "client": "singbox",
       "expected": "US",
       "host": "ios.chat.openai.com",
@@ -879,6 +1245,332 @@
       "matches": [
         "Overseas",
         "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "qianwen.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "tongyi.aliyun.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "dashscope.aliyuncs.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "sample.cn-beijing.maas.aliyuncs.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "kimi.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "platform.kimi.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "api.moonshot.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "chatglm.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "bigmodel.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "minimaxi.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "hailuoai.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "doubao.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "api.stepfun.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "yuanbao.tencent.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "ernie.baidu.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "qwen.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "chat.qwen.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "qwenlm.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "kimi.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "platform.kimi.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "api.moonshot.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "chat.z.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "minimax.io",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "hailuoai.video",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "dola.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "ciciai.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "api.stepfun.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "platform.stepfun.ai",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "dashscope-intl.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "coding-intl.dashscope.aliyuncs.com",
+      "matches": [
+        "US",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "cn-hongkong.dashscope.aliyuncs.com",
+      "matches": [
+        "US",
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "sample.ap-southeast-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "sample.us-east-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "sample.eu-central-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "sample.ap-northeast-1.maas.aliyuncs.com",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "sample.cn-hongkong.maas.aliyuncs.com",
+      "matches": [
+        "US"
       ],
       "passed": true
     }

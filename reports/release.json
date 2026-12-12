@@ -3,18 +3,18 @@
     "subscriptions/loon/Crypto.list": "84a1640eb26953f1cc68617baf64bccd831e59006fb230e565f0bcd32ed55eab",
     "subscriptions/loon/Direct.list": "17ca3c354f2a1ed8308a7c1941787980cb4751e3712f577ca6dc7e96041d7741",
     "subscriptions/loon/Overseas.list": "08b095de1fb75443cfb6fbdd27a1764878135ca63fca346148ff63e25a1079b9",
-    "subscriptions/loon/US.list": "1ac7771f93d1f1498af2bd65ddf686049b35c83298f65e7e6acb6bd88df9c9e6",
+    "subscriptions/loon/US.list": "38bc38964550257afd407251d913596762f317a7239db919073241b9054b8eb5",
     "subscriptions/sing-box/Crypto.json": "05c4429d8edc5ffcace7c587af8b0ee59c03f36aa44eaaad142067b038a1fe38",
     "subscriptions/sing-box/Crypto.srs": "3568e5fff97002c38df7125a4681206e467943b506c491da22383a655a52d8ae",
     "subscriptions/sing-box/Direct.json": "e28094cbd236c18d4435b41a71691da34aa39e333fd3e6391ac920c43398e152",
     "subscriptions/sing-box/Direct.srs": "656c233fb6dfe0e3c55fb09cc798aa4bb09537c8b41fd2151bb0299ea5e99bd2",
     "subscriptions/sing-box/Overseas.json": "a174c793aeaa889d807a436031f9fe5264519953b79c885c8864660066a139bd",
     "subscriptions/sing-box/Overseas.srs": "57f5fc7e2d505f5f515eebdd9752a088342a7b893c747ca215d4ffba620365c2",
-    "subscriptions/sing-box/US.json": "07ecec85dd924f7f98be901636737f21492ce3543ffdd048be2cbf6b70e4373a",
-    "subscriptions/sing-box/US.srs": "ad60020f072f1ca19720d2f8b446e1b4d4745a3243320fe7cfc2480d3cdd2e92"
+    "subscriptions/sing-box/US.json": "7aa423eb82f4976b6ce9b088f0cd9f77c0951a94bc6c181d7f9ff575a8eb56a0",
+    "subscriptions/sing-box/US.srs": "35a646594155249a40cfbcd07dc2bae2b7e5430cac96d3d5d0c4dbcea7bd634f"
   },
-  "policy_sha256": "bc9de215cc6566cf0f862fdad85743a5ee95d7b9332e99ca12f874e25e63674a",
-  "release_id": "132793cf497953ae84f345b7957b4f1e3a6737c921774f8dad823ed71ec7219c",
+  "policy_sha256": "6c2d17c5ddcd06be6fbe093e396987d12f3782051b891ee260250c92af1c3438",
+  "release_id": "16567155dbcf8fe78676fc10c71c1ef0aa3cd2e7d461da4262c6e63494ef3886",
   "schema": 1,
   "sources": {
     "v2fly": {
