@@ -45,7 +45,39 @@
       "covered_by": "google.com",
       "rule": {
         "type": "domain",
+        "value": "aicode.clients.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain",
+        "value": "aicode.clients6.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain",
+        "value": "alkalicore-pa.clients.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain",
         "value": "alkalicore-pa.clients6.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain",
+        "value": "alkalimakersuite-pa.clients.google.com"
       }
     },
     {
@@ -126,6 +158,14 @@
       "rule": {
         "type": "domain",
         "value": "antigravity.googleapis.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "goog",
+      "rule": {
+        "type": "domain",
+        "value": "antigravity.static.usercontent.goog"
       }
     },
     {
@@ -1053,6 +1093,14 @@
       "covered_by": "google.com",
       "rule": {
         "type": "domain",
+        "value": "webchannel-alkalimakersuite-pa.clients.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain",
         "value": "webchannel-alkalimakersuite-pa.clients6.google.com"
       }
     },
@@ -1198,6 +1246,14 @@
       "rule": {
         "type": "domain_suffix",
         "value": "antigravity.google"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "antigravity.google.com"
       }
     },
     {
@@ -25516,6 +25572,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "qwen.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "qwenlm.ai"
       }
     },
@@ -28910,7 +28973,7 @@
     "Crypto": 585,
     "Direct": 7733,
     "Overseas": 20264,
-    "US": 2373
+    "US": 2374
   },
   "schema": 2,
   "sources_by_category": {

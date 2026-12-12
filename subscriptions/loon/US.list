@@ -1,7 +1,7 @@
 # NAME: US
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 2370
+# RULES: 2371
 
 DOMAIN,accounts.spacex.ai
 DOMAIN,agent-stores.s3.amazonaws.com
@@ -1840,6 +1840,7 @@ DOMAIN-SUFFIX,quickoffice.com
 DOMAIN-SUFFIX,quicktake.video
 DOMAIN-SUFFIX,quiksee.com
 DOMAIN-SUFFIX,qwen.ai
+DOMAIN-SUFFIX,qwen.com
 DOMAIN-SUFFIX,qwenlm.ai
 DOMAIN-SUFFIX,racked.com
 DOMAIN-SUFFIX,rappler.com
