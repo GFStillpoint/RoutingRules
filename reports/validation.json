@@ -98,9 +98,9 @@
       "previous": 20114
     },
     "US": {
-      "count_change": 0.003795866722901729,
+      "count_change": 0.0,
       "coverage_loss": 0,
-      "previous": 2371
+      "previous": 2380
     }
   },
   "errors": [],
