@@ -1,7 +1,7 @@
 # NAME: US
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 2380
+# RULES: 2381
 
 DOMAIN,accounts.spacex.ai
 DOMAIN,agent-stores.s3.amazonaws.com
@@ -1041,6 +1041,7 @@ DOMAIN-SUFFIX,funnyordie.com
 DOMAIN-SUFFIX,futureofbusinesssurvey.org
 DOMAIN-SUFFIX,fxstreet.com
 DOMAIN-SUFFIX,g-tun.com
+DOMAIN-SUFFIX,g.ai
 DOMAIN-SUFFIX,g.cn
 DOMAIN-SUFFIX,g.co
 DOMAIN-SUFFIX,g.dev

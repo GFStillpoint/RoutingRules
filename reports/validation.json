@@ -88,17 +88,17 @@
       "previous": 585
     },
     "Direct": {
-      "count_change": 0.0,
+      "count_change": 0.00258732212160414,
       "coverage_loss": 0,
       "previous": 7730
     },
     "Overseas": {
-      "count_change": 0.0,
+      "count_change": 0.00014914984587849258,
       "coverage_loss": 0,
       "previous": 20114
     },
     "US": {
-      "count_change": 0.0,
+      "count_change": 0.0004201680672268908,
       "coverage_loss": 0,
       "previous": 2380
     }
@@ -841,6 +841,537 @@
       "passed": true
     },
     {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "bgyfw.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "bgy.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "bgy.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "fhh.bgyfw.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "fhh.bgy.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "jparking.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "jieshun.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "etcp.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "keytop.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "keytop.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "tingjiandan.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "soargift.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "b.jparking.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "m.etcp.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "kos.keytop.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "open.tingjiandan.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "qinlinkeji.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "crlandpm.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "uhome.longhu.net",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "iguanyu.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "wan-prod.longfor.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "lvchengfuwu.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "4001113900.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "polywuye.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "copm.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "onewo.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "vankeservice.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "4009515151.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "resource.qinlinkeji.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "mixh.crlandpm.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "m.uhome.longhu.net",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "supera-h5.wan-prod.longfor.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "h5.4001113900.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "app.polywuye.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "img.4009515151.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "95598.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "csg.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "teld.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "ykccn.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "ykccn.net",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "cn.starcharge.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "saas2.starcharge.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "eichong.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "camsnetec.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "weixin.csg.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "static.ykccn.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "h5.eichong.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "daojia.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "58daojia.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "meituan.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "dianping.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "ele.me",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "amap.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "sf-express.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "cainiao.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "ke.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "lianjia.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "58.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "Direct",
+      "host": "jz-service-cdn.daojia.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
       "client": "singbox",
       "expected": "US",
       "host": "ios.chat.openai.com",
@@ -1571,6 +2102,537 @@
       "host": "sample.cn-hongkong.maas.aliyuncs.com",
       "matches": [
         "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "bgyfw.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "bgy.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "bgy.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "fhh.bgyfw.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "fhh.bgy.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "jparking.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "jieshun.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "etcp.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "keytop.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "keytop.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "tingjiandan.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "soargift.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "b.jparking.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "m.etcp.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "kos.keytop.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "open.tingjiandan.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "qinlinkeji.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "crlandpm.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "uhome.longhu.net",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "iguanyu.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "wan-prod.longfor.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "lvchengfuwu.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "4001113900.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "polywuye.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "copm.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "onewo.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "vankeservice.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "4009515151.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "resource.qinlinkeji.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "mixh.crlandpm.com.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "m.uhome.longhu.net",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "supera-h5.wan-prod.longfor.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "h5.4001113900.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "app.polywuye.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "img.4009515151.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "95598.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "csg.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "teld.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "ykccn.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "ykccn.net",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "cn.starcharge.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "saas2.starcharge.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "eichong.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "camsnetec.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "weixin.csg.cn",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "static.ykccn.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "h5.eichong.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "daojia.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "58daojia.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "meituan.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "dianping.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "ele.me",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "amap.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "sf-express.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "cainiao.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "ke.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "lianjia.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "58.com",
+      "matches": [
+        "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "Direct",
+      "host": "jz-service-cdn.daojia.com",
+      "matches": [
+        "Direct"
       ],
       "passed": true
     }

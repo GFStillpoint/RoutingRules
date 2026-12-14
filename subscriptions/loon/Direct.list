@@ -1,7 +1,7 @@
 # NAME: Direct
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 7730
+# RULES: 7750
 
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,api.alibabacloud.com
@@ -262,8 +262,10 @@ DOMAIN-SUFFIX,3elife.net
 DOMAIN-SUFFIX,3h3.com
 DOMAIN-SUFFIX,3songshu.com
 DOMAIN-SUFFIX,3yx.com
+DOMAIN-SUFFIX,4001113900.com
 DOMAIN-SUFFIX,4008000000.com
 DOMAIN-SUFFIX,4008117117.com
+DOMAIN-SUFFIX,4009515151.com
 DOMAIN-SUFFIX,40407.com
 DOMAIN-SUFFIX,423down.com
 DOMAIN-SUFFIX,4399.com
@@ -350,6 +352,7 @@ DOMAIN-SUFFIX,5858.com
 DOMAIN-SUFFIX,58antenna.com
 DOMAIN-SUFFIX,58che.com
 DOMAIN-SUFFIX,58corp.com
+DOMAIN-SUFFIX,58daojia.com
 DOMAIN-SUFFIX,58dns.org
 DOMAIN-SUFFIX,58ganji-corp.com
 DOMAIN-SUFFIX,58ganji.com
@@ -1510,6 +1513,7 @@ DOMAIN-SUFFIX,bfcdnbf.com
 DOMAIN-SUFFIX,bfcdnrd.com
 DOMAIN-SUFFIX,bfcdnsc.com
 DOMAIN-SUFFIX,bgwxc.com
+DOMAIN-SUFFIX,bgyfw.com
 DOMAIN-SUFFIX,bh3.com
 DOMAIN-SUFFIX,bhgslb.com
 DOMAIN-SUFFIX,bhgtm.com
@@ -1786,6 +1790,7 @@ DOMAIN-SUFFIX,camcard.com
 DOMAIN-SUFFIX,camelphat.com
 DOMAIN-SUFFIX,camelspaceeffect.com
 DOMAIN-SUFFIX,camscanner.com
+DOMAIN-SUFFIX,camsnetec.com
 DOMAIN-SUFFIX,canada-beatsbydre.com
 DOMAIN-SUFFIX,cang.com
 DOMAIN-SUFFIX,canghaiip.com
@@ -2258,6 +2263,7 @@ DOMAIN-SUFFIX,cn-guangzhou.aliyuncs.com
 DOMAIN-SUFFIX,cn-hangzhou.aliyuncs.com
 DOMAIN-SUFFIX,cn-shanghai.aliyuncs.com
 DOMAIN-SUFFIX,cn.pool.ntp.org
+DOMAIN-SUFFIX,cn.starcharge.com
 DOMAIN-SUFFIX,cnanzhi.com
 DOMAIN-SUFFIX,cnb.cool
 DOMAIN-SUFFIX,cnb.space
@@ -2883,6 +2889,7 @@ DOMAIN-SUFFIX,eeyy.com
 DOMAIN-SUFFIX,eflycloud.com
 DOMAIN-SUFFIX,egsea.com
 DOMAIN-SUFFIX,ehaier.com
+DOMAIN-SUFFIX,eichong.com
 DOMAIN-SUFFIX,ejoy.com
 DOMAIN-SUFFIX,ele.me
 DOMAIN-SUFFIX,ele.to
@@ -3809,6 +3816,7 @@ DOMAIN-SUFFIX,igexin.com
 DOMAIN-SUFFIX,igpsport.com
 DOMAIN-SUFFIX,igtm-meeting-tencent.com
 DOMAIN-SUFFIX,igtm.pub
+DOMAIN-SUFFIX,iguanyu.com
 DOMAIN-SUFFIX,iguopin.com
 DOMAIN-SUFFIX,igwfmc.com
 DOMAIN-SUFFIX,ihaohaoxuexi.com
@@ -4802,6 +4810,7 @@ DOMAIN-SUFFIX,lunwengo.net
 DOMAIN-SUFFIX,luojilab.com
 DOMAIN-SUFFIX,luyong.com
 DOMAIN-SUFFIX,luyouqi.com
+DOMAIN-SUFFIX,lvchengfuwu.com
 DOMAIN-SUFFIX,lvfapiao.com
 DOMAIN-SUFFIX,lvmama.com
 DOMAIN-SUFFIX,lvsexitong.com
@@ -5379,6 +5388,7 @@ DOMAIN-SUFFIX,oneplus.com
 DOMAIN-SUFFIX,oneplus.net
 DOMAIN-SUFFIX,oneplusbbs.com
 DOMAIN-SUFFIX,oneplusmobile.com
+DOMAIN-SUFFIX,onewo.com
 DOMAIN-SUFFIX,onexmail.com
 DOMAIN-SUFFIX,oneyac.com
 DOMAIN-SUFFIX,onlineapplestore.com
@@ -5541,6 +5551,7 @@ DOMAIN-SUFFIX,poizon-support.com
 DOMAIN-SUFFIX,poizon.com
 DOMAIN-SUFFIX,poizon.net
 DOMAIN-SUFFIX,polyv.net
+DOMAIN-SUFFIX,polywuye.com
 DOMAIN-SUFFIX,powerapp.io
 DOMAIN-SUFFIX,powerbeats2wireless.com
 DOMAIN-SUFFIX,powerbeatsbydrdre.com
@@ -5686,6 +5697,7 @@ DOMAIN-SUFFIX,qiniucdn.com
 DOMAIN-SUFFIX,qiniudn.com
 DOMAIN-SUFFIX,qiniudns.com
 DOMAIN-SUFFIX,qiniup.com
+DOMAIN-SUFFIX,qinlinkeji.com
 DOMAIN-SUFFIX,qishui.com
 DOMAIN-SUFFIX,qiumibao.com
 DOMAIN-SUFFIX,qiuwen.wiki
@@ -5817,6 +5829,7 @@ DOMAIN-SUFFIX,ruseer.com
 DOMAIN-SUFFIX,ruubypay.com
 DOMAIN-SUFFIX,rwkv.com
 DOMAIN-SUFFIX,rzrc114.com
+DOMAIN-SUFFIX,saas2.starcharge.com
 DOMAIN-SUFFIX,saasfz.com
 DOMAIN-SUFFIX,saasops.tech
 DOMAIN-SUFFIX,saayaa.com
@@ -6038,6 +6051,7 @@ DOMAIN-SUFFIX,snowballtech.com
 DOMAIN-SUFFIX,snssdk.com
 DOMAIN-SUFFIX,snxw.com
 DOMAIN-SUFFIX,so.com
+DOMAIN-SUFFIX,soargift.com
 DOMAIN-SUFFIX,sobot.com
 DOMAIN-SUFFIX,soboten.com
 DOMAIN-SUFFIX,socpk.com
@@ -6416,6 +6430,7 @@ DOMAIN-SUFFIX,timedoo.com
 DOMAIN-SUFFIX,timibase.com
 DOMAIN-SUFFIX,timmerse.com
 DOMAIN-SUFFIX,tingbook.com
+DOMAIN-SUFFIX,tingjiandan.com
 DOMAIN-SUFFIX,tingmall.com
 DOMAIN-SUFFIX,tingyun.com
 DOMAIN-SUFFIX,tipdm.org
@@ -6609,6 +6624,7 @@ DOMAIN-SUFFIX,ugslb.net
 DOMAIN-SUFFIX,ugslb.top
 DOMAIN-SUFFIX,ugslb2.net
 DOMAIN-SUFFIX,uhasadmin.com
+DOMAIN-SUFFIX,uhome.longhu.net
 DOMAIN-SUFFIX,uiwow.com
 DOMAIN-SUFFIX,ukipad.com
 DOMAIN-SUFFIX,ule.com
@@ -6671,6 +6687,7 @@ DOMAIN-SUFFIX,vamaker.com
 DOMAIN-SUFFIX,vancl.com
 DOMAIN-SUFFIX,vanclimg.com
 DOMAIN-SUFFIX,vanjee.net
+DOMAIN-SUFFIX,vankeservice.com
 DOMAIN-SUFFIX,vaptcha.com
 DOMAIN-SUFFIX,vaptcha.net
 DOMAIN-SUFFIX,variflight.com
@@ -6894,6 +6911,7 @@ DOMAIN-SUFFIX,wali.com
 DOMAIN-SUFFIX,wallstcn.com
 DOMAIN-SUFFIX,wallstreetcn.com
 DOMAIN-SUFFIX,wamawama.com
+DOMAIN-SUFFIX,wan-prod.longfor.com
 DOMAIN-SUFFIX,wan.com
 DOMAIN-SUFFIX,wandoujia.com
 DOMAIN-SUFFIX,wangniuwms.com
@@ -7388,6 +7406,8 @@ DOMAIN-SUFFIX,yiyouliao.com
 DOMAIN-SUFFIX,yizhibo.com
 DOMAIN-SUFFIX,yizhitou.com
 DOMAIN-SUFFIX,yjbys.com
+DOMAIN-SUFFIX,ykccn.com
+DOMAIN-SUFFIX,ykccn.net
 DOMAIN-SUFFIX,ykimg.com
 DOMAIN-SUFFIX,yksdks.com
 DOMAIN-SUFFIX,ykzq.com
