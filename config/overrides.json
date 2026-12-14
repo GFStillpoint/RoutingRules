@@ -3174,6 +3174,163 @@
           "value": "cn-hongkong.maas.aliyuncs.com"
         }
       ]
+    },
+    {
+      "action": "assign",
+      "category": "Direct",
+      "origin": [
+        "https://www.bgyfw.com/cn/services-social-life.html",
+        "https://fhh.bgyfw.com/api/notice/privacy",
+        "https://apps.apple.com/cn/app/id1148537957",
+        "https://www.bgy.com.cn/home"
+      ],
+      "reason": "Country Garden mainland community and owner services (including Fenghuanghui); preserve local access.",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "bgyfw.com"
+        }
+      ]
+    },
+    {
+      "action": "assign",
+      "category": "Direct",
+      "origin": [
+        "https://www.jparking.cn/",
+        "https://www.jieshun.com.cn/jparking",
+        "https://m.etcp.cn/collaborate/access.html",
+        "https://www.keytop.com.cn/",
+        "https://apps.apple.com/cn/app/id1435286417",
+        "https://pitchhub.36kr.com/project/1678291866072068",
+        "https://www.soargift.com/parkApp/wxOrder/BSTprivacyPolicy.html"
+      ],
+      "reason": "Mainland parking and vehicle payment providers",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "tingjiandan.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "soargift.com"
+        }
+      ]
+    },
+    {
+      "action": "assign",
+      "category": "Direct",
+      "origin": [
+        "https://www.qinlinkeji.com/",
+        "https://mixh.crlandpm.com.cn/",
+        "https://m.uhome.longhu.net/scrawl/10049",
+        "https://m.iguanyu.com/fe/static-pages-html/privacyAndMember/",
+        "https://supera-h5.wan-prod.longfor.com/privacy/policy",
+        "https://www.lvchengfuwu.com/",
+        "https://h5.4001113900.com/h5/lc/community/H5/newPrivacyPolicy.html",
+        "https://apps.apple.com/cn/app/id1193510862",
+        "https://sf.copm.com.cn/web/sassLogin/login.html",
+        "https://www.onewo.com/",
+        "https://apps.apple.com/cn/app/id732660211"
+      ],
+      "reason": "Mainland property management, community access, repairs and owner billing",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "qinlinkeji.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "uhome.longhu.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "iguanyu.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "wan-prod.longfor.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "lvchengfuwu.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "4001113900.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "polywuye.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "onewo.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "vankeservice.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "4009515151.com"
+        }
+      ]
+    },
+    {
+      "action": "assign",
+      "category": "Direct",
+      "origin": [
+        "https://95598.cn/app/statement/userPrivacyPolicy.html",
+        "https://weixin.csg.cn/UnionService/pages/download/index.html",
+        "https://www.teld.cn/",
+        "https://www.ykccn.com/",
+        "https://www.ykccn.net/index.html",
+        "https://cn.starcharge.com/",
+        "https://saas2.starcharge.com/",
+        "https://vwapp-prod-cos-client-1256532032.cos.ap-beijing.myqcloud.com/h5/document/agreements/sharecontent3rd.html"
+      ],
+      "reason": "Mainland utility and EV charging service endpoints; avoid global charging umbrella where regional endpoint is known",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "ykccn.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "ykccn.net"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "cn.starcharge.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "saas2.starcharge.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "eichong.com"
+        },
+        {
+          "type": "domain_suffix",
+          "value": "camsnetec.com"
+        }
+      ]
+    },
+    {
+      "action": "assign",
+      "category": "Direct",
+      "origin": [
+        "https://www.daojia.com/about",
+        "https://jz-service-cdn.daojia.com/jzservice/user/neves-20531860508192005174140772179434280.html"
+      ],
+      "reason": "Mainland household services and commonly used local commerce, delivery and transport",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "58daojia.com"
+        }
+      ]
     }
   ]
 }

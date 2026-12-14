@@ -50,6 +50,8 @@ Exact duplicates of specialized rules are removed from general rule sets during 
 
 ## 特殊分流 / Policy overrides
 
+中国大陆住宅物业、智慧停车、门禁、生活缴费、家政及本地生活服务使用 Direct。优先利用上游已有覆盖，仅补充经核实的独立服务域名；不将公共云、CDN 或短链平台整域强制直连。 / Mainland property, parking, access control, utilities, household and local-life services use Direct; verified service domains supplement upstream coverage without blanket overrides of shared cloud, CDN or short-link platforms.
+
 AI 分流以服务面向的市场和实际区域入口为准，而非厂商国籍：国产 AI 国内版走 Direct，海外版及独立国际 API 走 US；共用入口不按域名后缀或厂商国籍强行拆分。 / Route AI by service edition and regional endpoint, not vendor nationality: mainland editions use Direct, international editions and dedicated international APIs use US. Shared endpoints are not split solely by TLD or vendor nationality.
 
 使用 `config/policies.json` 引用上游服务分类，通过 `config/overrides.json` 添加、指定归属或排除个别规则。规则范围冲突仍需遵循客户端顺序。 / Map upstream service categories in `config/policies.json`; add, assign or exclude individual matches in `config/overrides.json`. Runtime precedence remains client-controlled for overlapping ranges.

@@ -356,6 +356,242 @@
     {
       "category": "US",
       "host": "sample.cn-hongkong.maas.aliyuncs.com"
+    },
+    {
+      "host": "bgyfw.com",
+      "category": "Direct"
+    },
+    {
+      "host": "bgy.com.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "bgy.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "fhh.bgyfw.com",
+      "category": "Direct"
+    },
+    {
+      "host": "fhh.bgy.com.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "jparking.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "jieshun.com.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "etcp.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "keytop.com.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "keytop.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "tingjiandan.com",
+      "category": "Direct"
+    },
+    {
+      "host": "soargift.com",
+      "category": "Direct"
+    },
+    {
+      "host": "b.jparking.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "m.etcp.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "kos.keytop.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "open.tingjiandan.com",
+      "category": "Direct"
+    },
+    {
+      "host": "qinlinkeji.com",
+      "category": "Direct"
+    },
+    {
+      "host": "crlandpm.com.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "uhome.longhu.net",
+      "category": "Direct"
+    },
+    {
+      "host": "iguanyu.com",
+      "category": "Direct"
+    },
+    {
+      "host": "wan-prod.longfor.com",
+      "category": "Direct"
+    },
+    {
+      "host": "lvchengfuwu.com",
+      "category": "Direct"
+    },
+    {
+      "host": "4001113900.com",
+      "category": "Direct"
+    },
+    {
+      "host": "polywuye.com",
+      "category": "Direct"
+    },
+    {
+      "host": "copm.com.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "onewo.com",
+      "category": "Direct"
+    },
+    {
+      "host": "vankeservice.com",
+      "category": "Direct"
+    },
+    {
+      "host": "4009515151.com",
+      "category": "Direct"
+    },
+    {
+      "host": "resource.qinlinkeji.com",
+      "category": "Direct"
+    },
+    {
+      "host": "mixh.crlandpm.com.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "m.uhome.longhu.net",
+      "category": "Direct"
+    },
+    {
+      "host": "supera-h5.wan-prod.longfor.com",
+      "category": "Direct"
+    },
+    {
+      "host": "h5.4001113900.com",
+      "category": "Direct"
+    },
+    {
+      "host": "app.polywuye.com",
+      "category": "Direct"
+    },
+    {
+      "host": "img.4009515151.com",
+      "category": "Direct"
+    },
+    {
+      "host": "95598.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "csg.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "teld.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "ykccn.com",
+      "category": "Direct"
+    },
+    {
+      "host": "ykccn.net",
+      "category": "Direct"
+    },
+    {
+      "host": "cn.starcharge.com",
+      "category": "Direct"
+    },
+    {
+      "host": "saas2.starcharge.com",
+      "category": "Direct"
+    },
+    {
+      "host": "eichong.com",
+      "category": "Direct"
+    },
+    {
+      "host": "camsnetec.com",
+      "category": "Direct"
+    },
+    {
+      "host": "weixin.csg.cn",
+      "category": "Direct"
+    },
+    {
+      "host": "static.ykccn.com",
+      "category": "Direct"
+    },
+    {
+      "host": "h5.eichong.com",
+      "category": "Direct"
+    },
+    {
+      "host": "daojia.com",
+      "category": "Direct"
+    },
+    {
+      "host": "58daojia.com",
+      "category": "Direct"
+    },
+    {
+      "host": "meituan.com",
+      "category": "Direct"
+    },
+    {
+      "host": "dianping.com",
+      "category": "Direct"
+    },
+    {
+      "host": "ele.me",
+      "category": "Direct"
+    },
+    {
+      "host": "amap.com",
+      "category": "Direct"
+    },
+    {
+      "host": "sf-express.com",
+      "category": "Direct"
+    },
+    {
+      "host": "cainiao.com",
+      "category": "Direct"
+    },
+    {
+      "host": "ke.com",
+      "category": "Direct"
+    },
+    {
+      "host": "lianjia.com",
+      "category": "Direct"
+    },
+    {
+      "host": "58.com",
+      "category": "Direct"
+    },
+    {
+      "host": "jz-service-cdn.daojia.com",
+      "category": "Direct"
     }
   ],
   "required_rules": [
