@@ -17458,6 +17458,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "doubleclick.ne.jp"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "doubleclick.net"
       }
     },
@@ -26761,6 +26768,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "undetectable.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "unfiltered.news"
       }
     },
@@ -27756,6 +27770,13 @@
       "rule": {
         "type": "domain_suffix",
         "value": "youtube"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtube-3rd-party.com"
       }
     },
     {
@@ -29012,9 +29033,9 @@
   ],
   "rule_counts": {
     "Crypto": 585,
-    "Direct": 7753,
-    "Overseas": 20267,
-    "US": 2384
+    "Direct": 7752,
+    "Overseas": 20272,
+    "US": 2387
   },
   "schema": 2,
   "sources_by_category": {

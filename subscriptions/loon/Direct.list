@@ -1,7 +1,7 @@
 # NAME: Direct
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 7750
+# RULES: 7749
 
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,api.alibabacloud.com
@@ -415,7 +415,6 @@ DOMAIN-SUFFIX,88cdn.com
 DOMAIN-SUFFIX,88cha.com
 DOMAIN-SUFFIX,8btc.com
 DOMAIN-SUFFIX,8m2.net
-DOMAIN-SUFFIX,900.la
 DOMAIN-SUFFIX,900cha.com
 DOMAIN-SUFFIX,91.com
 DOMAIN-SUFFIX,917.com

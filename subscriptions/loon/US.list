@@ -1,7 +1,7 @@
 # NAME: US
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 2381
+# RULES: 2384
 
 DOMAIN,accounts.spacex.ai
 DOMAIN,agent-stores.s3.amazonaws.com
@@ -593,6 +593,7 @@ DOMAIN-SUFFIX,dotfacebook.net
 DOMAIN-SUFFIX,doubleclick-cn.net
 DOMAIN-SUFFIX,doubleclick.cn
 DOMAIN-SUFFIX,doubleclick.com
+DOMAIN-SUFFIX,doubleclick.ne.jp
 DOMAIN-SUFFIX,doubleclick.net
 DOMAIN-SUFFIX,dowjones.com
 DOMAIN-SUFFIX,dowjones.io
@@ -2057,6 +2058,7 @@ DOMAIN-SUFFIX,udxfpp.com
 DOMAIN-SUFFIX,ulifestyle.com.hk
 DOMAIN-SUFFIX,umagazine.com.hk
 DOMAIN-SUFFIX,unctad.org
+DOMAIN-SUFFIX,undetectable.ai
 DOMAIN-SUFFIX,unfiltered.news
 DOMAIN-SUFFIX,universalbeijingresort.com
 DOMAIN-SUFFIX,universalhorrorunleashed.com
@@ -2200,6 +2202,7 @@ DOMAIN-SUFFIX,youmind.site
 DOMAIN-SUFFIX,yourtv.com.au
 DOMAIN-SUFFIX,youtu.be
 DOMAIN-SUFFIX,youtube
+DOMAIN-SUFFIX,youtube-3rd-party.com
 DOMAIN-SUFFIX,youtube-nocookie.com
 DOMAIN-SUFFIX,youtube.ae
 DOMAIN-SUFFIX,youtube.al
