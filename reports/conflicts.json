@@ -25123,6 +25123,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "openaifoundation.org"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "openaimerge.com"
       }
     },
@@ -26195,6 +26202,13 @@
       "rule": {
         "type": "domain_suffix",
         "value": "syntx.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "tabbit.ai"
       }
     },
     {
@@ -29033,9 +29047,9 @@
   ],
   "rule_counts": {
     "Crypto": 585,
-    "Direct": 7752,
+    "Direct": 7755,
     "Overseas": 20272,
-    "US": 2387
+    "US": 2390
   },
   "schema": 2,
   "sources_by_category": {

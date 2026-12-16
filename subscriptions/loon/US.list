@@ -1,7 +1,7 @@
 # NAME: US
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 2384
+# RULES: 2387
 
 DOMAIN,accounts.spacex.ai
 DOMAIN,agent-stores.s3.amazonaws.com
@@ -1770,6 +1770,7 @@ DOMAIN-SUFFIX,openaiapi-site.azureedge.net
 DOMAIN-SUFFIX,openaiassets.z19.web.core.windows.net
 DOMAIN-SUFFIX,openaicom.imgix.net
 DOMAIN-SUFFIX,openaicomproductionae4b.blob.core.windows.net
+DOMAIN-SUFFIX,openaifoundation.org
 DOMAIN-SUFFIX,openaimerge.com
 DOMAIN-SUFFIX,openart.ai
 DOMAIN-SUFFIX,openclaw.ai
@@ -1821,6 +1822,7 @@ DOMAIN-SUFFIX,pkg.dev
 DOMAIN-SUFFIX,plannotator.ai
 DOMAIN-SUFFIX,play.ht
 DOMAIN-SUFFIX,plus.codes
+DOMAIN-SUFFIX,pockyt.io
 DOMAIN-SUFFIX,poe.com
 DOMAIN-SUFFIX,poecdn.net
 DOMAIN-SUFFIX,politico.com
@@ -1957,6 +1959,7 @@ DOMAIN-SUFFIX,syhacked.com
 DOMAIN-SUFFIX,synergyse.com
 DOMAIN-SUFFIX,synthesia.io
 DOMAIN-SUFFIX,syntx.ai
+DOMAIN-SUFFIX,tabbit.ai
 DOMAIN-SUFFIX,tabnine.com
 DOMAIN-SUFFIX,tagesschau.de
 DOMAIN-SUFFIX,taipeitimes.com

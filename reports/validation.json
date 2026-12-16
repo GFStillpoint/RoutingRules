@@ -88,7 +88,7 @@
       "previous": 585
     },
     "Direct": {
-      "count_change": 0.0,
+      "count_change": 0.00038714672861014324,
       "coverage_loss": 0,
       "previous": 7749
     },
@@ -98,7 +98,7 @@
       "previous": 20122
     },
     "US": {
-      "count_change": 0.0,
+      "count_change": 0.0012583892617449664,
       "coverage_loss": 0,
       "previous": 2384
     }
@@ -1372,6 +1372,33 @@
       "passed": true
     },
     {
+      "client": "loon",
+      "expected": "US",
+      "host": "pockyt.io",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "shop.pockyt.io",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "loon",
+      "expected": "US",
+      "host": "api.pockyt.io",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
       "client": "singbox",
       "expected": "US",
       "host": "ios.chat.openai.com",
@@ -2633,6 +2660,33 @@
       "host": "jz-service-cdn.daojia.com",
       "matches": [
         "Direct"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "pockyt.io",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "shop.pockyt.io",
+      "matches": [
+        "US"
+      ],
+      "passed": true
+    },
+    {
+      "client": "singbox",
+      "expected": "US",
+      "host": "api.pockyt.io",
+      "matches": [
+        "US"
       ],
       "passed": true
     }
