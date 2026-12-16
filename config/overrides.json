@@ -3331,6 +3331,18 @@
           "value": "58daojia.com"
         }
       ]
+    },
+    {
+      "action": "assign",
+      "category": "US",
+      "origin": "https://shop.pockyt.io/index",
+      "reason": "Maintainer-specified Pockyt Shop routing: keep the storefront and pockyt.io service subdomains on the US policy.",
+      "rules": [
+        {
+          "type": "domain_suffix",
+          "value": "pockyt.io"
+        }
+      ]
     }
   ]
 }

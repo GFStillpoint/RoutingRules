@@ -592,6 +592,18 @@
     {
       "host": "jz-service-cdn.daojia.com",
       "category": "Direct"
+    },
+    {
+      "category": "US",
+      "host": "pockyt.io"
+    },
+    {
+      "category": "US",
+      "host": "shop.pockyt.io"
+    },
+    {
+      "category": "US",
+      "host": "api.pockyt.io"
     }
   ],
   "required_rules": [
