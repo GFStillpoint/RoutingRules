@@ -88,9 +88,9 @@
       "previous": 585
     },
     "Direct": {
-      "count_change": 0.00038714672861014324,
+      "count_change": 0.0,
       "coverage_loss": 0,
-      "previous": 7749
+      "previous": 7752
     },
     "Overseas": {
       "count_change": 0.0,
@@ -98,9 +98,9 @@
       "previous": 20122
     },
     "US": {
-      "count_change": 0.0012583892617449664,
+      "count_change": 0.0,
       "coverage_loss": 0,
-      "previous": 2384
+      "previous": 2387
     }
   },
   "errors": [],
