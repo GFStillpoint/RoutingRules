@@ -4,13 +4,13 @@
     "v2fly": {
       "archived": false,
       "asset": "dlc.dat_plain.yml",
-      "commit": "345470dac5b0f053cfa7733a93a8fc5858baed67",
+      "commit": "a66d7331c93a0268eb9517b57ca288d1e05f9722",
       "id": "v2fly",
       "license": "MIT",
-      "published_at": "2026-12-16T14:00:36Z",
-      "release": "20261216140025",
+      "published_at": "2026-12-17T20:50:06Z",
+      "release": "20261217204955",
       "repository": "v2fly/domain-list-community",
-      "sha256": "2122b434977bb1fd0235b7d4d17057128a1e8a45cf80c74c21e82f4cd0672a54"
+      "sha256": "144f770587fef22e5bc782d4f738eccb7d3aa1cdfff29aca01c79d900417111e"
     }
   }
 }

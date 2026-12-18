@@ -3501,6 +3501,14 @@
       "covered_by": "apple.com",
       "rule": {
         "type": "domain",
+        "value": "amp-api-edge.media.apple.com"
+      }
+    },
+    {
+      "category": "Direct",
+      "covered_by": "apple.com",
+      "rule": {
+        "type": "domain",
         "value": "amp-api-edge.music.apple.com"
       }
     },
@@ -5054,6 +5062,14 @@
       "rule": {
         "type": "domain",
         "value": "s5.mzstatic.com"
+      }
+    },
+    {
+      "category": "Direct",
+      "covered_by": "apple.com",
+      "rule": {
+        "type": "domain",
+        "value": "sandbox.itunes.apple.com"
       }
     },
     {
