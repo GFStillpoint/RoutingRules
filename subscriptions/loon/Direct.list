@@ -1,7 +1,7 @@
 # NAME: Direct
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 7752
+# RULES: 7754
 
 DOMAIN,account-cn.alibabacloud.com
 DOMAIN,api.alibabacloud.com
@@ -3050,6 +3050,8 @@ DOMAIN-SUFFIX,firewire.cl
 DOMAIN-SUFFIX,firewire.eu
 DOMAIN-SUFFIX,fixdown.com
 DOMAIN-SUFFIX,fjsen.com
+DOMAIN-SUFFIX,flashcat.cloud
+DOMAIN-SUFFIX,flashduty.com
 DOMAIN-SUFFIX,fliggy.com
 DOMAIN-SUFFIX,flxdns.com
 DOMAIN-SUFFIX,fly-airchina.com

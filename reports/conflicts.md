@@ -4,8 +4,8 @@
 | --- | ---: |
 | US | 2390 |
 | Crypto | 585 |
-| Overseas | 20272 |
-| Direct | 7755 |
+| Overseas | 20275 |
+| Direct | 7757 |
 
 - Removed exact duplicates: 2237
 - Retained peer duplicates: 1
