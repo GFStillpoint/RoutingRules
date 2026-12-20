@@ -121,8 +121,8 @@ function mockTests(factory){
     const broken=mock(),brk=factory(broken.api);await brk.run(settings,{});await brk.run(settings,{});const original=broken.api.request;
     broken.api.request=(method,o,cb)=>o.node==="JP-slow"?cb("timeout",null,null):original(method,o,cb);
     await brk.run(settings,{});broken.advance(61*60000);await brk.run(settings,{});
-    check(broken.selected["日本线路"]==="JP-fast","confirmed failure recovery");
-    const phased=mock(),ph=factory(phased.api);for(let i=0;i<8;i++)await ph.run({dailyMB:50},{tag:"定时检测"});
+    check(broken.selected["日本线路"]==="JP-slow","disabled recovery never silently changes failed node");
+    const phased=mock(),ph=factory(phased.api);for(let i=0;i<8;i++){await ph.run({dailyMB:50},{tag:"定时检测"});phased.advance(30*60000);}
     const pr=(await ph.run({dailyMB:50},{tag:"质量报告"})).report;
     check(pr.chargedMB<=50&&pr.chargedMB>25,"dynamic allocation respects daily budget without fixed morning ceiling");
     const stalledOptions={fail:["US"],watchdog:[]},stalled=mock(stalledOptions),sc=factory(stalled.api);
@@ -199,24 +199,35 @@ function mockTests(factory){
     const guardArgs={autoRecovery:true,autoSelect:true,groups:"日本线路"};
     const guardTag={tag:"连接保障"};
     const defaultsGuard=originalFactory(mock().api).options({});
-    check(defaultsGuard.autoRecovery&&originalFactory(mock().api).recoveryReserve(defaultsGuard)===40000000,"default recovery reserve within total budget");
+    check(!defaultsGuard.autoRecovery&&originalFactory(mock().api).recoveryReserve(defaultsGuard)===0,"recovery opt-in and no reserve when disabled");
     const stable=mock(),stableCore=originalFactory(stable.api);
     const stableRun=await stableCore.run(guardArgs,guardTag);
     check(stableRun.report.health.status==="checked"&&stable.calls.length===1&&stable.calls.every(c=>c.method==="head")&&stable.changes.length===0,"healthy current uses one HEAD only");
+    async function twoRounds(m,args=guardArgs,gap=5*60000){
+      const c=originalFactory(m.api),first=await c.run(args,guardTag);
+      check(m.changes.length===0,"first failed check never switches");
+      m.advance(gap);
+      const second=await c.run(args,guardTag);
+      return {first,second,c};
+    }
     const dead=mock({fail:["JP-slow"]}),deadCore=originalFactory(dead.api);
     const initial=deadCore.newState(dead.api.now());initial.charged=160000000;initial.actual=150000000;
-    initial.control={};const networkKey=deadCore.network(JSON.parse(dead.api.config())).key;
-    initial.control[JSON.stringify([networkKey,"日本线路"])]={observed:"JP-slow",holdUntil:dead.api.now()+7200000,lastSwitch:dead.api.now(),pending:null};
     dead.store.set("routingrules.smart-selection.v1",JSON.stringify(initial));
-    const restored=await deadCore.run(guardArgs,guardTag);
-    check(restored.report.health.status==="recovered"&&dead.selected["日本线路"]==="JP-fast"&&dead.changes.length===1,"rapid failover despite quality budget and manual hold");
-    check(dead.calls.length===4&&dead.calls.every(c=>c.method==="head")&&restored.report.recoveryChargedMB===.032&&restored.report.chargedMB<=200,"two targets on current and backup, bounded separate ledger");
+    const {first,second:restored}=await twoRounds(dead);
+    check(first.report.health.decisions[0].reason==="awaiting_health_confirmation","requires independent failure rounds");
+    check(restored.report.health.status==="recovered"&&dead.selected["日本线路"]==="JP-fast"&&dead.changes.length===1,"confirmed failover despite quality budget");
+    check(dead.calls.length===6&&dead.calls.every(c=>c.method==="head")&&restored.report.recoveryChargedMB===.048&&restored.report.chargedMB<=200,"two rounds and verified backup bounded separately");
     check(dead.selected["所有可用线路"]==="JP-slow","never switches excluded group");
-    const failRecord=JSON.parse(dead.store.get("routingrules.smart-selection.v1"));
+    const networkKey=deadCore.network(JSON.parse(dead.api.config())).key,failRecord=JSON.parse(dead.store.get("routingrules.smart-selection.v1"));
     check(failRecord.healthFaults[JSON.stringify([networkKey,"JP-slow"])]>dead.api.now(),"failed node marked for cooldown");
     check(failRecord.control[JSON.stringify([networkKey,"日本线路"])].observed==="JP-fast","quality control synchronized");
-    const noBackup=mock({fail:["JP-slow","JP-fast"]}),nb=await originalFactory(noBackup.api).run(guardArgs,guardTag);
-    check(noBackup.changes.length===0&&nb.report.health.decisions[0].reason==="no_available_backup","no healthy backup means no write");
+    const held=mock({fail:["JP-slow"]}),heldCore=originalFactory(held.api),hs=heldCore.newState(held.api.now());
+    hs.control={[JSON.stringify([networkKey,"日本线路"])]:{observed:"JP-slow",holdUntil:held.api.now()+7200000,lastSwitch:held.api.now(),pending:null}};
+    held.store.set("routingrules.smart-selection.v1",JSON.stringify(hs));
+    const manualHeld=await twoRounds(held);
+    check(held.changes.length===0&&manualHeld.second.report.health.decisions[0].reason==="manual_hold","recovery respects manual protection");
+    const noBackup=mock({fail:["JP-slow","JP-fast"]}),nb=await twoRounds(noBackup);
+    check(noBackup.changes.length===0&&nb.second.report.health.decisions[0].reason==="no_available_backup","no healthy backup means no write");
     const guardStall=mock({watchdog:["JP-slow"]}),stalledGuard=await originalFactory(guardStall.api).run(guardArgs,guardTag);
     check(stalledGuard.report.health.stop&&guardStall.changes.length===0,"unreturned callback never treated as confirmed failure");
     const inactive=mock({fail:["JP-slow"]});await originalFactory(inactive.api).run({...guardArgs,autoSelect:false},guardTag);
@@ -228,20 +239,83 @@ function mockTests(factory){
     const exhausted=mock({fail:["JP-slow"]}),ec=originalFactory(exhausted.api),es=ec.newState(exhausted.api.now());es.charged=200000000;es.recoveryCharged=40000000;exhausted.store.set("routingrules.smart-selection.v1",JSON.stringify(es));
     await ec.run(guardArgs,guardTag);check(exhausted.calls.length===0&&exhausted.changes.length===0,"total and reserved limits enforced");
     const multi=mock({groups:{A:["JP-slow","JP-fast"],B:["JP-slow","JP-fast"],C:["JP-slow","DIRECT"]},selected:{A:"JP-slow",B:"JP-slow",C:"JP-slow"},fail:["JP-slow"]});
-    const multiResult=await originalFactory(multi.api).run({autoRecovery:true},guardTag);
-    check(multi.calls.length===4&&multi.changes.length===2&&multi.selected.C==="JP-slow"&&multiResult.report.health.status==="recovered","deduplicate current and backup across groups; mixed group untouched");
-    const mobileGuard=mock({ssid:"",fail:["JP-slow"]});await originalFactory(mobileGuard.api).run(guardArgs,guardTag);
-    check(mobileGuard.selected["日本线路"]==="JP-fast","same-run recovery works without SSID");
-    const priority=mock({fail:["JP-slow"]});const prio=await originalFactory(priority.api).run(guardArgs,{tag:"定时检测"});
-    check(prio.report.health.status==="recovered"&&priority.calls.every(c=>c.method==="head"),"scheduled quality run restores service before any download");
+    const multiResult=await twoRounds(multi,{autoRecovery:true});
+    check(multi.calls.length===6&&multi.changes.length===2&&multi.selected.C==="JP-slow"&&multiResult.second.report.health.status==="recovered","deduplicate current and backup across groups; mixed group untouched");
+    const mobileGuard=mock({ssid:"",fail:["JP-slow"]});await twoRounds(mobileGuard);
+    check(mobileGuard.selected["日本线路"]==="JP-fast","same-session confirmed recovery works without SSID");
+    const priority=mock({fail:["JP-slow"]});await originalFactory(priority.api).run(guardArgs,{tag:"定时检测"});
+    check(priority.changes.length===0&&priority.calls.some(c=>c.method==="get"),"quality run does not double as health controller");
     const event=mock({fail:["JP-slow"]});await originalFactory(event.api).run({...guardArgs,autoProbe:false},{tag:"网络变化"});
-    check(event.selected["日本线路"]==="JP-fast","network-change recovery independent of scheduled quality toggle");
-    const rejecting=mock({fail:["JP-slow"],rejectSwitch:true});const rejected=await originalFactory(rejecting.api).run(guardArgs,guardTag);
-    check(rejected.report.health.decisions[0].reason==="switch_not_confirmed"&&rejecting.selected["日本线路"]==="JP-slow","failed writes not counted as recovery");
-    const aliasGuard=mock({groups:{HK:["香港中转节点①","香港中转节点②"]},selected:{HK:"香港节点(中转)②"},fail:["香港中转节点②"]});await originalFactory(aliasGuard.api).run({autoRecovery:true},guardTag);
+    check(event.changes.length===0&&event.calls.length===0,"network change does not bypass disabled quality checks");
+    const rejecting=mock({fail:["JP-slow"],rejectSwitch:true});const rejected=await twoRounds(rejecting);
+    check(rejected.second.report.health.decisions[0].reason==="switch_not_confirmed"&&rejecting.selected["日本线路"]==="JP-slow","failed writes not counted as recovery");
+    const aliasGuard=mock({groups:{HK:["香港中转节点①","香港中转节点②"]},selected:{HK:"香港节点(中转)②"},fail:["香港中转节点②"]});await twoRounds(aliasGuard,{autoRecovery:true});
     check(aliasGuard.selected.HK==="香港中转节点①"&&aliasGuard.calls.every(c=>c.node==="香港中转节点①"||c.node==="香港中转节点②"),"alias recovery uses original candidate names");
     const boundaryGuard=mock({startTime:local(23,59,59,950),fail:["JP-slow"]});await originalFactory(boundaryGuard.api).run(guardArgs,guardTag);
     check(boundaryGuard.calls.length===1&&boundaryGuard.changes.length===0,"no recovery requests or writes after quiet boundary");
+    // Speed-first, TLS diagnosis, multiplier, scheduling and migration regressions.
+    const v=originalFactory(mock().api);
+    check(v.scoreFor(80,450,100,20)>v.scoreFor(8,100,100,20),"high-delay fast route beats low-delay slow route");
+    check(v.scoreFor(200,150,100,20)>v.scoreFor(100,150,100,20)&&v.scoreFor(100,150,100,20)>v.scoreFor(50,150,100,20),"no hard speed ceiling");
+    for(const [raw,kind] of [["TLS handshake failed","tls"],[{code:-1202,message:"private.example"},"certificate"],[{code:-1003},"dns"],["timeout","timeout"],["socket closed","connection"],["unrecognized","unknown"]]){
+      const result=v.classifyError(raw);check(result[0]===kind&&!result[1].includes("private.example"),"redacted error classification "+kind);
+    }
+    const tls=mock(),tlsOrig=tls.api.request;
+    tls.api.request=(method,o,cb)=>o.node==="JP-slow"?cb({code:-1200,message:"TLS handshake private.example"},null,null):tlsOrig(method,o,cb);
+    const tlsReport=await originalFactory(tls.api).run({autoRecovery:false,groups:"日本线路"},{tag:"立即检测"});
+    check(tlsReport.report.batch.samples.find(x=>x.node==="JP-slow").sample.errorKind==="tls"&&!JSON.stringify(tlsReport).includes("private.example"),"TLS cause in report without raw error");
+    const tlsHealth=await originalFactory(tls.api).run(guardArgs,guardTag);
+    check(tlsHealth.report.health.decisions[0].reason==="health_unconfirmed"&&tls.changes.length===0,"TLS alone does not trigger failover");
+    const doubled=mock(),db=originalFactory(doubled.api);
+    for(let i=0;i<5;i++)await db.run({dailyMB:50,trafficMultiplier:2},{});
+    const dbl=(await db.run({dailyMB:50,trafficMultiplier:2},{tag:"质量报告"})).report;
+    check(dbl.budgetMB===25&&dbl.quotaBudgetMB===50&&dbl.estimatedQuotaMB<=50,"double-charge quota enforced");
+    const steady=mock(),steadyCore=originalFactory(steady.api),steadyArgs={autoSelect:false,groups:"日本线路"};
+    for(let i=0;i<3;i++)await steadyCore.run(steadyArgs,{});
+    const paced=await steadyCore.run(steadyArgs,{tag:"定时检测"});
+    check(paced.report.batch.tested.length===0,"stable samples back off expensive automatic checks");
+    steady.advance(2*3600000);
+    check((await steadyCore.run(steadyArgs,{tag:"定时检测"})).report.batch.tested.length===2,"stable candidates re-enter after interval");
+    const blinkOpts={fail:["JP-slow"]},blink=mock(blinkOpts),blinkCore=originalFactory(blink.api);
+    await blinkCore.run(guardArgs,guardTag);blink.advance(5*60000);blinkOpts.fail=[];
+    await blinkCore.run(guardArgs,guardTag);blink.advance(5*60000);blinkOpts.fail=["JP-slow"];
+    const again=await blinkCore.run(guardArgs,guardTag);
+    check(again.report.health.decisions[0].reason==="awaiting_health_confirmation"&&blink.changes.length===0,"healthy round clears transient fault");
+    const rapid=mock({fail:["JP-slow"]}),rapidCore=originalFactory(rapid.api);
+    await rapidCore.run(guardArgs,guardTag);rapid.advance(60000);
+    const pacedGuard=await rapidCore.run(guardArgs,guardTag);
+    check(pacedGuard.report.health.status==="paced"&&rapid.changes.length===0,"minimum five-minute health pacing");
+    // Full decision path, not just the isolated score: both candidates exceed the old cap.
+    const fastWAN=mock({groups:{US:["low-delay","high-speed"]},selected:{US:"low-delay"}});
+    const wanBase=fastWAN.api.request;
+    fastWAN.api.request=(method,o,cb)=>{
+      if(o.url.includes("cdn-cgi/trace")||o.url.includes("cachefly"))return wanBase(method,o,cb);
+      const fast=o.node==="high-speed",bytes=Number(/bytes=(\d+)/.exec(o.url)?.[1]||0);
+      fastWAN.advance(method==="head"?(fast?450:100):Math.round(bytes*8/(fast?180:55)/1000));
+      cb(null,{status:o.url.includes("gstatic")?204:200,headers:{"content-type":"application/octet-stream"}},new Uint8Array(bytes));
+    };
+    const wanCore=originalFactory(fastWAN.api);
+    for(let i=0;i<4;i++){await wanCore.run({autoRecovery:false},{});fastWAN.advance(31*60000);}
+    check(fastWAN.selected.US==="high-speed"&&fastWAN.changes.length===1,"real selection prefers faster high-delay node even when both exceed 50 Mbps");
+    const syntheticNow=local(12),net={known:true,key:"wifi-test"},nodeRecord=(mbps,delay,deepSpeed,deepBytes)=>{
+      const sample=at=>({at,mbps,ok:3,attempts:3,lat:[delay,delay],targets:[{target:"Google",ok:true,ms:delay},{target:"Apple",ok:true,ms:delay}]});
+      return {samples:[sample(syntheticNow-1000),sample(syntheticNow)],lastDownload:syntheticNow,lastAttempt:syntheticNow,
+        supplement:deepSpeed?{at:syntheticNow,baseAt:syntheticNow,downloads:[{source:"Cloudflare",ok:true,bytes:deepBytes,mbps:deepSpeed}]}:null};
+    };
+    const currentRecord=nodeRecord(15,100,null,0),candidateRecord=nodeRecord(15,450,100,5000000);
+    const scenario={records:{[JSON.stringify([net.key,"current"])]:currentRecord,[JSON.stringify([net.key,"challenger"])]:candidateRecord}};
+    const grp={name:"US",nodes:["current","challenger"],selected:"current",autoEligible:true};
+    const control={observed:"current",holdUntil:0,lastSwitch:0,pending:null};
+    const run={samples:[{node:"current",sample:currentRecord.samples[1]},{node:"challenger",sample:candidateRecord.samples[1]}]};
+    check(v.choose(grp,scenario,net,run,v.options({}),control,syntheticNow).reason==="no_material_gain","one-sided deep measurement cannot force unfair switch");
+    scenario.records[JSON.stringify([net.key,"current"])]=nodeRecord(15,100,20,5000000);
+    check(v.choose(grp,scenario,net,run,v.options({}),control,syntheticNow).reason==="awaiting_confirmation","matched large-transfer advantage enters confirmation");
+    const changeGroups={A:["JP-fast","JP-slow"]};
+    const membership=mock({groups:changeGroups,selected:{A:"JP-slow"}}),membershipCore=originalFactory(membership.api);
+    await membershipCore.run({},{});membership.advance(31*60000);
+    await membershipCore.run({},{});membership.advance(31*60000);
+    changeGroups.A.push("new-node");const changed=await membershipCore.run({},{});
+    check(changed.report.batch.decisions[0].reason==="initial_baseline"&&membership.changes.length===0,"candidate changes invalidate pending switch");
     return {passed};
   })();
 }

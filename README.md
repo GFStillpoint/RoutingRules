@@ -63,7 +63,7 @@ AI 分流以服务面向的市场和实际区域入口为准，而非厂商国�
 | 客户端 / Client | 插件 / Plugin | 功能 / Features |
 | --- | --- | --- |
 | Loon | [Device Loopback](https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/Device_Loopback.plugin) | 通过 Loon 处理本地开发服务的回环连接，使兼容的 iOS 开发工具能够在使用 Loon 时访问本地服务，避免为此反复切换 LocalDevVPN。 / Handles local development loopback traffic through Loon, allowing compatible iOS development tools to access local services without repeatedly switching to LocalDevVPN. |
-| Loon | [Smart Selection](https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/Smart_Selection.plugin) · [使用说明 / Guide](plugins/loon/smart-selection/README.md) | 综合速度、延迟和稳定性，按策略组自动优选线路并恢复故障连接；支持多源测速、动态流量预算、休眠时段和切换通知。 / Quality-based node selection and automatic failover with multi-source checks, adaptive daily traffic budgets, custom quiet hours and optional switch notifications. |
+| Loon | [Smart Selection](https://raw.githubusercontent.com/GFStillpoint/RoutingRules/main/plugins/loon/Smart_Selection.plugin) · [使用说明 / Guide](plugins/loon/smart-selection/README.md) | 速度优先的统一评价、分级测速、可选故障恢复、动态流量预算与计费倍率、休眠和切换通知。 / Speed-first uniform scoring, adaptive probes, optional failover, quota multipliers, quiet hours and notifications. |
 
 在 Loon 的插件页面添加对应链接即可使用。 / Add the plugin URL in Loon's plugin settings.
 
