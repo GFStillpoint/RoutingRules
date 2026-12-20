@@ -1,7 +1,7 @@
 # NAME: US
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 2387
+# RULES: 2390
 
 DOMAIN,accounts.spacex.ai
 DOMAIN,agent-stores.s3.amazonaws.com
@@ -1594,6 +1594,7 @@ DOMAIN-SUFFIX,login-account.net
 DOMAIN-SUFFIX,londonmithraeum.com
 DOMAIN-SUFFIX,lovable.app
 DOMAIN-SUFFIX,lovable.dev
+DOMAIN-SUFFIX,lovableproject.com
 DOMAIN-SUFFIX,lovart.ai
 DOMAIN-SUFFIX,lpsnmedia.net
 DOMAIN-SUFFIX,lseg.com
@@ -1949,6 +1950,7 @@ DOMAIN-SUFFIX,stxmosquito.com
 DOMAIN-SUFFIX,stxmosquitoproject.com
 DOMAIN-SUFFIX,stxmosquitoproject.net
 DOMAIN-SUFFIX,stxmosquitoproject.org
+DOMAIN-SUFFIX,suno.ai
 DOMAIN-SUFFIX,suno.com
 DOMAIN-SUFFIX,supplychaindive.com
 DOMAIN-SUFFIX,supportfacebook.com
@@ -2084,6 +2086,7 @@ DOMAIN-SUFFIX,useplannr.com
 DOMAIN-SUFFIX,usj.co.jp
 DOMAIN-SUFFIX,usvimosquito.com
 DOMAIN-SUFFIX,usvimosquitoproject.com
+DOMAIN-SUFFIX,v0.app
 DOMAIN-SUFFIX,v0.dev
 DOMAIN-SUFFIX,v8.dev
 DOMAIN-SUFFIX,v8project.org

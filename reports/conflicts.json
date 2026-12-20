@@ -15759,6 +15759,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "bolt.new"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "bookstagram.com"
       }
     },
@@ -23746,6 +23753,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "kling.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "kraken.com"
       }
     },
@@ -23936,6 +23950,27 @@
       "rule": {
         "type": "domain_suffix",
         "value": "londonmithraeum.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "lovable.app"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "lovable.dev"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "lovableproject.com"
       }
     },
     {
@@ -26189,6 +26224,20 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "suno.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "suno.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "supportfacebook.com"
       }
     },
@@ -26953,6 +27002,20 @@
       "rule": {
         "type": "domain_suffix",
         "value": "usvimosquitoproject.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "v0.app"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "v0.dev"
       }
     },
     {
@@ -29063,9 +29126,9 @@
   ],
   "rule_counts": {
     "Crypto": 585,
-    "Direct": 7757,
-    "Overseas": 20275,
-    "US": 2390
+    "Direct": 7758,
+    "Overseas": 20287,
+    "US": 2393
   },
   "schema": 2,
   "sources_by_category": {
