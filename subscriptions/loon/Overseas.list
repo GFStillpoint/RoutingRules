@@ -1,7 +1,7 @@
 # NAME: Overseas
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 20158
+# RULES: 20159
 
 DOMAIN,1password.drift.click
 DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
@@ -18330,6 +18330,7 @@ DOMAIN-SUFFIX,vodafone.nl
 DOMAIN-SUFFIX,vodafoneziggo.nl
 DOMAIN-SUFFIX,vokevr.com
 DOMAIN-SUFFIX,vol.moe
+DOMAIN-SUFFIX,volna.top
 DOMAIN-SUFFIX,volvo
 DOMAIN-SUFFIX,volvo-truck.nl
 DOMAIN-SUFFIX,volvo.ca

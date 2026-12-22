@@ -20,12 +20,12 @@
     "uncovered": []
   },
   "Overseas": {
-    "after": 20158,
-    "before": 20137,
-    "exact_added": 21,
+    "after": 20159,
+    "before": 20158,
+    "exact_added": 1,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 21,
+    "new_coverage": 1,
     "same_category_coverage_loss": 0,
     "uncovered": []
   },
