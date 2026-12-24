@@ -14,19 +14,19 @@
     "subscriptions/sing-box/US.srs": "7d5f538bd043b8fa1aee0d7ed921d706b7bc37897b284c016ff9b4eeefb6355a"
   },
   "policy_sha256": "b9c607afda514bb6310b32116074cc2167a53503704c455dd8e835e50f9391ee",
-  "release_id": "8db359c539b7afe000e74162a8b2ff0b5ff8fa96fce42b74d88fa5eb6388dabd",
+  "release_id": "9d816ff6c7f928ab87e1e71efd8c258f4abaab2818a014d1b744248b8a73a0dd",
   "schema": 1,
   "sources": {
     "v2fly": {
       "archived": false,
       "asset": "dlc.dat_plain.yml",
-      "commit": "e94a158378ed32c15e3870bdee757fbfb4f4a62b",
+      "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
       "id": "v2fly",
       "license": "MIT",
-      "published_at": "2026-12-21T09:40:24Z",
-      "release": "20261221094014",
+      "published_at": "2026-12-23T12:55:26Z",
+      "release": "20261223125516",
       "repository": "v2fly/domain-list-community",
-      "sha256": "0443601fadaf1a7235e3eda2a2693a338dd3553a6e696581b0de6c6d8dc2333b"
+      "sha256": "708263b257ea68f6e5cdaf0521896abb371affc9366e218d3e957b3e4957059b"
     }
   }
 }
