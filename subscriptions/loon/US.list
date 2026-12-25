@@ -1,7 +1,7 @@
 # NAME: US
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 2390
+# RULES: 2391
 
 DOMAIN,accounts.spacex.ai
 DOMAIN,agent-stores.s3.amazonaws.com
@@ -125,6 +125,7 @@ DOMAIN-SUFFIX,afr.com
 DOMAIN-SUFFIX,africanews.com
 DOMAIN-SUFFIX,agendaweek.com
 DOMAIN-SUFFIX,agentclientprotocol.com
+DOMAIN-SUFFIX,ai.dev
 DOMAIN-SUFFIX,ai.studio
 DOMAIN-SUFFIX,aiasahi.jp
 DOMAIN-SUFFIX,aiib.org

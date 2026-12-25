@@ -83,7 +83,7 @@
   ],
   "continuity": {
     "Crypto": {
-      "count_change": 0.0,
+      "count_change": 0.0017094017094017094,
       "coverage_loss": 0,
       "previous": 585
     },
@@ -93,12 +93,12 @@
       "previous": 7755
     },
     "Overseas": {
-      "count_change": 0.0,
+      "count_change": 0.00019842254080063495,
       "coverage_loss": 0,
       "previous": 20159
     },
     "US": {
-      "count_change": 0.0,
+      "count_change": 0.00041841004184100416,
       "coverage_loss": 0,
       "previous": 2390
     }

@@ -34,14 +34,6 @@
     },
     {
       "category": "US",
-      "covered_by": "google.dev",
-      "rule": {
-        "type": "domain",
-        "value": "ai.google.dev"
-      }
-    },
-    {
-      "category": "US",
       "covered_by": "google.com",
       "rule": {
         "type": "domain",
@@ -54,6 +46,30 @@
       "rule": {
         "type": "domain",
         "value": "aicode.clients6.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "aicode.googleapis.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "aida.googleapis.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "aisandbox-pa.googleapis.com"
       }
     },
     {
@@ -86,6 +102,22 @@
       "rule": {
         "type": "domain",
         "value": "alkalimakersuite-pa.clients6.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain",
+        "value": "alkalimakersuiteapplets.pa.clients.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain",
+        "value": "alkalimakersuiteapplets.pa.clients6.google.com"
       }
     },
     {
@@ -554,6 +586,14 @@
     },
     {
       "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "geller-pa.googleapis.com"
+      }
+    },
+    {
+      "category": "US",
       "covered_by": "google.com",
       "rule": {
         "type": "domain",
@@ -566,6 +606,14 @@
       "rule": {
         "type": "domain",
         "value": "geminiweb-pa.clients6.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "generativelanguage.googleapis.com"
       }
     },
     {
@@ -754,6 +802,14 @@
     },
     {
       "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "labstailwind.pa.googleapis.com"
+      }
+    },
+    {
+      "category": "US",
       "covered_by": "google.com",
       "rule": {
         "type": "domain",
@@ -838,6 +894,14 @@
       "rule": {
         "type": "domain",
         "value": "pki-goog.l.google.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "proactivebackend-pa.googleapis.com"
       }
     },
     {
@@ -982,6 +1046,14 @@
       "rule": {
         "type": "domain",
         "value": "redirector.xn--ngstr-lra8j.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
+        "value": "robinfrontend-pa.googleapis.com"
       }
     },
     {
@@ -1170,6 +1242,14 @@
     },
     {
       "category": "US",
+      "covered_by": "google.dev",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ai.google.dev"
+      }
+    },
+    {
+      "category": "US",
       "covered_by": "meta.com",
       "rule": {
         "type": "domain_suffix",
@@ -1178,34 +1258,10 @@
     },
     {
       "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "aicode.googleapis.com"
-      }
-    },
-    {
-      "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "aida.googleapis.com"
-      }
-    },
-    {
-      "category": "US",
       "covered_by": "meta.com",
       "rule": {
         "type": "domain_suffix",
         "value": "aidemos.meta.com"
-      }
-    },
-    {
-      "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "aisandbox-pa.googleapis.com"
       }
     },
     {
@@ -1314,14 +1370,6 @@
     },
     {
       "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "geller-pa.googleapis.com"
-      }
-    },
-    {
-      "category": "US",
       "covered_by": "google",
       "rule": {
         "type": "domain_suffix",
@@ -1350,14 +1398,6 @@
       "rule": {
         "type": "domain_suffix",
         "value": "generativeai.google"
-      }
-    },
-    {
-      "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "generativelanguage.googleapis.com"
       }
     },
     {
@@ -1414,14 +1454,6 @@
       "rule": {
         "type": "domain_suffix",
         "value": "labs.google.com"
-      }
-    },
-    {
-      "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "labstailwind.pa.googleapis.com"
       }
     },
     {
@@ -1534,22 +1566,6 @@
       "rule": {
         "type": "domain_suffix",
         "value": "pixel.facebook.com"
-      }
-    },
-    {
-      "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "proactivebackend-pa.googleapis.com"
-      }
-    },
-    {
-      "category": "US",
-      "covered_by": "googleapis.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "robinfrontend-pa.googleapis.com"
       }
     },
     {
@@ -13939,6 +13955,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "ai.dev"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "ai.studio"
       }
     },
@@ -14598,6 +14621,13 @@
       "rule": {
         "type": "domain_suffix",
         "value": "binancecnt.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "binancefuture.com"
       }
     },
     {
@@ -29125,10 +29155,10 @@
     }
   ],
   "rule_counts": {
-    "Crypto": 585,
+    "Crypto": 586,
     "Direct": 7758,
-    "Overseas": 20309,
-    "US": 2393
+    "Overseas": 20313,
+    "US": 2394
   },
   "schema": 2,
   "sources_by_category": {

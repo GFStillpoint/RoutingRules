@@ -1,32 +1,32 @@
 {
   "artifacts": {
-    "subscriptions/loon/Crypto.list": "84a1640eb26953f1cc68617baf64bccd831e59006fb230e565f0bcd32ed55eab",
+    "subscriptions/loon/Crypto.list": "e3b51cbeea4aa2172ecbfabb915f83d22c9b3f2454bf84b946ee99a8302269b3",
     "subscriptions/loon/Direct.list": "ddc5e7cddf483e4365ad089ee7b644e52c0118a2981c685b739fb57519738af0",
-    "subscriptions/loon/Overseas.list": "a5c114141c5b6f7d150bc4f5030ec2884725a2f15c99c97db12717d6eb04cf54",
-    "subscriptions/loon/US.list": "b7d81c15345fd2e905196943859525edc6be5965eddb13a173d52f6971b0f3f9",
-    "subscriptions/sing-box/Crypto.json": "05c4429d8edc5ffcace7c587af8b0ee59c03f36aa44eaaad142067b038a1fe38",
-    "subscriptions/sing-box/Crypto.srs": "3568e5fff97002c38df7125a4681206e467943b506c491da22383a655a52d8ae",
+    "subscriptions/loon/Overseas.list": "d83de7e397eba03ac848e8e88bffda07f6bdd70edafd77341cdb587fefca2463",
+    "subscriptions/loon/US.list": "87847480f63e77d6771b727f0e08eb7119fac47aba19da2e070eec384e9bef63",
+    "subscriptions/sing-box/Crypto.json": "d50331a1d88f6039c125b1aadf02c5743fc7d75f4377bf29f66eca9722c824be",
+    "subscriptions/sing-box/Crypto.srs": "2d1bb6ac9c340924eea80005efe436a28307745435b630854fe0ce8bd931d7ef",
     "subscriptions/sing-box/Direct.json": "baa101e0c3acce80621dc09978b26008b23f43058c83e3b7fb97d08d9dc45a86",
     "subscriptions/sing-box/Direct.srs": "372d515d06ad4361f0cf783ef82858e0df84274faf17ea0d9a50f7836fafe6d9",
-    "subscriptions/sing-box/Overseas.json": "01ad8896c8f86dd1e2a71ef004bbc348e81d36df1bc4eae11dcaaa2466f0220c",
-    "subscriptions/sing-box/Overseas.srs": "daa86e170c72beb9a8b5e6ba8de29119f2f5d2f38c2a1f5dfe6f377150f3e375",
-    "subscriptions/sing-box/US.json": "6a95623a3b69df3b89261f1a6b80ec95699d647585835aa842c12ec7ed10f858",
-    "subscriptions/sing-box/US.srs": "7d5f538bd043b8fa1aee0d7ed921d706b7bc37897b284c016ff9b4eeefb6355a"
+    "subscriptions/sing-box/Overseas.json": "54bde9cda02ec60744860d2a0c06aff5b595374c6415a9fc0e659e33fcf62dd1",
+    "subscriptions/sing-box/Overseas.srs": "15435286cd9cac6abaa1758b7d1a6455d160f5e9ba0334e1735cc81a41e91585",
+    "subscriptions/sing-box/US.json": "6e964333e7ca9a6258275b3e41065e0918c55a94c76ff385daa974ce7c28224e",
+    "subscriptions/sing-box/US.srs": "02bb5e88194b11fb260254f53c8d42a519741107f5fa67848a346b6e8baffb71"
   },
   "policy_sha256": "b9c607afda514bb6310b32116074cc2167a53503704c455dd8e835e50f9391ee",
-  "release_id": "9d816ff6c7f928ab87e1e71efd8c258f4abaab2818a014d1b744248b8a73a0dd",
+  "release_id": "0cdfb386201f6c2e4504ed53a4c6e5fbdb0cb70d157b873de26b03fdd896b3f1",
   "schema": 1,
   "sources": {
     "v2fly": {
       "archived": false,
       "asset": "dlc.dat_plain.yml",
-      "commit": "2bf8665122405d576138a21d3c7d98858850b3ef",
+      "commit": "b5a7d40b2d852bd5021a053bd6149c6c6a0db18c",
       "id": "v2fly",
       "license": "MIT",
-      "published_at": "2026-12-23T12:55:26Z",
-      "release": "20261223125516",
+      "published_at": "2026-12-24T14:46:30Z",
+      "release": "20261224144619",
       "repository": "v2fly/domain-list-community",
-      "sha256": "708263b257ea68f6e5cdaf0521896abb371affc9366e218d3e957b3e4957059b"
+      "sha256": "d9c6a84a7d434396908d4445e5a4e52a2f78b7805dddd45055b567e9dd00ddb3"
     }
   }
 }
