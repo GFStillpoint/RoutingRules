@@ -83,24 +83,24 @@
   ],
   "continuity": {
     "Crypto": {
-      "count_change": 0.0017094017094017094,
+      "count_change": 0.0,
       "coverage_loss": 0,
-      "previous": 585
+      "previous": 586
     },
     "Direct": {
-      "count_change": 0.0,
+      "count_change": 0.0002578981302385558,
       "coverage_loss": 0,
       "previous": 7755
     },
     "Overseas": {
-      "count_change": 0.00019842254080063495,
+      "count_change": 0.0,
       "coverage_loss": 0,
-      "previous": 20159
+      "previous": 20163
     },
     "US": {
-      "count_change": 0.00041841004184100416,
+      "count_change": 0.0,
       "coverage_loss": 0,
-      "previous": 2390
+      "previous": 2391
     }
   },
   "errors": [],

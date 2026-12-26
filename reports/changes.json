@@ -1,17 +1,7 @@
 {
   "Crypto": {
     "after": 586,
-    "before": 585,
-    "exact_added": 1,
-    "exact_removed": 0,
-    "moved": [],
-    "new_coverage": 1,
-    "same_category_coverage_loss": 0,
-    "uncovered": []
-  },
-  "Direct": {
-    "after": 7755,
-    "before": 7755,
+    "before": 586,
     "exact_added": 0,
     "exact_removed": 0,
     "moved": [],
@@ -19,23 +9,33 @@
     "same_category_coverage_loss": 0,
     "uncovered": []
   },
-  "Overseas": {
-    "after": 20163,
-    "before": 20159,
-    "exact_added": 4,
+  "Direct": {
+    "after": 7757,
+    "before": 7755,
+    "exact_added": 2,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 4,
+    "new_coverage": 2,
+    "same_category_coverage_loss": 0,
+    "uncovered": []
+  },
+  "Overseas": {
+    "after": 20163,
+    "before": 20163,
+    "exact_added": 0,
+    "exact_removed": 0,
+    "moved": [],
+    "new_coverage": 0,
     "same_category_coverage_loss": 0,
     "uncovered": []
   },
   "US": {
     "after": 2391,
-    "before": 2390,
-    "exact_added": 1,
+    "before": 2391,
+    "exact_added": 0,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 1,
+    "new_coverage": 0,
     "same_category_coverage_loss": 0,
     "uncovered": []
   }
