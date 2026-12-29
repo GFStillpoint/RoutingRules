@@ -45,14 +45,14 @@ Choose the format for your client, copy its URL into a remote rule or rule set, 
 ## 规则统计 / Rule Statistics
 
 <!-- rule-statistics:start -->
-**2026-12-29** · [校验通过 / Checks passed](reports/validation.json) **286/286**
+**2026-12-30** · [校验通过 / Checks passed](reports/validation.json) **286/286**
 
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/total-dark.svg"><img width="354" src="reports/figures/total.svg" alt="规则总量 / Total entries · 31,097"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/change-dark.svg"><img width="354" src="reports/figures/change.svg" alt="每日净变动 / Daily net change · +44"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/change-dark.svg"><img width="354" src="reports/figures/change.svg" alt="每日净变动 / Daily net change · 0"></picture>
 </p>
 
-**Loon** 30,940 (+43) · **sing-box** 31,097 (+44)<br>
+**Loon** 30,940 (0) · **sing-box** 31,097 (0)<br>
 sing-box 另含 157 条域名正则规则。<br>
 The sing-box export includes 157 additional domain regex rules.
 
@@ -63,11 +63,11 @@ The sing-box export includes 157 additional domain regex rules.
 
 | 分类<br>Category | 条数<br>Total | 日变动<br>1d net | 10 日变动<br>10d net |
 | :--- | ---: | ---: | ---: |
-| US | 2,408 | +14 | +18 |
-| Crypto | 587 | +1 | +2 |
-| Overseas | 20,322 | +9 | +47 |
-| Direct | 7,780 | +20 | +23 |
-| **合计 / Total** | **31,097** | **+44** | **+90** |
+| US | 2,408 | 0 | +15 |
+| Crypto | 587 | 0 | +2 |
+| Overseas | 20,322 | 0 | +35 |
+| Direct | 7,780 | 0 | +22 |
+| **合计 / Total** | **31,097** | **0** | **+74** |
 
 总量为导出前各分类条数之和。跨分类去重后共 31,096 条。<br>
 The total counts entries in each category before export. Removing duplicates leaves 31,096 distinct entries.
@@ -76,6 +76,7 @@ The total counts entries in each category before export. Removing duplicates lea
 
 | 日期 / Date | Loon | sing-box |
 | :--- | ---: | ---: |
+| 12-30 | 30,940 (0) | 31,097 (0) |
 | 12-29 | 30,940 (+43) | 31,097 (+44) |
 | 12-28 | 30,897 (0) | 31,053 (0) |
 | 12-27 | 30,897 (0) | 31,053 (0) |
@@ -85,10 +86,9 @@ The total counts entries in each category before export. Removing duplicates lea
 | 12-23 | 30,889 (0) | 31,045 (0) |
 | 12-22 | 30,889 (+1) | 31,045 (+1) |
 | 12-21 | 30,888 (+21) | 31,044 (+21) |
-| 12-20 | 30,867 (+16) | 31,023 (+16) |
 
-按 UTC+8 统计，括号内为较前一日的净变动。2026-12-19 的基数为 Loon 30,851 条、sing-box 31,007 条。<br>
-Days use UTC+8. Parentheses show daily changes. On 2026-12-19, Loon had 30,851 entries and sing-box had 31,007.
+按 UTC+8 统计，括号内为较前一日的净变动。2026-12-20 的基数为 Loon 30,867 条、sing-box 31,023 条。<br>
+Days use UTC+8. Parentheses show daily changes. On 2026-12-20, Loon had 30,867 entries and sing-box had 31,023.
 
 #### 分流校验 / Routing checks
 

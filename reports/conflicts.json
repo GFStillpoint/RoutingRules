@@ -1674,6 +1674,14 @@
     },
     {
       "category": "Overseas",
+      "covered_by": "twitter.com",
+      "rule": {
+        "type": "domain",
+        "value": "ads-api.twitter.com"
+      }
+    },
+    {
+      "category": "Overseas",
       "covered_by": "wildberries.ru",
       "rule": {
         "type": "domain",
@@ -2586,6 +2594,22 @@
     },
     {
       "category": "Overseas",
+      "covered_by": "wordpress.com",
+      "rule": {
+        "type": "domain",
+        "value": "stats.wordpress.com"
+      }
+    },
+    {
+      "category": "Overseas",
+      "covered_by": "wp.com",
+      "rule": {
+        "type": "domain",
+        "value": "stats.wp.com"
+      }
+    },
+    {
+      "category": "Overseas",
       "covered_by": "mail.ru",
       "rule": {
         "type": "domain",
@@ -2738,10 +2762,34 @@
     },
     {
       "category": "Overseas",
+      "covered_by": "tiktok.com",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ads-api.tiktok.com"
+      }
+    },
+    {
+      "category": "Overseas",
+      "covered_by": "tiktok.com",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ads-sg.tiktok.com"
+      }
+    },
+    {
+      "category": "Overseas",
       "covered_by": "sber.ru",
       "rule": {
         "type": "domain_suffix",
         "value": "ads.sber.ru"
+      }
+    },
+    {
+      "category": "Overseas",
+      "covered_by": "tiktok.com",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "ads.tiktok.com"
       }
     },
     {
@@ -2814,6 +2862,14 @@
       "rule": {
         "type": "domain_suffix",
         "value": "an.yandex.ru"
+      }
+    },
+    {
+      "category": "Overseas",
+      "covered_by": "tiktok.com",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "analytics-sg.tiktok.com"
       }
     },
     {

@@ -10,6 +10,6 @@
 - Removed exact duplicates: 2264
 - Retained peer duplicates: 1
 - Structural overlaps: 175
-- Same-category containment compaction: 1204
+- Same-category containment compaction: 1211
 
 Full details / 完整明细: [conflicts.json](conflicts.json).
