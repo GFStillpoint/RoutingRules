@@ -2,14 +2,14 @@
 
 | Category | Rules |
 | --- | ---: |
-| US | 2394 |
-| Crypto | 586 |
-| Overseas | 20313 |
-| Direct | 7760 |
+| US | 2408 |
+| Crypto | 587 |
+| Overseas | 20322 |
+| Direct | 7780 |
 
-- Removed exact duplicates: 2248
+- Removed exact duplicates: 2264
 - Retained peer duplicates: 1
 - Structural overlaps: 175
-- Same-category containment compaction: 1222
+- Same-category containment compaction: 1204
 
 Full details / 完整明细: [conflicts.json](conflicts.json).

@@ -1,7 +1,7 @@
 # NAME: Crypto
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 586
+# RULES: 587
 
 DOMAIN,basedapp.gitbook.io
 DOMAIN,binance-docs.github.io
@@ -400,6 +400,7 @@ DOMAIN-SUFFIX,mux.network
 DOMAIN-SUFFIX,mytokenapi.com
 DOMAIN-SUFFIX,myx.finance
 DOMAIN-SUFFIX,nado.xyz
+DOMAIN-SUFFIX,nano.org
 DOMAIN-SUFFIX,nansen.ai
 DOMAIN-SUFFIX,nautilustrader.io
 DOMAIN-SUFFIX,ndax.io

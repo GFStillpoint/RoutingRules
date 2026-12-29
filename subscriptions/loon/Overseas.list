@@ -1,7 +1,7 @@
 # NAME: Overseas
 # AUTO-GENERATED: edit config/, not subscriptions/
 # See reports/upstream.json and LICENSES/ for source provenance
-# RULES: 20163
+# RULES: 20171
 
 DOMAIN,1password.drift.click
 DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
@@ -1281,6 +1281,7 @@ DOMAIN-SUFFIX,alienware.ro
 DOMAIN-SUFFIX,alienware.se
 DOMAIN-SUFFIX,alienware.us
 DOMAIN-SUFFIX,alive-project.com
+DOMAIN-SUFFIX,alive.bar
 DOMAIN-SUFFIX,aliveipc.com
 DOMAIN-SUFFIX,aliveitsm.com
 DOMAIN-SUFFIX,aliveprofiler.com
@@ -8930,6 +8931,7 @@ DOMAIN-SUFFIX,instantssl.com
 DOMAIN-SUFFIX,instawank.com
 DOMAIN-SUFFIX,instituteofwar.org
 DOMAIN-SUFFIX,insuyo.xyz
+DOMAIN-SUFFIX,int-azure-api.net
 DOMAIN-SUFFIX,intc.com
 DOMAIN-SUFFIX,integral7.com
 DOMAIN-SUFFIX,intel-research.net
@@ -14688,6 +14690,7 @@ DOMAIN-SUFFIX,regex101.com
 DOMAIN-SUFFIX,regiongold.com
 DOMAIN-SUFFIX,registerhulu.com
 DOMAIN-SUFFIX,registeridm.com
+DOMAIN-SUFFIX,regprivate.ru
 DOMAIN-SUFFIX,reiporno.com
 DOMAIN-SUFFIX,relateiq.com
 DOMAIN-SUFFIX,remirepo.net
@@ -16307,6 +16310,7 @@ DOMAIN-SUFFIX,starlink.com
 DOMAIN-SUFFIX,starott.com
 DOMAIN-SUFFIX,starp2p.com
 DOMAIN-SUFFIX,starplus.com
+DOMAIN-SUFFIX,starrails.com
 DOMAIN-SUFFIX,starship-ent.com
 DOMAIN-SUFFIX,starsze.icu
 DOMAIN-SUFFIX,start.com
@@ -16367,6 +16371,7 @@ DOMAIN-SUFFIX,steamygamer.com
 DOMAIN-SUFFIX,steelbrick.com
 DOMAIN-SUFFIX,steemit.com
 DOMAIN-SUFFIX,steezylist.com
+DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,stellasora.global
 DOMAIN-SUFFIX,stellasora.jp
 DOMAIN-SUFFIX,stepdaughter.love
@@ -17645,6 +17650,7 @@ DOMAIN-SUFFIX,usersdrive.com
 DOMAIN-SUFFIX,usertrust.com
 DOMAIN-SUFFIX,usocial.pro
 DOMAIN-SUFFIX,utdstc.com
+DOMAIN-SUFFIX,utopia.cool
 DOMAIN-SUFFIX,uug22.com
 DOMAIN-SUFFIX,uug23.com
 DOMAIN-SUFFIX,uug25.com
@@ -17681,6 +17687,7 @@ DOMAIN-SUFFIX,v.ps
 DOMAIN-SUFFIX,v0.com
 DOMAIN-SUFFIX,v2ex.co
 DOMAIN-SUFFIX,v2ex.com
+DOMAIN-SUFFIX,v2ex.pro
 DOMAIN-SUFFIX,v2fly.org
 DOMAIN-SUFFIX,v2ph.com
 DOMAIN-SUFFIX,v2ray.com
@@ -18903,6 +18910,7 @@ DOMAIN-SUFFIX,willyporn.com
 DOMAIN-SUFFIX,wimpmusic.com
 DOMAIN-SUFFIX,windows
 DOMAIN-SUFFIX,windows-int.net
+DOMAIN-SUFFIX,windows-ppe.net
 DOMAIN-SUFFIX,windows.com
 DOMAIN-SUFFIX,windows.net
 DOMAIN-SUFFIX,windows.nl

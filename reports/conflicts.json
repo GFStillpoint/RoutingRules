@@ -1125,6 +1125,14 @@
       "covered_by": "googleapis.com",
       "rule": {
         "type": "domain",
+        "value": "stitch.googleapis.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "googleapis.com",
+      "rule": {
+        "type": "domain",
         "value": "tac.googleapis.com"
       }
     },
@@ -1566,6 +1574,14 @@
       "rule": {
         "type": "domain_suffix",
         "value": "pixel.facebook.com"
+      }
+    },
+    {
+      "category": "US",
+      "covered_by": "google.com",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "stitch.google.com"
       }
     },
     {
@@ -2146,14 +2162,6 @@
     },
     {
       "category": "Overseas",
-      "covered_by": "azure.com",
-      "rule": {
-        "type": "domain",
-        "value": "dc.applicationinsights.azure.com"
-      }
-    },
-    {
-      "category": "Overseas",
       "covered_by": "visualstudio.com",
       "rule": {
         "type": "domain",
@@ -2250,14 +2258,6 @@
     },
     {
       "category": "Overseas",
-      "covered_by": "azure.com",
-      "rule": {
-        "type": "domain",
-        "value": "live.applicationinsights.azure.com"
-      }
-    },
-    {
-      "category": "Overseas",
       "covered_by": "yandex.ru",
       "rule": {
         "type": "domain",
@@ -2325,6 +2325,14 @@
       "covered_by": "sentry.io",
       "rule": {
         "type": "domain",
+        "value": "o30969.ingest.us.sentry.io"
+      }
+    },
+    {
+      "category": "Overseas",
+      "covered_by": "sentry.io",
+      "rule": {
+        "type": "domain",
         "value": "o4504926511693824.ingest.sentry.io"
       }
     },
@@ -2350,166 +2358,6 @@
       "rule": {
         "type": "domain",
         "value": "pixel.yandex.com"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa0.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa1.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa10.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa11.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa12.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa13.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa14.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa15.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa16.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa17.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa18.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa19.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa2.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa3.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa4.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa5.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa6.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa7.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa8.blob.core.windows.net"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "windows.net",
-      "rule": {
-        "type": "domain",
-        "value": "productionresultssa9.blob.core.windows.net"
       }
     },
     {
@@ -3002,6 +2850,14 @@
     },
     {
       "category": "Overseas",
+      "covered_by": "azure.com",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "applicationinsights.azure.com"
+      }
+    },
+    {
+      "category": "Overseas",
       "covered_by": "yandex.com",
       "rule": {
         "type": "domain_suffix",
@@ -3134,14 +2990,6 @@
       "rule": {
         "type": "domain_suffix",
         "value": "iads.unity3d.com"
-      }
-    },
-    {
-      "category": "Overseas",
-      "covered_by": "azure.com",
-      "rule": {
-        "type": "domain_suffix",
-        "value": "in.applicationinsights.azure.com"
       }
     },
     {
@@ -4022,6 +3870,14 @@
       "rule": {
         "type": "domain",
         "value": "dejavu.apple.com"
+      }
+    },
+    {
+      "category": "Direct",
+      "covered_by": "apple.com",
+      "rule": {
+        "type": "domain",
+        "value": "device-config.pcms.apple.com"
       }
     },
     {
@@ -10402,6 +10258,10 @@
         {
           "type": "domain_regex",
           "value": "^hses[1-7]?\\.akamaized\\.net$"
+        },
+        {
+          "type": "domain_regex",
+          "value": "^productionresultssa\\d+\\.blob\\.core\\.windows\\.net$"
         }
       ],
       "singbox_no_resolve_client_specific": 0,
@@ -20906,6 +20766,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "google.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "google.al"
       }
     },
@@ -24477,6 +24344,13 @@
       "rule": {
         "type": "domain_suffix",
         "value": "mytokenapi.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "nano.org"
       }
     },
     {
@@ -28074,6 +27948,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "youtube.co.it"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "youtube.co.jp"
       }
     },
@@ -28102,7 +27983,35 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "youtube.co.me"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtube.co.ni"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtube.co.nl"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "youtube.co.nz"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtube.co.rs"
       }
     },
     {
@@ -28228,6 +28137,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "youtube.com.cy"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "youtube.com.do"
       }
     },
@@ -28313,6 +28229,13 @@
       "rule": {
         "type": "domain_suffix",
         "value": "youtube.com.jo"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtube.com.kh"
       }
     },
     {
@@ -28543,6 +28466,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "youtube.ec"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "youtube.ee"
       }
     },
@@ -28599,6 +28529,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "youtube.hn"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "youtube.hr"
       }
     },
@@ -28607,6 +28544,13 @@
       "rule": {
         "type": "domain_suffix",
         "value": "youtube.hu"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtube.id"
       }
     },
     {
@@ -28677,6 +28621,13 @@
       "rule": {
         "type": "domain_suffix",
         "value": "youtube.la"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtube.li"
       }
     },
     {
@@ -28970,6 +28921,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "youtubebrandcast.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "youtubeeducation.com"
       }
     },
@@ -29041,6 +28999,20 @@
       "rule": {
         "type": "domain_suffix",
         "value": "youtubemobilesupport.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtubemusic.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
+        "value": "youtubetv.com"
       }
     },
     {
@@ -29155,10 +29127,10 @@
     }
   ],
   "rule_counts": {
-    "Crypto": 586,
-    "Direct": 7760,
-    "Overseas": 20313,
-    "US": 2394
+    "Crypto": 587,
+    "Direct": 7780,
+    "Overseas": 20322,
+    "US": 2408
   },
   "schema": 2,
   "sources_by_category": {
