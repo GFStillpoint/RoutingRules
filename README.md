@@ -6,7 +6,9 @@ RoutingRules is a cross-platform routing rule management and publishing framewor
 
 ## 架构 / Architecture
 
-通过统一模型连接数据接入、规则治理与客户端发布；服务映射、特殊规则和验证标准分别配置。 / A shared model connects source adapters, policy governance and client exporters. Service mappings, explicit overrides and validation are configured separately.
+项目校验上游数据后，按统一模型整理规则，并对照上一版本检查覆盖变化。每个分类同时导出 Loon 和 sing-box 格式。
+
+RoutingRules verifies upstream data, normalizes the rules and checks coverage against the previous release. Each category is exported for both Loon and sing-box.
 
 ![RoutingRules architecture / 项目架构](assets/architecture.svg)
 
@@ -40,6 +42,66 @@ Choose the format for your client, copy its URL into a remote rule or rule set, 
 
 建议优先匹配 US、Crypto 等专项规则，再匹配 Overseas、Direct 等基础规则。同层级的匹配顺序和默认策略由客户端配置。 / Match specialized rules (US and Crypto) before general rules (Overseas and Direct). Choose the order within each tier and the default policy in your client.
 
+## 规则统计 / Rule Statistics
+
+<!-- rule-statistics:start -->
+**2026-12-29** · [校验通过 / Checks passed](reports/validation.json) **286/286**
+
+<p align="center">
+<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/total-dark.svg"><img width="354" src="reports/figures/total.svg" alt="规则总量 / Total entries · 31,097"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/change-dark.svg"><img width="354" src="reports/figures/change.svg" alt="每日净变动 / Daily net change · +44"></picture>
+</p>
+
+**Loon** 30,940 (+43) · **sing-box** 31,097 (+44)<br>
+sing-box 另含 157 条域名正则规则。<br>
+The sing-box export includes 157 additional domain regex rules.
+
+<details>
+<summary>分类明细与统计口径 / Breakdown and notes</summary>
+
+#### 按分类统计 / By category
+
+| 分类<br>Category | 条数<br>Total | 日变动<br>1d net | 10 日变动<br>10d net |
+| :--- | ---: | ---: | ---: |
+| US | 2,408 | +14 | +18 |
+| Crypto | 587 | +1 | +2 |
+| Overseas | 20,322 | +9 | +47 |
+| Direct | 7,780 | +20 | +23 |
+| **合计 / Total** | **31,097** | **+44** | **+90** |
+
+总量为导出前各分类条数之和。跨分类去重后共 31,096 条。<br>
+The total counts entries in each category before export. Removing duplicates leaves 31,096 distinct entries.
+
+#### 每日条数与净变动 / Daily totals and net changes
+
+| 日期 / Date | Loon | sing-box |
+| :--- | ---: | ---: |
+| 12-29 | 30,940 (+43) | 31,097 (+44) |
+| 12-28 | 30,897 (0) | 31,053 (0) |
+| 12-27 | 30,897 (0) | 31,053 (0) |
+| 12-26 | 30,897 (+2) | 31,053 (+2) |
+| 12-25 | 30,895 (+6) | 31,051 (+6) |
+| 12-24 | 30,889 (0) | 31,045 (0) |
+| 12-23 | 30,889 (0) | 31,045 (0) |
+| 12-22 | 30,889 (+1) | 31,045 (+1) |
+| 12-21 | 30,888 (+21) | 31,044 (+21) |
+| 12-20 | 30,867 (+16) | 31,023 (+16) |
+
+按 UTC+8 统计，括号内为较前一日的净变动。2026-12-19 的基数为 Loon 30,851 条、sing-box 31,007 条。<br>
+Days use UTC+8. Parentheses show daily changes. On 2026-12-19, Loon had 30,851 entries and sing-box had 31,007.
+
+#### 分流校验 / Routing checks
+
+Loon 143/143 · sing-box 143/143
+
+校验仅覆盖分流匹配结果，不涉及网络连通性或速度。<br>
+These checks verify rule matches. They do not measure connectivity or speed.
+
+[统计数据 / Statistics](reports/statistics.json) · [冲突报告 / Conflicts](reports/conflicts.md) · [校验结果 / Validation](reports/validation.json)
+
+</details>
+<!-- rule-statistics:end -->
+
 ## 规则质量 / Rule Quality
 
 构建时移除基础规则中与专项规则完全相同的条目。同层级规则的重复项以及域名后缀、关键词、IP 网段等匹配范围重叠项保留，由客户端处理优先级。
@@ -69,7 +131,9 @@ AI 分流以服务面向的市场和实际区域入口为准，而非厂商国�
 
 ## 自动更新 / Automatic Updates
 
-每日检查上游正式发布及 SHA-256 校验文件，统一构建并验证后发布；内容未变化不提交，失败保留上一有效版本。 / Verify the upstream release and checksum, build and validate before publication; unchanged outputs produce no commit and failures preserve the last valid version.
+每天核对上游正式版本及 SHA-256 校验值。订阅与统计报告通过校验后一起发布。检查失败时保留上一有效版本。
+
+The daily build verifies the upstream release and its SHA-256 checksum. Subscriptions and statistics are published together after validation. A failed build leaves the last valid release in place.
 
 更新计划 / Schedule: **00:17 UTC (08:17 UTC+8)**
 
@@ -81,7 +145,7 @@ AI 分流以服务面向的市场和实际区域入口为准，而非厂商国�
 | [subscriptions/](subscriptions/) | 按客户端格式发布的规则 / Client-specific subscriptions |
 | [scripts/](scripts/) | 统一规则整理及各格式生成 / Shared rule processing and format-specific exporters |
 | [plugins/](plugins/) | 客户端规则扩展 / Client-specific rule plugins |
-| [reports/](reports/) | 规则质量检测报告 / Rule quality reports |
+| [reports/](reports/) | 规则统计图表、历史数据与质量报告 / Statistics, figures and quality reports |
 | [assets/](assets/) | 项目文档图示 / Documentation diagrams |
 | [.github/workflows/](.github/workflows/) | 自动更新与发布 / Automated updates and publishing |
 

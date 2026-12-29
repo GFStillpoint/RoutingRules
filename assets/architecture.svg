@@ -1,1 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1100" viewBox="0 0 1040 1100" role="img" aria-labelledby="title desc"><title id="title">RoutingRules v2 technical architecture</title><desc id="desc">Independent sources, configuration and historical subscriptions feed the normalized model and policy governance. All four logical sets flow to both exporters and are published only after validation.</desc><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48677f"/></marker></defs><rect width="1040" height="1100" fill="#f8fafc"/><g font-family="system-ui,Segoe UI,sans-serif" fill="#1d3243"><text x="35" y="54" font-size="34" font-weight="700">RoutingRules / v2</text><text x="35" y="84" font-size="15" fill="#48677f">TECHNICAL ARCHITECTURE · SOURCE-INDEPENDENT RULE GOVERNANCE</text><rect x="35" y="116" width="290" height="90" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="180" y="142" text-anchor="middle" font-weight="700" font-size="16">SOURCE ADAPTERS</text><text x="180" y="165" text-anchor="middle" font-size="14" fill="#48677f">V2Fly release · verified checksum</text><text x="180" y="185" text-anchor="middle" font-size="14" fill="#48677f">Replaceable source connectors</text><rect x="375" y="116" width="290" height="90" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="520" y="142" text-anchor="middle" font-weight="700" font-size="16">CONFIGURATION</text><text x="520" y="165" text-anchor="middle" font-size="14" fill="#48677f">Sources · policies · overrides</text><text x="520" y="185" text-anchor="middle" font-size="14" fill="#48677f">Validation and client formats</text><rect x="715" y="116" width="290" height="90" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="860" y="142" text-anchor="middle" font-weight="700" font-size="16">PREVIOUS VERSION</text><text x="860" y="165" text-anchor="middle" font-size="14" fill="#48677f">Current subscriptions</text><text x="860" y="185" text-anchor="middle" font-size="14" fill="#48677f">Migration baseline</text><rect x="35" y="274" width="460" height="92" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="265" y="300" text-anchor="middle" font-weight="700" font-size="16">NORMALIZED RULE MODEL</text><text x="265" y="323" text-anchor="middle" font-size="14" fill="#48677f">Match kind · value · options</text><text x="265" y="343" text-anchor="middle" font-size="14" fill="#48677f">Source membership · attributes</text><rect x="35" y="435" width="970" height="122" rx="8" fill="#e8f1f7" stroke="#9fb3c3" stroke-width="1.5"/><text x="520" y="461" text-anchor="middle" font-weight="700" font-size="16">RULE GOVERNANCE</text><text x="520" y="484" text-anchor="middle" font-size="14" fill="#48677f">Classify → overrides → exact deduplication → safe compaction</text><text x="520" y="504" text-anchor="middle" font-size="14" fill="#48677f">Structural conflicts · coverage differences · regression gates</text><rect x="35" y="630" width="205" height="66" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="137.5" y="656" text-anchor="middle" font-weight="700" font-size="16">US</text><text x="137.5" y="679" text-anchor="middle" font-size="14" fill="#48677f">Specialized</text><rect x="290" y="630" width="205" height="66" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="392.5" y="656" text-anchor="middle" font-weight="700" font-size="16">CRYPTO</text><text x="392.5" y="679" text-anchor="middle" font-size="14" fill="#48677f">Specialized</text><rect x="545" y="630" width="205" height="66" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="647.5" y="656" text-anchor="middle" font-weight="700" font-size="16">OVERSEAS</text><text x="647.5" y="679" text-anchor="middle" font-size="14" fill="#48677f">General</text><rect x="800" y="630" width="205" height="66" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="902.5" y="656" text-anchor="middle" font-weight="700" font-size="16">DIRECT</text><text x="902.5" y="679" text-anchor="middle" font-size="14" fill="#48677f">General</text><rect x="35" y="799" width="460" height="84" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="265" y="825" text-anchor="middle" font-weight="700" font-size="16">LOON EXPORTER</text><text x="265" y="848" text-anchor="middle" font-size="14" fill="#48677f">LIST × 4</text><rect x="545" y="799" width="460" height="84" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="775" y="825" text-anchor="middle" font-weight="700" font-size="16">SING-BOX EXPORTER</text><text x="775" y="848" text-anchor="middle" font-size="14" fill="#48677f">JSON × 4 · SRS × 4</text><rect x="35" y="957" width="970" height="100" rx="8" fill="#fff" stroke="#9fb3c3" stroke-width="1.5"/><text x="520" y="983" text-anchor="middle" font-weight="700" font-size="16">GITHUB ACTIONS · VERIFY &amp; PUBLISH</text><text x="520" y="1006" text-anchor="middle" font-size="14" fill="#48677f">Stage all outputs · test · compile · verify · commit effective changes</text><text x="520" y="1026" text-anchor="middle" font-size="14" fill="#48677f">Failure: retain last valid subscriptions · plugins independent</text><g fill="none" stroke="#48677f" stroke-width="1.7" marker-end="url(#arrow)"><path d="M180 206V239H265V274"/><path d="M520 206V239H325V274"/><path d="M265 366V397H520V435"/><path d="M520 206V435"/><path d="M860 206V397H790V435"/><path d="M520 557V590H137V630"/><path d="M520 590H392V630"/><path d="M520 590H647V630"/><path d="M520 590H902V630"/><path d="M520 740V762H265V799"/><path d="M520 762H775V799"/><path d="M265 883V920H520V957"/><path d="M775 883V920H520"/></g><g fill="none" stroke="#48677f" stroke-width="1.7"><path d="M137 696V740H902V696 M392 696V740 M647 696V740"/></g><rect x="413" y="725" width="214" height="26" rx="5" fill="#e8f1f7" stroke="#9fb3c3"/><text x="520" y="743" font-size="12" text-anchor="middle">ALL FOUR LOGICAL RULE SETS</text><text x="520" y="1081" text-anchor="middle" font-size="13" fill="#48677f">Stable subscription URLs · modular monolith · explicit client-side precedence</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="714" height="478" viewBox="0 0 714 478" role="img" aria-labelledby="title desc">
+  <title id="title">分流规则的构建与发布 / RoutingRules build and publication</title>
+  <desc id="desc">校验上游数据，结合配置和历史版本检查四类规则，再统一发布两种客户端格式。失败时保留上一有效版本。Verified upstream rules pass through a shared model, policy overrides, deduplication and regression checks. All four categories feed both exporters. Failed builds keep the previous release.</desc>
+  <style>
+    text {font-size:16px; font-family:Arial, Helvetica, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor:middle; fill:#425d71}
+    .title {font-size:19px; font-weight:bold; fill:#153651}
+    .name {font-size:21px; font-weight:bold; fill:#173f66}
+    .paper {fill:#fff}
+    .panel {fill:#e9eff3}
+    .frame {fill:none; stroke:#b6c7d2}
+    .route {fill:none; stroke:#597b96; stroke-width:1.7}
+    .point {fill:#597b96}
+    .navy {fill:#173f66}
+    .summary {fill:#f7fbff; font-weight:bold; font-size:18px}
+    .us {fill:#336995}.crypto {fill:#bb8424}.overseas {fill:#39877e}.direct {fill:#c36151}
+    @media (prefers-color-scheme:dark) {
+      text {fill:#bfd1de}.title {fill:#edf4fc}.name,.navy {fill:#bddcf4}
+      .paper {fill:#0d1117}.panel {fill:#192836}.frame {stroke:#5b7386}
+      .route {stroke:#8cb1ca}.point {fill:#8cb1ca}.summary {fill:#102539}
+      .us {fill:#6fa5d1}.crypto {fill:#eab751}.overseas {fill:#6dc1b0}.direct {fill:#e18472}
+    }
+  </style>
+  <defs>
+    <marker id="tip" viewBox="0 0 8 8" markerWidth="6" markerHeight="6" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" class="point"/></marker>
+  </defs>
+  <rect width="714" height="478" class="paper"/>
+  <path class="navy" d="M6 2h702v4H6z"/>
+  <g class="panel">
+    <rect x="6" y="17" width="226" height="64"/><rect x="244" y="17" width="226" height="64"/>
+    <rect x="482" y="17" width="226" height="64"/>
+  </g>
+  <text x="119" y="43" class="title">上游数据</text><text x="119" y="66">Sources · V2Fly</text>
+  <text x="357" y="43" class="title">分流配置</text><text x="357" y="66">Routing policy</text>
+  <text x="595" y="43" class="title">上一版本</text><text x="595" y="66">Previous release</text>
+  <g class="route">
+    <path d="M119 81v14h476V81M357 81v14"/><path d="M357 95v13" marker-end="url(#tip)"/>
+  </g>
+  <rect x="6.5" y="110.5" width="701" height="67" class="frame"/>
+  <text x="357" y="137" class="title">统一规则模型 · 分类、例外、去重与校验</text>
+  <text x="357" y="161">Normalize · Classify · Apply overrides · Deduplicate · Validate</text>
+  <g class="route">
+    <path d="M357 178v14M89 192h536"/>
+    <path d="M89 192v12" marker-end="url(#tip)"/>
+    <path d="M268 192v12" marker-end="url(#tip)"/>
+    <path d="M446 192v12" marker-end="url(#tip)"/>
+    <path d="M625 192v12" marker-end="url(#tip)"/>
+  </g>
+  <path class="panel" d="M6 206h166v62H6zM185 206h166v62H185zM363 206h166v62H363zM542 206h166v62H542z"/>
+  <path class="us" d="M6 206h166v4H6z"/><path class="crypto" d="M185 206h166v4H185z"/>
+  <path class="overseas" d="M363 206h166v4H363z"/><path class="direct" d="M542 206h166v4H542z"/>
+  <g class="categories">
+    <text x="89" y="234" class="name">US</text><text x="89" y="256">美区</text>
+    <text x="268" y="234" class="name">Crypto</text><text x="268" y="256">加密资产</text>
+    <text x="446" y="234" class="name">Overseas</text><text x="446" y="256">海外服务</text>
+    <text x="625" y="234" class="name">Direct</text><text x="625" y="256">直连</text>
+  </g>
+  <g class="route">
+    <path d="M89 268v16h536v-16M268 268v16M446 268v16"/>
+    <path d="M178 284v15" marker-end="url(#tip)"/>
+    <path d="M536 284v15" marker-end="url(#tip)"/>
+  </g>
+  <g class="frame">
+    <rect x="6.5" y="301.5" width="344" height="62"/><rect x="363.5" y="301.5" width="344" height="62"/>
+  </g>
+  <text class="name" x="178" y="327">Loon</text><text x="178" y="350">LIST × 4</text>
+  <text class="name" x="536" y="327">sing-box</text><text x="536" y="350">JSON × 4 · SRS × 4</text>
+  <g class="route"><path d="M178 364v13h358v-13"/><path d="M357 377v13" marker-end="url(#tip)"/></g>
+  <rect class="navy" x="6" y="393" width="702" height="45"/>
+  <text class="summary" x="357" y="422">GitHub Actions · 校验后统一发布 / Validate and publish</text>
+  <text x="357" y="465">校验失败时保留上一版 / Failed checks keep the last valid release</text>
+</svg>

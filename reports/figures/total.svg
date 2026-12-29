@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="354" height="327" viewBox="0 0 354 327" role="img" aria-labelledby="title desc">
+<title id="title">规则总量 / Total entries</title>
+<desc id="desc">2026-12-20 – 2026-12-29 · 31,097</desc>
+<g font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0.00" y="0.00" width="354.00" height="327.00" fill="#ffffff"/>
+<rect x="6.00" y="3.00" width="342.00" height="3.00" fill="#173f66"/>
+<text x="6.00" y="32.00" fill="#2a6899" font-size="18" text-anchor="start" font-weight="700">A</text>
+<text x="29.00" y="32.00" fill="#153651" font-size="18" text-anchor="start" font-weight="700" font-family="Songti SC, SimSun, Noto Serif CJK SC, serif">规则总量</text>
+<text x="110.00" y="32.00" fill="#173f66" font-size="16" text-anchor="start" font-weight="700">Total entries</text>
+<text x="6.00" y="81.00" fill="#173f66" font-size="38" text-anchor="start" font-weight="700">31,097</text>
+<text x="299.00" y="60.00" fill="#425d71" font-size="13" text-anchor="end">10 日净变动</text>
+<text x="299.00" y="78.00" fill="#425d71" font-size="13" text-anchor="end">10-day net</text>
+<text x="348.00" y="74.00" fill="#173f66" font-size="22" text-anchor="end" font-weight="700">+90</text>
+<rect x="58.00" y="98.00" width="290.00" height="157.00" fill="#e9eff3"/>
+<rect x="58.00" y="246.50" width="290.00" height="1.20" fill="#ffffff"/>
+<text x="52.00" y="251.40" fill="#425d71" font-size="13" text-anchor="end">31,020</text>
+<rect x="58.00" y="210.75" width="290.00" height="1.20" fill="#ffffff"/>
+<text x="52.00" y="215.65" fill="#425d71" font-size="13" text-anchor="end">31,040</text>
+<rect x="58.00" y="175.00" width="290.00" height="1.20" fill="#ffffff"/>
+<text x="52.00" y="179.90" fill="#425d71" font-size="13" text-anchor="end">31,060</text>
+<rect x="58.00" y="139.25" width="290.00" height="1.20" fill="#ffffff"/>
+<text x="52.00" y="144.15" fill="#425d71" font-size="13" text-anchor="end">31,080</text>
+<rect x="58.00" y="103.50" width="290.00" height="1.20" fill="#ffffff"/>
+<text x="52.00" y="108.40" fill="#425d71" font-size="13" text-anchor="end">31,100</text>
+<text x="72.50" y="273.00" fill="#425d71" font-size="12.5" text-anchor="middle">12/20</text>
+<text x="101.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">21</text>
+<text x="130.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">22</text>
+<text x="159.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">23</text>
+<text x="188.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">24</text>
+<text x="217.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">25</text>
+<text x="246.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">26</text>
+<text x="275.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">27</text>
+<text x="304.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">28</text>
+<text x="333.50" y="273.00" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">29</text>
+<polyline points="72.50,241.64 101.50,204.10 130.50,202.31 159.50,202.31 188.50,202.31 217.50,191.59 246.50,188.01 275.50,188.01 304.50,188.01 333.50,109.36" stroke="#2a6899" stroke-width="2.6" stroke-linejoin="round" fill="none"/>
+<circle cx="72.50" cy="241.64" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="101.50" cy="204.10" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="130.50" cy="202.31" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="159.50" cy="202.31" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="188.50" cy="202.31" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="217.50" cy="191.59" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="246.50" cy="188.01" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="275.50" cy="188.01" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="304.50" cy="188.01" r="3.4" fill="#2a6899" stroke="#ffffff" stroke-width="1.3"/>
+<circle cx="333.50" cy="109.36" r="4.7" fill="#b54437" stroke="#ffffff" stroke-width="1.3"/>
+<text x="8.00" y="295.00" fill="#425d71" font-size="13.5" text-anchor="start">12 月 19 日基数</text>
+<text x="8.00" y="314.00" fill="#425d71" font-size="13.5" text-anchor="start">19 Dec baseline</text>
+<text x="346.00" y="306.00" fill="#173f66" font-size="18" text-anchor="end" font-weight="700">31,007</text>
+<rect x="6.00" y="324.00" width="342.00" height="1.00" fill="#b6c7d2"/>
+</g></svg>
