@@ -1,5 +1,5 @@
 {
-  "release_id": "1e62f727996b162103720891c124d3eb2efaf88bc0a8b41aafe122067ed30372",
+  "release_id": "86d79195bb34f9ea1d1a73b4b1ef339a91d577d30097591d33b847517bbf0ac0",
   "days": [
     {
       "date": "2026-12-20",
@@ -116,11 +116,11 @@
       "counts": {
         "US": 2408,
         "Crypto": 587,
-        "Overseas": 20322,
+        "Overseas": 20323,
         "Direct": 7780
       },
-      "loon": 30940,
-      "singbox": 31097
+      "loon": 30941,
+      "singbox": 31098
     }
   ]
 }
