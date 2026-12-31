@@ -13766,6 +13766,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "adsbygoogle.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "adsense.com"
       }
     },
@@ -22376,6 +22383,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "googlegroups.com"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "googlemail.com"
       }
     },
@@ -27458,6 +27472,13 @@
       "removed_from": "Overseas",
       "rule": {
         "type": "domain_suffix",
+        "value": "workbuddy.ai"
+      }
+    },
+    {
+      "removed_from": "Overseas",
+      "rule": {
+        "type": "domain_suffix",
         "value": "workplace.com"
       }
     },
@@ -29184,9 +29205,9 @@
   ],
   "rule_counts": {
     "Crypto": 587,
-    "Direct": 7780,
-    "Overseas": 20323,
-    "US": 2408
+    "Direct": 7782,
+    "Overseas": 20328,
+    "US": 2411
   },
   "schema": 2,
   "sources_by_category": {

@@ -45,14 +45,14 @@ Choose the format for your client, copy its URL into a remote rule or rule set, 
 ## 规则统计 / Rule Statistics
 
 <!-- rule-statistics:start -->
-**2026-12-30** · [校验通过 / Checks passed](reports/validation.json) **286/286**
+**2026-12-31** · [校验通过 / Checks passed](reports/validation.json) **286/286**
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/total-dark.svg"><img width="354" src="reports/figures/total.svg" alt="规则总量 / Total entries · 31,098"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/change-dark.svg"><img width="354" src="reports/figures/change.svg" alt="每日净变动 / Daily net change · +1"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/total-dark.svg"><img width="354" src="reports/figures/total.svg" alt="规则总量 / Total entries · 31,108"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="reports/figures/change-dark.svg"><img width="354" src="reports/figures/change.svg" alt="每日净变动 / Daily net change · +10"></picture>
 </p>
 
-**Loon** 30,941 (+1) · **sing-box** 31,098 (+1)<br>
+**Loon** 30,951 (+10) · **sing-box** 31,108 (+10)<br>
 sing-box 另含 157 条域名正则规则。<br>
 The sing-box export includes 157 additional domain regex rules.
 
@@ -63,19 +63,20 @@ The sing-box export includes 157 additional domain regex rules.
 
 | 分类<br>Category | 条数<br>Total | 日变动<br>1d net | 10 日变动<br>10d net |
 | :--- | ---: | ---: | ---: |
-| US | 2,408 | 0 | +15 |
+| US | 2,411 | +3 | +18 |
 | Crypto | 587 | 0 | +2 |
-| Overseas | 20,323 | +1 | +36 |
-| Direct | 7,780 | 0 | +22 |
-| **合计 / Total** | **31,098** | **+1** | **+75** |
+| Overseas | 20,328 | +5 | +20 |
+| Direct | 7,782 | +2 | +24 |
+| **合计 / Total** | **31,108** | **+10** | **+64** |
 
-总量为导出前各分类条数之和。跨分类去重后共 31,097 条。<br>
-The total counts entries in each category before export. Removing duplicates leaves 31,097 distinct entries.
+总量为导出前各分类条数之和。跨分类去重后共 31,107 条。<br>
+The total counts entries in each category before export. Removing duplicates leaves 31,107 distinct entries.
 
 #### 每日条数与净变动 / Daily totals and net changes
 
 | 日期 / Date | Loon | sing-box |
 | :--- | ---: | ---: |
+| 12-31 | 30,951 (+10) | 31,108 (+10) |
 | 12-30 | 30,941 (+1) | 31,098 (+1) |
 | 12-29 | 30,940 (+43) | 31,097 (+44) |
 | 12-28 | 30,897 (0) | 31,053 (0) |
@@ -85,10 +86,9 @@ The total counts entries in each category before export. Removing duplicates lea
 | 12-24 | 30,889 (0) | 31,045 (0) |
 | 12-23 | 30,889 (0) | 31,045 (0) |
 | 12-22 | 30,889 (+1) | 31,045 (+1) |
-| 12-21 | 30,888 (+21) | 31,044 (+21) |
 
-按 UTC+8 统计，括号内为较前一日的净变动。2026-12-20 的基数为 Loon 30,867 条、sing-box 31,023 条。<br>
-Days use UTC+8. Parentheses show daily changes. On 2026-12-20, Loon had 30,867 entries and sing-box had 31,023.
+按 UTC+8 统计，括号内为较前一日的净变动。2026-12-21 的基数为 Loon 30,888 条、sing-box 31,044 条。<br>
+Days use UTC+8. Parentheses show daily changes. On 2026-12-21, Loon had 30,888 entries and sing-box had 31,044.
 
 #### 分流校验 / Routing checks
 

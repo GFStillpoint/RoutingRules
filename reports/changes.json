@@ -10,32 +10,32 @@
     "uncovered": []
   },
   "Direct": {
-    "after": 7777,
+    "after": 7779,
     "before": 7777,
-    "exact_added": 0,
+    "exact_added": 2,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 0,
+    "new_coverage": 2,
     "same_category_coverage_loss": 0,
     "uncovered": []
   },
   "Overseas": {
-    "after": 20172,
-    "before": 20171,
-    "exact_added": 1,
+    "after": 20177,
+    "before": 20172,
+    "exact_added": 5,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 1,
+    "new_coverage": 5,
     "same_category_coverage_loss": 0,
     "uncovered": []
   },
   "US": {
-    "after": 2405,
+    "after": 2408,
     "before": 2405,
-    "exact_added": 0,
+    "exact_added": 3,
     "exact_removed": 0,
     "moved": [],
-    "new_coverage": 0,
+    "new_coverage": 3,
     "same_category_coverage_loss": 0,
     "uncovered": []
   }

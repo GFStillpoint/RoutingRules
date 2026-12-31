@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="354" height="327" viewBox="0 0 354 327" role="img" aria-labelledby="title desc">
 <title id="title">每日净变动 / Daily net change</title>
-<desc id="desc">2026-12-21 – 2026-12-30 · +1</desc>
+<desc id="desc">2026-12-22 – 2026-12-31 · +10</desc>
 <g font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <rect x="0.00" y="0.00" width="354.00" height="327.00" fill="#ffffff"/>
 <rect x="6.00" y="3.00" width="342.00" height="3.00" fill="#173f66"/>
 <text x="6.00" y="32.00" fill="#2a6899" font-size="18" text-anchor="start" font-weight="700">B</text>
 <text x="29.00" y="32.00" fill="#153651" font-size="18" text-anchor="start" font-weight="700" font-family="Songti SC, SimSun, Noto Serif CJK SC, serif">每日净变动</text>
 <text x="128.00" y="32.00" fill="#173f66" font-size="16" text-anchor="start" font-weight="700">Daily net change</text>
-<text x="6.00" y="81.00" fill="#b54437" font-size="38" text-anchor="start" font-weight="700">+1</text>
+<text x="6.00" y="81.00" fill="#b54437" font-size="38" text-anchor="start" font-weight="700">+10</text>
 <text x="286.00" y="60.00" fill="#425d71" font-size="13" text-anchor="end">10 日均值</text>
 <text x="286.00" y="78.00" fill="#425d71" font-size="13" text-anchor="end">10-day average</text>
-<text x="348.00" y="74.00" fill="#173f66" font-size="22" text-anchor="end" font-weight="700">+7.5</text>
+<text x="348.00" y="74.00" fill="#173f66" font-size="22" text-anchor="end" font-weight="700">+6.4</text>
 <rect x="34.00" y="98.00" width="314.00" height="157.00" fill="#e9eff3"/>
 <rect x="34.00" y="246.50" width="314.00" height="1.20" fill="#b6c7d2"/>
 <text x="28.00" y="251.40" fill="#425d71" font-size="13" text-anchor="end">0</text>
@@ -24,37 +24,39 @@
 <text x="28.00" y="145.80" fill="#425d71" font-size="13" text-anchor="end">40</text>
 <rect x="34.00" y="114.50" width="314.00" height="1.20" fill="#ffffff"/>
 <text x="28.00" y="119.40" fill="#425d71" font-size="13" text-anchor="end">50</text>
-<text x="49.70" y="273.00" fill="#425d71" font-size="12.5" text-anchor="middle">12/21</text>
-<text x="81.10" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">22</text>
-<text x="112.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">23</text>
-<text x="143.90" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">24</text>
-<text x="175.30" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">25</text>
-<text x="206.70" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">26</text>
-<text x="238.10" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">27</text>
-<text x="269.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">28</text>
-<text x="300.90" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">29</text>
-<text x="332.30" y="273.00" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">30</text>
-<rect x="39.65" y="191.56" width="20.10" height="55.44" fill="#39877e"/>
-<text x="49.70" y="186.56" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">21</text>
-<rect x="71.05" y="244.36" width="20.10" height="2.64" fill="#39877e"/>
-<text x="81.10" y="239.36" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">1</text>
+<text x="49.70" y="273.00" fill="#425d71" font-size="12.5" text-anchor="middle">12/22</text>
+<text x="81.10" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">23</text>
+<text x="112.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">24</text>
+<text x="143.90" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">25</text>
+<text x="175.30" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">26</text>
+<text x="206.70" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">27</text>
+<text x="238.10" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">28</text>
+<text x="269.50" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">29</text>
+<text x="300.90" y="273.00" fill="#425d71" font-size="13" text-anchor="middle">30</text>
+<text x="332.30" y="273.00" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">31</text>
+<rect x="39.65" y="244.36" width="20.10" height="2.64" fill="#39877e"/>
+<text x="49.70" y="239.36" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">1</text>
+<text x="81.10" y="242.00" fill="#425d71" font-size="13" text-anchor="middle">0</text>
 <text x="112.50" y="242.00" fill="#425d71" font-size="13" text-anchor="middle">0</text>
-<text x="143.90" y="242.00" fill="#425d71" font-size="13" text-anchor="middle">0</text>
-<rect x="165.25" y="236.44" width="20.10" height="10.56" fill="#39877e"/>
-<rect x="165.25" y="233.80" width="20.10" height="2.64" fill="#336995"/>
-<rect x="165.25" y="231.16" width="20.10" height="2.64" fill="#bb8424"/>
-<text x="175.30" y="226.16" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">6</text>
-<rect x="196.65" y="241.72" width="20.10" height="5.28" fill="#c36151"/>
-<text x="206.70" y="236.72" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">2</text>
+<rect x="133.85" y="236.44" width="20.10" height="10.56" fill="#39877e"/>
+<rect x="133.85" y="233.80" width="20.10" height="2.64" fill="#336995"/>
+<rect x="133.85" y="231.16" width="20.10" height="2.64" fill="#bb8424"/>
+<text x="143.90" y="226.16" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">6</text>
+<rect x="165.25" y="241.72" width="20.10" height="5.28" fill="#c36151"/>
+<text x="175.30" y="236.72" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">2</text>
+<text x="206.70" y="242.00" fill="#425d71" font-size="13" text-anchor="middle">0</text>
 <text x="238.10" y="242.00" fill="#425d71" font-size="13" text-anchor="middle">0</text>
-<text x="269.50" y="242.00" fill="#425d71" font-size="13" text-anchor="middle">0</text>
-<rect x="290.85" y="223.24" width="20.10" height="23.76" fill="#39877e"/>
-<rect x="290.85" y="186.28" width="20.10" height="36.96" fill="#336995"/>
-<rect x="290.85" y="183.64" width="20.10" height="2.64" fill="#bb8424"/>
-<rect x="290.85" y="130.84" width="20.10" height="52.80" fill="#c36151"/>
-<text x="300.90" y="125.84" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">44</text>
-<rect x="322.25" y="244.36" width="20.10" height="2.64" fill="#39877e"/>
-<text x="332.30" y="239.36" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">1</text>
+<rect x="259.45" y="223.24" width="20.10" height="23.76" fill="#39877e"/>
+<rect x="259.45" y="186.28" width="20.10" height="36.96" fill="#336995"/>
+<rect x="259.45" y="183.64" width="20.10" height="2.64" fill="#bb8424"/>
+<rect x="259.45" y="130.84" width="20.10" height="52.80" fill="#c36151"/>
+<text x="269.50" y="125.84" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">44</text>
+<rect x="290.85" y="244.36" width="20.10" height="2.64" fill="#39877e"/>
+<text x="300.90" y="239.36" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">1</text>
+<rect x="322.25" y="233.80" width="20.10" height="13.20" fill="#39877e"/>
+<rect x="322.25" y="225.88" width="20.10" height="7.92" fill="#336995"/>
+<rect x="322.25" y="220.60" width="20.10" height="5.28" fill="#c36151"/>
+<text x="332.30" y="215.60" fill="#173f66" font-size="13" text-anchor="middle" font-weight="700">10</text>
 <rect x="9.00" y="285.00" width="10.00" height="10.00" fill="#336995"/>
 <text x="26.00" y="295.00" fill="#425d71" font-size="13.5" text-anchor="start">美区 US</text>
 <rect x="169.00" y="285.00" width="10.00" height="10.00" fill="#bb8424"/>
