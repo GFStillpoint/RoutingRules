@@ -1,32 +1,32 @@
 {
   "artifacts": {
     "subscriptions/loon/Crypto.list": "ccc6702c9749956c9720afa556acdb465c123f20e5252fbc79f216ffcc2279d0",
-    "subscriptions/loon/Direct.list": "175b7073c1e8c766746c8603f4a95584abf7ec002d233c1064a1324c8b1c6ab7",
+    "subscriptions/loon/Direct.list": "4a9b4b49dc7cdb2cc89e86987b59f67da8a2a57d79fe3569264b1dc8dae8292e",
     "subscriptions/loon/Overseas.list": "f1f7aa4c74ba643063342d9d7a3c96d54dc7141cc59017e032954e2082e72447",
     "subscriptions/loon/US.list": "efe43b865eaddb821c5056b30aaf8240a6915f87fd8aea1762d1a0aa91b47341",
     "subscriptions/sing-box/Crypto.json": "b9ebfe024df30280248f4ad75fc7b0b71946734e874e4a9b29c3fe53edcdddaf",
     "subscriptions/sing-box/Crypto.srs": "ef84f1ae775e33708b00f0d21c45661e2a4627b7f788fe26306ad5e13d4b62c8",
-    "subscriptions/sing-box/Direct.json": "ba90a634d34722087b0b617017d6ffefed5cbc6c46368801a0c331ef54b3de10",
-    "subscriptions/sing-box/Direct.srs": "6a48059b8a5d521116d51093e5adbef59a4e0c7bdb4dfdf5a80829e69f9fbe82",
+    "subscriptions/sing-box/Direct.json": "5792eb0b87003aab8583a00a1d237b6bf9aa2d7ee623b91dc59da8def7a2d3f3",
+    "subscriptions/sing-box/Direct.srs": "a61db1b992f0b61706f5b9e897be240382ab7058aa72a9e627f32e814c77c1cb",
     "subscriptions/sing-box/Overseas.json": "725c7b9252d89088e80acda916cad17f045425c1e087c44486163117a446d02a",
     "subscriptions/sing-box/Overseas.srs": "dc30a63eec685c06a10a3f6a277b889517accf2e01b8a41c16c320ef85e494ef",
     "subscriptions/sing-box/US.json": "d3d6da7d6b89b4c68399059a2fdc0be96943215c9ca36457dc04d55f9d4e82d5",
     "subscriptions/sing-box/US.srs": "efe5d4abd10ddd7f7126e949aba93a640e0a2365aff5a17ea6248f3346c62735"
   },
   "policy_sha256": "b9c607afda514bb6310b32116074cc2167a53503704c455dd8e835e50f9391ee",
-  "release_id": "b54d5a46d1519cf465a2a01f65218420d62dcd00617d384b47e5bb0b91a95c18",
+  "release_id": "1bf9e2e6f845223972770112197b65be679bfdcbcaeb21f3004ac8a5c3b6d8f6",
   "schema": 1,
   "sources": {
     "v2fly": {
       "archived": false,
       "asset": "dlc.dat_plain.yml",
-      "commit": "47dcab5ee1862c9ac8c0599be2135e2412baef93",
+      "commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
       "id": "v2fly",
       "license": "MIT",
-      "published_at": "2026-12-31T02:05:08Z",
-      "release": "20261231020451",
+      "published_at": "2027-01-01T04:34:26Z",
+      "release": "20270101043415",
       "repository": "v2fly/domain-list-community",
-      "sha256": "02cfaeb53dfd8b5e475b2d66d14e761d0fcd191017d78160aebbae24ab536e84"
+      "sha256": "c4c8600fda8bf721309ab1cddd1daf6e398bc3b753dda3afbe7f62750ff27b52"
     }
   }
 }
