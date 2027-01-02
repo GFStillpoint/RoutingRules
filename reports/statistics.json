@@ -1,17 +1,6 @@
 {
-  "release_id": "1bf9e2e6f845223972770112197b65be679bfdcbcaeb21f3004ac8a5c3b6d8f6",
+  "release_id": "5ee5eac6fcb2d3b528fbc386b73ffc605d0203cf60dd472ea04c996b93d69af8",
   "days": [
-    {
-      "date": "2026-12-22",
-      "counts": {
-        "US": 2393,
-        "Crypto": 585,
-        "Overseas": 20309,
-        "Direct": 7758
-      },
-      "loon": 30889,
-      "singbox": 31045
-    },
     {
       "date": "2026-12-23",
       "counts": {
@@ -113,6 +102,17 @@
     },
     {
       "date": "2027-01-01",
+      "counts": {
+        "US": 2411,
+        "Crypto": 587,
+        "Overseas": 20328,
+        "Direct": 7888
+      },
+      "loon": 31057,
+      "singbox": 31214
+    },
+    {
+      "date": "2027-01-02",
       "counts": {
         "US": 2411,
         "Crypto": 587,
